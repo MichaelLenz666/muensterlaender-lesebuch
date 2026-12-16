@@ -1,0 +1,529 @@
+'use strict';
+const main = document.querySelector('#main');
+const viewer = document.querySelector('#viewer');
+const stage = viewer.querySelector('.picturestage');
+const scale = document.querySelector('#scale');
+const cache = new Map();
+const positions = new Map();
+const pack = window.LESEBUCH;
+let catalog = [], currentDay = '', viewKey = '', searchQuery = '', archiveMode = '', activePictures = [], revision = 0;
+const dayFormat = new Intl.DateTimeFormat('de-DE',{weekday:'long'});
+const monthFormat = new Intl.DateTimeFormat('de-DE',{month:'long',year:'numeric'});
+const shortDay = new Intl.DateTimeFormat('de-DE',{weekday:'short'});
+const longDay = new Intl.DateTimeFormat('de-DE',{day:'numeric', month:'long', year:'numeric'});
+const todayLink = document.querySelector('#today');
+const archiveLink = document.querySelector('#archive');
+history.scrollRestoration = 'manual';
+function isoToday(){
+  const d=new Date(); return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
+function dateOf(item){const [y,m,d]=item.date.split('-').map(Number);return new Date(y,m-1,d,12)}
+function released(){return catalog.filter(x=>x.date<=currentDay)}
+function featured(){const done=released();return done.length?done[done.length-1]:catalog[0]}
+function route(){
+  const parts=(location.hash.slice(1)||'heute').split('/');
+  const archived=parts[0]==='archiv';
+  const candidate=catalog.find(x=>x.id===Number(parts[1]));
+  const feast=parts[0]==='brauch' && Boolean(candidate?.feastTitle);
+  const extra=feast || (parts[0]==='exkurs' && Boolean(candidate?.extraTitle));
+  const explicit=(parts[0]==='blatt' && Boolean(candidate)) || extra;
+  const item=explicit?catalog[Number(parts[1])-1]:featured();
+  const i=parts.indexOf('bild');
+  const key=archived?'archiv':(feast?'brauch/':extra?'exkurs/':explicit?'blatt/':'heute/')+item.id;
+  return {archived,item,extra,feast,picture:i>-1?Number(parts[i+1]):0,base:archived||explicit?key:'heute',key};
+}
+function node(tag,text,cls){
+  const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;
+}
+function link(text,url,cls){
+  const a=node('a',text,cls);a.href=url;
+  if(/^https?:\/\//.test(url) && location.hostname!=='lesebuch.invalid'){a.target='_blank';a.rel='noopener noreferrer'}
+  return a;
+}
+function asset(path){return pack?pack.media[path]:path}
+async function loadJSON(name){
+  const r=await fetch('content/'+name+'.json');if(!r.ok)throw new Error('Das Kalenderblatt konnte nicht geladen werden.');return r.json();
+}
+async function getEntry(id,extra=false,feast=false){
+  if(extra){
+    const key=(feast?'feast-':'extra-')+String(id).padStart(2,'0');
+    if(!cache.has(key))cache.set(key,pack?(feast?pack.feasts:pack.extras)[id]:await loadJSON(key));
+    return cache.get(key);
+  }
+  if(!cache.has(id)){const data=pack?pack.articles[id-1]:await loadJSON(String(id).padStart(2,'0'));cache.set(id,data)}
+  return cache.get(id);
+}
+function creditBlock(f){
+  const c=node('span','','credit');
+  for(const a of f.credits){if(c.childNodes.length)c.append(' · ');c.append(link(a.label,a.url))}
+  if(f.creditText){if(c.childNodes.length)c.append(' · ');c.append(f.creditText)}
+  return c;
+}
+function caption(f,tag){
+  const box=node(tag);if(f.kind)box.append(node('span',f.kind,'kind'));
+  box.append(document.createTextNode(f.caption),creditBlock(f));return box;
+}
+function fig(f,index,base){
+  const box=node('figure'),btn=node('button','','imgbutton');
+  btn.type='button';btn.dataset.picture=String(index);btn.setAttribute('aria-label','Bild vergrößern: '+f.alt);
+  const im=node('img');im.src=asset(f.image);im.alt=f.alt;im.width=f.width;im.height=f.height;
+  const icon=node('span','⤢','magnify');icon.setAttribute('aria-hidden','true');
+  btn.append(im,icon);btn.onclick=()=>{history.pushState({viewer:true},'','#'+route().base+'/bild/'+index);render()};
+  // Abbildungen aus geschützten Drucken liegen nur in der App, nicht auf der öffentlichen Leseseite.
+  im.onerror=()=>{const note=node('p','Diese Abbildung ist nur in der App enthalten. Das Original steht in der Quelle unten.','imgmissing');btn.replaceWith(note)};
+  box.append(btn,caption(f,'figcaption'));return box;
+}
+function renderArticle(entry,base,extra,feast){
+  const art=node('article'),dt=dateOf(entry);
+  const bar=node('div','','datebar'),num=node('span',String(dt.getDate()).padStart(2,'0'),'num');
+  const dateLabel=node('time','','datetext');dateLabel.dateTime=entry.date;dateLabel.append(node('b',dayFormat.format(dt)),document.createTextNode(monthFormat.format(dt)));
+  const info=node('span','','leaf');const flag=entry.date>currentDay?'Vorschau':entry.date===currentDay?'Heute':currentDay>catalog[catalog.length-1].date&&entry.id===catalog[catalog.length-1].id?'Letztes Blatt':'';
+  if(extra){info.append(node('strong',feast?'Festgeschichte':'Vertiefung'),link('Zu Blatt '+entry.id,'#blatt/'+entry.id))}
+  else{if(flag)info.append(node('strong',flag));info.append('Blatt '+entry.id+' von '+catalog.length)}
+  bar.append(num,dateLabel,info);art.append(bar,node('p',entry.context,'context'),node('h1',entry.title));
+  const body=node('div','','prose');activePictures=[];
+  for(const b of entry.blocks){
+    if(b.type==='figure'){activePictures.push(b);body.append(fig(b,activePictures.length,base))}
+    else body.append(node(b.type==='heading'?'h2':'p',b.text));
+  }
+  const feastTitle=catalog[entry.id-1].feastTitle;
+  if(!extra && feastTitle){
+    const companion=link('','#brauch/'+entry.id,'feast-link');
+    companion.append(node('span','Woher kommt der Brauch?'),node('strong',feastTitle+' →'));
+    const firstParagraph=body.querySelector('p');
+    if(firstParagraph)firstParagraph.after(companion);
+    else body.prepend(companion);
+  }
+  art.append(body);
+  const more=node('section','','further');more.append(node('h2','Mehr zum Thema'));
+  for(const f of entry.further)more.append(link(f.label+' ↗',f.url),node('p',f.description));
+  art.append(more);
+  const refs=node('details','','refs');refs.append(node('summary','Quellen zum Blatt'));
+  for(const s of entry.sources)refs.append(link(s.label+' ↗',s.url));art.append(refs);
+  const related=node('section','','related');related.append(node('h2','Im Lesebuch'));
+  
+  for(const id of entry.related){
+    if(!extra && Math.abs(entry.id-id)===1)continue;
+    const item=catalog[id-1];
+    if(!item)continue;
+    const original=!entry.fest && item.extraTitle;
+    related.append(link((original?item.extraTitle:item.title)+' →',(original?'#exkurs/':'#blatt/')+id));
+  }
+  if(feast) {
+    const group=[[1,2,3],[8,9]].find(ids=>ids.includes(entry.id))||[];
+    for(const id of group.filter(id=>id!==entry.id)){
+      const item=catalog[id-1];
+      if(item?.feastTitle)related.append(link(item.feastTitle+' →','#brauch/'+id));
+    }
+    if(entry.id===9)related.append(link(catalog[7].title+' →','#blatt/8'));
+    if(entry.id===41)related.append(link(catalog[3].title+' →','#blatt/4'));
+  }
+  if(related.querySelector('a'))art.append(related);
+  const nav=node('nav','','stepnav');nav.setAttribute('aria-label','Blättern');
+  if(extra)nav.append(link('← Zum Kalenderblatt','#blatt/'+entry.id));
+  if(!extra && entry.id>1)nav.append(link('← Voriges Blatt','#blatt/'+(entry.id-1)));
+  nav.append(link('Zum Archiv','#archiv'));
+  if(!extra && entry.id<catalog.length){
+    const next=catalog[entry.id];
+    const nextLink=link('','#blatt/'+next.id,'nextleaf');
+    nextLink.append(node('small','Nächstes Kalenderblatt · '+new Intl.DateTimeFormat('de-DE',{day:'numeric',month:'long'}).format(dateOf(next))),node('span',next.title+' →'));
+    nav.append(nextLink);
+  }
+  art.append(nav);return art;
+}
+function fold(s){return s.toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss')}
+let archivePlace='';
+function matchesArchive(item, extra, query, date=''){
+  const places=extra?item.extraPlaces:item.places;
+  const title=extra?item.extraTitle:item.title;
+  const context=extra?item.extraContext:item.context;
+  if(!title || (archivePlace && !places?.includes(archivePlace)))return false;
+  return !query || fold([title,context,date,...(places||[])].join(' ')).includes(query);
+}
+function displayList(container, supplements){
+  container.replaceChildren();let month='',count=0;
+  const items=archiveMode==='released'?released():catalog;
+  const query=fold(searchQuery.trim());
+  for(const item of items){
+    const d=dateOf(item);
+    const match=matchesArchive(item,false,query,longDay.format(d));
+    const extraMatch=query && matchesArchive(item,true,query);
+
+    if(!match && !extraMatch)continue;
+    count++;if(month!==item.date.slice(0,7)){month=item.date.slice(0,7);container.append(node('h2',monthFormat.format(d),'mhead'))}
+    const showExtra=extraMatch && !match;
+    const row=link('',(showExtra?'#exkurs/':'#blatt/')+item.id,'row');row.dataset.entry=String(item.id);
+    const date=node('span',String(d.getDate()).padStart(2,'0'),'rowdate');date.append(node('small',shortDay.format(d)));
+    const copy=node('span');copy.append(node('span',showExtra?item.extraTitle:item.title,'rtitle'),node('span',showExtra?'Vertiefung · '+item.extraContext:item.context,'rcontext'));
+    const img=node('img');img.src=asset(showExtra?item.extraThumb:item.thumb);img.alt='';img.loading='lazy';img.onerror=()=>img.remove();row.append(date,copy,img);container.append(row);
+  }
+  const additional=catalog.filter(item=>matchesArchive(item,true,query) &&
+    (!query || !items.includes(item) || matchesArchive(item,false,query,longDay.format(dateOf(item)))));
+  supplements.hidden=!additional.length;
+  supplements.replaceChildren(node('summary','Weitere Artikel'));
+  for(const item of additional)supplements.append(link(item.extraTitle,'#exkurs/'+item.id));
+  if(!count)container.append(node('p',searchQuery||archivePlace?'Keine passenden Kalenderblätter in dieser Ansicht.':('Das erste Blatt erscheint am '+longDay.format(dateOf(catalog[0]))+'.'),'empty'));
+}
+function archivePage(){
+  const box=node('section','','archivepage');box.append(node('h1','Archiv'));const done=released().length;
+  box.append(node('p',done===0?'Die Ausgabe beginnt am '+longDay.format(dateOf(catalog[0]))+'. Hier kannst du bereits alle Blätter lesen.':done===catalog.length?'Alle '+catalog.length+' Kalenderblätter dieser Ausgabe.':done+' von '+catalog.length+' Kalenderblättern sind bis heute erschienen.','archintro'));
+  const search=node('label','','search'),inp=node('input');inp.type='search';inp.value=searchQuery;inp.placeholder='Ort, Thema oder Datum suchen';inp.setAttribute('aria-label',inp.placeholder);search.append(inp);box.append(search);
+  const list=node('div');const modes=node('div','','controls');
+  const extraList=node('details','','related');
+  const feastList=node('details','','related');
+  const update=()=>{
+    displayList(list,extraList);
+    const query=fold(searchQuery.trim());
+    const entries=catalog.filter(item=>item.feastTitle &&
+      (!archivePlace || item.places?.includes(archivePlace)) &&
+      (!query || fold(item.feastTitle+' '+item.feastContext).includes(query)));
+    feastList.hidden=!entries.length;
+    feastList.open=Boolean(query);
+    feastList.replaceChildren(node('summary','Woher kommt der Brauch?'));
+    for(const item of entries)feastList.append(link(item.feastTitle,'#brauch/'+item.id));
+  };
+  const placeLabel=node('label','','archive-place');
+  const placeTitle=node('span','Ort');placeTitle.id='archive-place-title';
+  const placeSelect=node('select');placeSelect.setAttribute('aria-labelledby',placeTitle.id);
+  const options=new Set(catalog.flatMap(item=>[...(item.places||[]),...(item.extraPlaces||[])]));
+  for(const place of ['',...Array.from(options).sort((a,b)=>a.localeCompare(b,'de'))]){
+    const option=node('option',place||'Alle Orte');option.value=place;placeSelect.append(option);
+  }
+  placeSelect.value=archivePlace;
+  placeSelect.onchange=()=>{archivePlace=placeSelect.value;update();};
+  placeLabel.append(placeTitle,placeSelect);box.append(placeLabel);
+  if(!archiveMode)archiveMode=done?'released':'all';
+  const buttons=[];for(const [id,title] of [['released','Bis heute'],['all','Alle '+catalog.length+' Blätter']]){
+    const b=node('button',title);b.type='button';b.setAttribute('aria-pressed',String(archiveMode===id));b.onclick=()=>{archiveMode=id;buttons.forEach(([key,button])=>button.setAttribute('aria-pressed',String(key===id)));update()};buttons.push([id,b]);modes.append(b);
+  }
+  if(done<catalog.length)box.append(modes);
+  box.append(feastList,list,extraList);update();
+  inp.addEventListener('input',()=>{searchQuery=inp.value;update()});
+  return box;
+}
+function zoomState(large){
+  stage.classList.toggle('large',large);scale.setAttribute('aria-pressed',String(large));scale.textContent=large?'Einpassen':'Vergrößern';if(!large)stage.scrollTo(0,0);
+}
+function showPic(i){
+  const f=activePictures[i-1];if(!f)return;
+  const im=stage.querySelector('img');im.src=asset(f.image);im.alt=f.alt;
+  viewer.querySelector('.picturecap').replaceChildren(caption(f,'div'));zoomState(false);
+  if(!viewer.open){document.body.classList.add('modal');viewer.showModal();document.querySelector('#close').focus({preventScroll:true})}
+}
+function hidePic(){
+  if(!viewer.open)return;const y=window.scrollY;viewer.close();document.body.classList.remove('modal');window.scrollTo(0,y);
+}
+function requestClose(){
+  if(history.state&&history.state.viewer){history.back();return}
+  history.replaceState(null,'','#'+route().base);render();
+}
+viewer.addEventListener('cancel',e=>{e.preventDefault();requestClose()});
+document.querySelector('#close').onclick=requestClose;scale.onclick=()=>zoomState(!stage.classList.contains('large'));
+stage.querySelector('img').onclick=scale.onclick;
+async function render(){
+  const serial=++revision;const r=route();
+  if(!r.picture)hidePic();
+  if(r.key!==viewKey){
+    const prev=viewKey;if(prev)positions.set(prev,window.scrollY);
+    const entry=r.archived?null:await getEntry(r.item.id,r.extra,r.feast);
+    if(serial!==revision)return;
+    const content=r.archived?archivePage():renderArticle(entry,r.base,r.extra,r.feast);
+    main.replaceChildren(r.base==='heute'?todayPage(content,entry):r.archived?content:storyWrap(content));
+    viewKey=r.key;
+    document.title=(r.archived?'Archiv':entry.title)+' · Münsterländer Lesebuch';
+    const active=r.archived?archiveLink:todayLink, inactive=r.archived?todayLink:archiveLink;
+    active.setAttribute('aria-current','page');inactive.removeAttribute('aria-current');
+    if(prev)main.focus({preventScroll:true});window.scrollTo(0,positions.get(r.key)||0);
+  }
+  if(r.picture&&!r.archived)showPic(r.picture);
+}
+function refreshDay(){
+  const next=isoToday();if(currentDay===next)return;
+  currentDay=next;viewKey='';if(catalog.length)render();
+}
+async function start(){
+  catalog=pack?pack.index:await loadJSON('index');currentDay=isoToday();await render();
+  window.addEventListener('hashchange',()=>render());
+  function refreshWeather(){
+    const card=main.querySelector('.weather');
+    if(card && currentDay===isoToday() && Date.now()-forecastRequest?.time>=900000) card.replaceWith(weatherCard(currentDay));
+  }
+  window.addEventListener('focus',()=>{refreshDay();refreshWeather()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshDay();refreshWeather()}});
+  setInterval(()=>{if(!document.hidden)refreshWeather()},60000);setInterval(refreshDay,30000);
+}
+const weatherStations = ['Münster', 'Ahaus', 'Münster/Osnabrück', 'Bocholt-Liedern', 'Borken'];
+const weatherNumber = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1 });
+const degrees = value => weatherNumber.format(value) + ' °C';
+const weatherUrl = 'https://api.open-meteo.com/v1/forecast?latitude=52.21&longitude=7.19&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,is_day,precipitation_probability&daily=weather_code,temperature_2m_min,temperature_2m_max,precipitation_probability_max&timezone=Europe%2FBerlin&forecast_days=1';
+let forecastRequest;
+let weatherArchive;
+let weatherExpanded = false;
+function forecastFor(day) {
+  if (forecastRequest?.day === day && Date.now() - forecastRequest.time < 900000) return forecastRequest.result;
+  const result = fetch(weatherUrl, { credentials: 'omit', signal: AbortSignal.timeout(9000) })
+    .then(response => { if (!response.ok) throw Error(); return response.json(); })
+    .then(data => data.daily.time[0] === day && [data.current.temperature_2m, data.daily.temperature_2m_min[0], data.daily.temperature_2m_max[0]].every(Number.isFinite) ? data : null)
+    .catch(() => null);
+  forecastRequest = {day, time: Date.now(), result};
+  return result;
+}
+function weatherCondition(code, daylight) {
+  if (!Number.isFinite(code)) return ['unknown','Keine Angabe','·'];
+  if (code <= 1) return daylight === 0 ? ['night','Klar','☾'] : ['sun','Sonnig','☀︎'];
+  if (code === 2) return ['mixed','Teilweise bewölkt',daylight === 0 ? '☾' : '☀︎'];
+  if (code === 3) return ['cloud','Bedeckt','☁︎'];
+  if (code <= 48) return ['fog','Nebel','≋'];
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return ['snow','Schnee','❄︎'];
+  if (code >= 95) return ['storm','Gewitter','ϟ'];
+  if ([56,57,66,67].includes(code)) return ['rain','Gefrierender Niederschlag','╱╱'];
+  return ['rain','Regen','╱╱'];
+}
+function weatherIcon(code, daylight) {
+  const [kind,label,glyph] = weatherCondition(code,daylight);
+  const icon = node('span',glyph,'weather-icon '+kind);
+  icon.setAttribute('role','img');
+  icon.setAttribute('aria-label',label);
+  icon.title=label;
+  return icon;
+}
+function hourlyForecast(live) {
+  const h=live.hourly;
+  if (!h?.time?.length) return null;
+  const start=live.current.time.slice(0,13);
+  const rows=h.time.map((time,i)=>({time,temp:h.temperature_2m?.[i],code:h.weather_code?.[i],day:h.is_day?.[i],rain:h.precipitation_probability?.[i]}))
+    .filter(row=>row.time.slice(0,13)>=start && Number.isFinite(row.temp));
+  if (!rows.length) return null;
+  const group=node('section','','weather-hourly');
+  const title=node('h3','Heute Stunde für Stunde');
+  title.id='hourly-heading'; group.setAttribute('aria-labelledby',title.id);
+  const strip=node('ul','','weather-strip');
+  strip.tabIndex=0;
+  strip.setAttribute('aria-label','Stundenwerte, horizontal scrollbar');
+  for (const hour of rows) {
+    const time=hour.time.slice(11,16);
+    const item=node('li','','weather-hour');
+    item.append(node('span',time,'weather-hour-time'),weatherIcon(hour.code,hour.day),node('strong',degrees(hour.temp)));
+    if (Number.isFinite(hour.rain)) {
+      const rain=node('span',hour.rain+' %','weather-hour-rain');
+      rain.setAttribute('aria-label',hour.rain+' Prozent Niederschlagswahrscheinlichkeit');
+      item.append(rain);
+    }
+    strip.append(item);
+  }
+  group.append(title,strip);
+  if (rows.some(hour=>Number.isFinite(hour.rain))) group.append(node('p','% = Niederschlagswahrscheinlichkeit','weather-legend'));
+  return group;
+}
+function plattForecast(code) {
+  if (!Number.isFinite(code)) return '';
+  if (code === 0 || code === 1) return 'De Sünne schient.';
+  if (code <= 3) return 'Et is wulkig.';
+  if (code <= 48) return 'Et is niäwelig.';
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'Et sniggt.';
+  if (code >= 95) return 'Et giff Gewitter.';
+  if ([56,57,66,67].includes(code)) return 'Et riägent, un et kann glatt wäern.';
+  return 'Et giff Riägen.';
+}
+function historicalSelection(rows, today) {
+  if (!today) return {row: rows[0], column: 2};
+  let best;
+  for (const row of rows) {
+    for (const column of [2,3]) {
+      const delta = Math.round((row[column] - today[column-2]) * 10) / 10;
+      if (!best || Math.abs(delta) > Math.abs(best.delta)) best = {row,column,delta};
+    }
+  }
+  return best;
+}
+const weatherWordsSource='https://www.dat-moensterlaenner-platt.de/home/buecher/das-riesenbecker-platt-dokumentation/dat-riesenbieckske-platt-un-dat-wiaer-sprichwoerter-redensarten-wortgebrauch/';
+function regionalWeatherNote(day, live) {
+  const date=day.slice(5);
+  const [kind]=weatherCondition(live?.current.weather_code,live?.current.is_day);
+  const codes=live?.hourly?.weather_code || [];
+  const hours=live?.hourly?.time || [];
+  const upcoming=codes.filter((code,i)=>hours[i]?.slice(0,13)>=live.current.time.slice(0,13));
+  let note;
+  if(date==='02-02'){
+    note=['Bauernregel','Lechmiss hell un klaor, giff ’n guet (Roggen)jaohr.','Ein heller Lichtmesstag galt als Zeichen für ein gutes Roggenjahr.'];
+  } else if(date==='11-01'){
+    note=['Wetterrede','Te Allerhillgen gaff ’t oft all ’n Schniäk.','Zu Allerheiligen erinnerte man sich in Riesenbeck an frühe Wintereinbrüche.'];
+  } else if(date==='06-24'){
+    note=['Bauernregel','Sünte Janns rüset gärne.','Zum Johannistag am 24. Juni rechnete man in Riesenbeck mit ungemütlichem Wetter.'];
+  } else if(date.startsWith('05-') && (kind==='rain' || upcoming.some(code=>weatherCondition(code)[0]==='rain'))){
+    note=['Bauernregel','Mairiängen breng Siängen.','Mairegen bringt Segen. Der Spruch verbindet den Frühlingsregen mit der Hoffnung auf gutes Wachstum.'];
+  } else if(upcoming.some(code=>[0,1].includes(code)) && upcoming.some(code=>[80,81,82].includes(code))){
+    note=['Bauernregel','Sonne auf dem nassen Zweig','In Riesenbeck deutete man Sonnenschein auf nassen Zweigen als Zeichen dafür, dass bald wieder ein Schauer kommt.'];
+  } else if(kind==='fog'){
+    note=['Wetterwort','Niëwel','So heißt Nebel im dokumentierten Riesenbecker Platt.'];
+  } else if(kind==='rain' && live.current.temperature_2m<=6){
+    note=['Wetterwort','schudderig Wiär','So bezeichnete man nasskaltes Wetter.'];
+  }
+  if(!note)return null;
+  const [label,word,description]=note;
+  const section=node('details','','regional-weather');
+  const summary=node('summary');
+  summary.append(node('span',label+' · Riesenbeck','weather-history-title'),node('strong',word));
+  section.append(summary,node('p',description),link('Wetterreden im Riesenbecker Platt ↗',weatherWordsSource));
+  return section;
+}
+function weatherCard(day) {
+  const box = node('section','','weather');
+  box.setAttribute('aria-label','Wetter in Ochtrup');
+  const current = node('div','','weather-current');
+  const details = node('details','','weather-history');
+  const summary = node('summary','Wetter am selben Tag früher');
+  details.open = weatherExpanded;
+  details.ontoggle = () => { if (details.isConnected) weatherExpanded = details.open; };
+  details.append(summary);
+  current.append(node('h2','Wetter in Ochtrup'),node('p','Wetter wird geladen …'));
+  box.append(current,details);
+  weatherArchive ??= pack?.weather ? Promise.resolve(pack.weather) : loadJSON('wetter').catch(() => null);
+  const archive = weatherArchive.then(data => {
+    if (!data) weatherArchive = undefined;
+    return data;
+  });
+  let data, live;
+  function showHistory() {
+    const rows = data?.days[day.slice(5).replace('-','')];
+    if (!rows?.length) {
+      if (data === null) summary.textContent = 'Wetterarchiv derzeit nicht verfügbar';
+      return;
+    }
+    const daily = live?.daily;
+    const match = historicalSelection(rows, daily && [daily.temperature_2m_min[0],daily.temperature_2m_max[0]]);
+    const [year,station,low,high,rain,snow] = match.row;
+    const date = longDay.format(dateOf({date: year+'-'+day.slice(5)}));
+    const label = match.column === 2 ? 'Tief' : 'Hoch';
+    const value = degrees(match.row[match.column]);
+    summary.replaceChildren(
+      node('span','Wetter am selben Tag früher','weather-history-title'),
+      node('span',date+' · '+weatherStations[station],'weather-date'),
+      node('strong',value+' '+label));
+    if (match.delta) summary.append(node('span',degrees(Math.abs(match.delta))+(match.delta < 0 ? ' kälter' : ' wärmer')+' als das heutige '+label,'weather-compare'));
+    else if (match.delta === 0) summary.append(node('span','Entspricht dem heutigen '+label,'weather-compare'));
+    const metrics = node('dl','','weather-metrics');
+    const values = [['Tief',degrees(low)],['Hoch',degrees(high)],['Niederschlag',weatherNumber.format(rain)+' mm']];
+    if (snow !== null) values.push(['Schneehöhe',weatherNumber.format(snow)+' cm']);
+    for (const [title,value] of values) {
+      const item = node('div');item.append(node('dt',title),node('dd',value));metrics.append(item);
+    }
+    const detail = node('div','','weather-detail');
+    detail.append(metrics,link('DWD-Tageswerte · '+weatherStations[station]+' ↗',data.sources[station]));
+    details.replaceChildren(summary,detail);
+  }
+  archive.then(result => { data = result; showHistory(); });
+  forecastFor(day).then(result => {
+    live = result;
+    const title = current.querySelector('h2');
+    current.replaceChildren(title);
+    if (!live) {
+      current.append(node('p','Aktuelle Vorhersage nicht verfügbar.'));
+    } else {
+      const d = live.daily;
+      const [kind]=weatherCondition(live.current.weather_code,live.current.is_day);
+      box.dataset.sky=live.current.is_day === 0 ? 'night' : kind;
+      const date=new Intl.DateTimeFormat('de-DE',{day:'numeric',month:'long'}).format(dateOf({date:day}));
+      title.append(node('span',date,'weather-today'));
+      const hero=node('div','','weather-hero');
+      const now=node('div');
+      now.append(node('strong',degrees(live.current.temperature_2m),'weather-temp'),
+        node('span','Stand '+live.current.time.slice(11,16)+' Uhr','weather-time'));
+      hero.append(now,weatherIcon(live.current.weather_code,live.current.is_day));
+      current.append(hero);
+      const platt=plattForecast(d.weather_code[0]);
+      if (platt) current.append(node('p',platt,'weather-platt'));
+      current.append(node('p','Tief '+degrees(d.temperature_2m_min[0])+' · Hoch '+degrees(d.temperature_2m_max[0]),'weather-range'));
+      const hourly=hourlyForecast(live);
+      if (hourly) current.append(hourly);
+      current.append(link('Vorhersage: Open-Meteo ↗','https://open-meteo.com/'));
+    }
+    const note=regionalWeatherNote(day,live);
+    if(note)details.before(note);
+    showHistory();
+  });
+  return box;
+}
+
+// ---- Heute-Seite im Kartenlayout: Kopf mit Namenstag, Wetter, Blatt, Gedenkportal ----
+const inApp = location.hostname === 'lesebuch.invalid';
+const fullDate = new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+let namedays;
+function greeting(){const h=new Date().getHours();return h<11?'Guten Morgen!':h<18?'Guten Tag!':'Guten Abend!'}
+function cardHead(icon,label,id){
+  const h=node('h2');if(id)h.id=id;
+  const i=node('span',icon,'ico');i.setAttribute('aria-hidden','true');
+  h.append(i,node('span',label,'label'));return h;
+}
+function namedayBadge(){
+  const p=node('p','','nameday-badge');
+  const flower=node('span','🌸 ');flower.setAttribute('aria-hidden','true');
+  const names=node('span','','names');
+  const more=link('Wer hat heute Namenstag? ↗','https://namenstage.katholisch.de/');
+  p.append(flower,names,more);
+  namedays ??= (pack?.namedays ? Promise.resolve(pack.namedays) : loadJSON('namenstage')).catch(()=>null);
+  namedays.then(data=>{
+    const list=data?.tage?.[currentDay.slice(5).replace('-','')];
+    if(!list?.length)return;
+    names.textContent='Namenstag: '+list.slice(0,4).join(', ')+' · ';
+    more.textContent='mehr ↗';
+  });
+  return p;
+}
+function todayPage(article, entry){
+  const page=node('div','','todaypage');
+  const head=node('header','','dayhead');
+  const heading=node('h1',fullDate.format(dateOf({date:currentDay})).replace(/, (\d)/,', $1'),'today-heading');
+  const first=catalog[0].date, last=catalog[catalog.length-1].date;
+  let note;
+  if(currentDay<first) note='Vorschau · Das Lesebuch beginnt am '+longDay.format(dateOf({date:first}))+'.';
+  else if(currentDay>last) note='Das letzte Blatt dieser Ausgabe · Alle Blätter stehen im Archiv.';
+  else note='Blatt '+entry.id+' von '+catalog.length;
+  head.append(node('p',greeting(),'greeting'),heading,namedayBadge(),node('p',note,'leafnote'));
+  const story=node('section','','story-card');
+  story.setAttribute('aria-label','Das Blatt für heute');
+  const label=node('p','','story-label');
+  const ico=node('span','📖','ico');ico.setAttribute('aria-hidden','true');
+  label.append(ico,node('span',entry.date===currentDay?'Das Blatt für heute':entry.date>currentDay?'Vorschau auf Blatt '+entry.id:'Blatt '+entry.id,'label'));
+  const bar=article.querySelector('.datebar');
+  if(bar){if(entry.date===currentDay)bar.remove();else bar.replaceWith(node('p',longDay.format(dateOf(entry)),'story-date'))}
+  story.append(label,article);
+  page.append(head,weatherCard(currentDay),story,memorialCard(),creditsBox());
+  return page;
+}
+
+// ---- Gedenkportal (Volkery Bestattungen, Ochtrup) ----
+const memorialBase='https://gemeinsam-trauern.volkery-bestattungen.de';
+function memorialCard(){
+  const box=node('aside','','memorial');
+  box.append(cardHead('🕯️','Gedenkportal'),node('p','Gedenkseiten bei Volkery Bestattungen'));
+  const list=node('ul'),status=node('small','Wird geladen …','memorial-status');
+  box.append(list,status,link('Zum Gedenkportal von Volkery ↗',memorialBase+'/'));
+  (async()=>{
+    try{
+      if(!inApp)throw Error();
+      const r=await fetch('/gedenken.json',{cache:'no-store'});if(!r.ok)throw Error();
+      const data=await r.json();if(!Array.isArray(data.orders))throw Error();
+      const entries=data.orders.filter(x=>x.fullName&&/^\/begleiten\/[a-z0-9_%.-]+$/i.test(x.relativeUri)).slice(0,4);
+      list.replaceChildren(...entries.map(x=>{
+        const li=node('li');li.append(link(x.fullName,memorialBase+x.relativeUri));
+        if(x.dateOfDeath)li.append(node('small','Gestorben am '+x.dateOfDeath));return li;
+      }));
+      status.textContent=entries.length?'Stand '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr':'Keine Einträge verfügbar.';
+    }catch{status.textContent='Abruf derzeit nicht möglich. Die Übersicht findest du bei Volkery.'}
+  })();
+  return box;
+}
+function creditsBox(){
+  const box=node('footer','','credits');box.append(node('h2','Quellen und Hinweise'));
+  const ul=node('ul');
+  const item=(label,...parts)=>{const li=node('li');li.append(node('b',label+': '),...parts);ul.append(li)};
+  item('Wetter',link('Open-Meteo','https://open-meteo.com/'),' · Rückblick: ',link('Deutscher Wetterdienst','https://www.dwd.de/'));
+  item('Namenstage','Liste nach dem katholischen Heiligenkalender, ohne Gewähr · ',link('katholisch.de','https://namenstage.katholisch.de/'));
+  item('Gedenkseiten',link('Volkery Bestattungen',memorialBase+'/'));
+  box.append(ul);
+  return box;
+}
+
+start().catch(e=>{console.error(e);main.replaceChildren(node('h1','Lesebuch nicht verfügbar'),node('p','Bitte öffne die App erneut.'))});
+function storyWrap(article){const s=node('section','','story-card single');s.append(article);return s}

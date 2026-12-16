@@ -1,0 +1,8 @@
+# Schlüssel, Builds und geschützte Abbildungen gehören nie ins öffentliche Repository
+*.p12
+*.jks
+*.pem
+*.apk
+Browser/
+Quellcode/app/src/main/assets/privat/
+__pycache__/
