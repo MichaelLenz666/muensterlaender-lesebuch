@@ -536,7 +536,7 @@ function creditsBox(){
   item('Platt-Wort','Karl Wagenfeld, Pflanzennamen im Plattdeutschen des Münsterlandes (1911/12)');
   item('1498','Joachim Hartig (Hg.), Register der Willkommschatzung, Historische Kommission für Westfalen');
   item('Denkmäler','Denkmalliste der Stadt Ochtrup nach Wikipedia, Fotos von Wikimedia Commons mit Urheber am Bild');
-  item('Zeitung','zeit.punktNRW, Zeitungsportal NRW, jeweils mit Link zur Ausgabe');
+  item('Zeitung','Deutsches Zeitungsportal (Digitalisate der ULB Münster u. a.), jeweils mit Link zur Ausgabe');
   item('Gedenkseiten',link('Volkery Bestattungen',memorialBase+'/'));
   box.append(ul);
   return box;
@@ -683,6 +683,6 @@ function newspaperCard(day){
   box.append(cardHead('📰','Die Zeitung vor 100 Jahren'));
   box.append(node('p',z.kopf,'news-head'));
   for(const m of z.meldungen){const p=node('p','','news-item');if(m.titel)p.append(node('b',m.titel+' '));p.append(m.text);box.append(p)}
-  const src=node('p','','hist-source');src.append(z.blatt+', ',link('Ausgabe bei zeit.punktNRW ↗',z.url));box.append(src);
+  const src=node('p','','hist-source');src.append('Quelle: ',link('Ausgabe im Deutschen Zeitungsportal ↗',z.url),' · Zusammengefasst nach dem OCR-Text');box.append(src);
   return box;
 }
