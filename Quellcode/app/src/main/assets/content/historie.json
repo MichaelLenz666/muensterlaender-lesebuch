@@ -38,6 +38,17 @@
      "t": "Liste der Baudenkmäler in Ochtrup, Wikipedia",
      "u": "https://de.wikipedia.org/wiki/Liste_der_Baudenkm%C3%A4ler_in_Ochtrup"
     }
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 25. Dezember 1926",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/MICMVUELCIR7J63WVXU2CJKSAJSJIXA6?issuepage=3",
+    "meldungen": [
+     {
+      "titel": "Holzverkauf bei Haus Welbergen.",
+      "text": "Die von Druffelsche Verwaltung in Welbergen bei Ochtrup lädt für Mittwoch, den 29. Dezember, 10 Uhr, zum Holzverkauf in den Forsten von Haus Welbergen ein: 60 Eichen „für Schreiner, Wagenbauer, Bauholz“, Buchen, Klafterholz und 200 eichene Zaunpfähle. Treffpunkt ist die Wirtschaft Horstmann in Welbergen. Bis zu den Bahnstationen Metelen-Land und Langenhorst ist es laut Anzeige je eine halbe Stunde."
+     }
+    ]
    }
   },
   "2026-12-25": {
@@ -81,6 +92,21 @@
     "bild": "ochtrup",
     "antwort": "Ochtrup",
     "text": "Leicht zum Einstieg: Das ist Ochtrup um 1840, mit der Kirche St. Lamberti in der Mitte."
+   },
+   "zeitung": {
+    "kopf": "Westfälischer Merkur, 25. Dezember 1926",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/MJO5IC5D55HJAXXYHG6BFNTHMBI6F5JO?issuepage=2",
+    "meldungen": [
+     {
+      "titel": "Legden plant ein Sängerfest.",
+      "text": "Der Männergesangverein „Liedertafel“ wird im Sommer 75 Jahre alt. Die Vorstände der Legdener Vereine legen das große Fest auf den 2. und 3. Juli; das Festzelt kommt in den Garten des Vereinswirts."
+     },
+     {
+      "titel": "Rektoratschule.",
+      "text": "Für die private Rektoratschule hat sich ein Schulverein gegründet. Die Schule besuchen 52 Schüler."
+     }
+    ]
    }
   },
   "2026-12-26": {
@@ -104,6 +130,17 @@
     "deutsch": "Mistel",
     "spruch": "",
     "erkl": ""
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 27. Dezember 1926",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/HD4ZNC4JGPYELJKWTZOFDVQBMPFH6QZP?issuepage=3",
+    "meldungen": [
+     {
+      "titel": "Radrennen in der Halle Münsterland.",
+      "text": "Am zweiten Weihnachtstag wird in Münster die neue Winter-Radrennbahn in der Halle Münsterland eröffnet. Oberbürgermeister Dr. Sperlich übergibt sie mit einer kurzen Ansprache, die Halle ist dicht besetzt, und die Zeitung nennt den Tag sportlich wie finanziell „einen vollen Erfolg“."
+     }
+    ]
    }
   },
   "2026-12-27": {
@@ -137,6 +174,17 @@
     "deutsch": "Efeu",
     "spruch": "",
     "erkl": "Wurde in Gärten und auf Gräbern gepflanzt."
+   },
+   "zeitung": {
+    "kopf": "Dorstener Volkszeitung, 27. Dezember 1926",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/2JZT7MJTERL544W3CTKWDQMTYDDB7VYD?issuepage=3",
+    "meldungen": [
+     {
+      "titel": "Jagdunfall bei Schüttorf.",
+      "text": "Auf einer Treibjagd bei Samern trifft ein abgepralltes Schrotkorn einen Jäger ins linke Auge, das Auge ist verloren. Die Zeitung betont, dass „keineswegs leichtsinniges Verschulden“ vorlag."
+     }
+    ]
    }
   },
   "2026-12-28": {
@@ -166,6 +214,17 @@
     "bild": "wolter",
     "name": "Wolter",
     "text": "Mitten in der Oster Heide liegt um 1840 der Hof Wolter. Auf der heutigen Karte steht an derselben Stelle „Wolters“, und ein Flurstück nördlich davon heißt „Bei Wolter“. Der Name hat die fast 200 Jahre überdauert."
+   },
+   "zeitung": {
+    "kopf": "Beckumer Volks-Zeitung, 28. Dezember 1926",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/OWDDPV4TZZM766P4QASDNGIS3VCUDGCE?issuepage=2",
+    "meldungen": [
+     {
+      "titel": "Ochtrup bei der Lehrertagung.",
+      "text": "Auf einer Versammlung, bei der es um die Landlehrer und die katholische Bekenntnisschule geht, werden Anträge der Ortsvereine Stadtlohn und Ochtrup verlesen. Ein Landtagsabgeordneter verspricht, die Anregungen ins Parlament zu tragen, warnt aber: Preußens Finanzen seien „nicht als rosig“ zu bezeichnen."
+     }
+    ]
    }
   },
   "2026-12-29": {
@@ -257,6 +316,17 @@
     "deutsch": "Wacholder",
     "spruch": "",
     "erkl": "Meist als „Wiäckeltenstruk“, der Wacholderstrauch."
+   },
+   "zeitung": {
+    "kopf": "Westfälischer Merkur, 30. Dezember 1926",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/DKHNHUHJAO2VCPGURIGRZH5NOE3Q25ZQ?issuepage=2",
+    "meldungen": [
+     {
+      "titel": "Neuer Pfarrer in Epe.",
+      "text": "Der neue katholische Pfarrer wird an der Grenze zwischen Gronau und Epe von der Kirchengemeinde empfangen. Ein Festzug aus Radfahrern und Reitern begleitet ihn durch die beflaggte Straße zur Kirche. Am Montag folgt die kirchliche Einführung durch den Dechanten aus Ahaus."
+     }
+    ]
    }
   },
   "2026-12-31": {
@@ -292,6 +362,17 @@
      "t": "Liste der Baudenkmäler in Ochtrup, Wikipedia",
      "u": "https://de.wikipedia.org/wiki/Liste_der_Baudenkm%C3%A4ler_in_Ochtrup"
     }
+   },
+   "zeitung": {
+    "kopf": "Westfälischer Merkur, 31. Dezember 1926",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/DIOGUUN5E2NDFEMYVXWIACKBIJGU3NGW?issuepage=2",
+    "meldungen": [
+     {
+      "titel": "Metelener Pfarrer wird Dechant.",
+      "text": "Nach der Neueinteilung der Dekanate ernennt das Bistum neue Dechanten. Pfarrer Dr. Joseph Genius aus Metelen wird Dechant im Dekanat Burgsteinfurt, Pfarrer Franz Roemer aus Mesum im Dekanat Rheine."
+     }
+    ]
    }
   },
   "2027-01-01": {
@@ -344,6 +425,17 @@
     "bild": "welbergen",
     "antwort": "Welbergen",
     "text": "Das ist Welbergen, heute Ortsteil von Ochtrup, mit dem Wasserschloss Haus Welbergen."
+   },
+   "zeitung": {
+    "kopf": "Westfälischer Merkur, 1. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/RQOF7ZBBEU3OCRLSHBD6GM2EVVT5RU4T?issuepage=3",
+    "meldungen": [
+     {
+      "titel": "Fußball am Neujahrstag.",
+      "text": "Der F.C. Gronau spielt in Schüttorf, Vorwärts Gronau empfängt Sparta Nordhorn, den Spitzenreiter der Nordkreisliga. Der Vorbericht ist ehrlich: An einem Sieg der Gäste „dürfte nicht zu zweifeln sein“."
+     }
+    ]
    }
   },
   "2027-01-02": {
@@ -376,6 +468,17 @@
     "deutsch": "Eichel",
     "spruch": "",
     "erkl": ""
+   },
+   "zeitung": {
+    "kopf": "Westfälischer Merkur, 1. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/RQOF7ZBBEU3OCRLSHBD6GM2EVVT5RU4T?issuepage=4",
+    "meldungen": [
+     {
+      "titel": "100 Sänger in Legden.",
+      "text": "An beiden Weihnachtstagen singt der auf 100 Sänger verstärkte Kirchenchor in Legden die Apostelmesse von Mitterer für fünfstimmigen gemischten Chor. Das zeige, wie gut sich der Chor seit dem Bezirks-Cäcilienfest im Sommer entwickelt habe."
+     }
+    ]
    }
   },
   "2027-01-03": {
@@ -460,6 +563,17 @@
     "bild": "bierbaum",
     "name": "Bierbaum",
     "text": "Um 1840 liegen hier die Höfe Bierbaum, Buckholt und Ransmann dicht beieinander am Rand der Heide. Heute erinnert die Flur „Ransmanns Kamp“ an den Nachbarn, auch „Wolters“ und „Nienkötter“ stehen auf der Karte. Schieb den Regler und such die alten Hofstellen."
+   },
+   "zeitung": {
+    "kopf": "Westfälischer Merkur, 4. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/GHCNT4UDI2R2FVFJIMRHKZ2QSUYSU4QM?issuepage=2",
+    "meldungen": [
+     {
+      "titel": "Schöppingen zählt nach.",
+      "text": "1926 meldet das Standesamt 13 Eheschließungen, 89 Geburten und 43 Sterbefälle (1925: 18, 101 und 46). Die Viehzählung vom 1. Dezember ergibt in der Gemeinde Schöppingen 43 Pferde, 267 Rinder, 359 Schweine, 34 Ziegen, 1279 Stück Federvieh und 20 Bienenstöcke."
+     }
+    ]
    }
   },
   "2027-01-05": {
@@ -499,6 +613,17 @@
     "seite": 314,
     "url": "https://www.lwl.org/hiko-download/HiKo-Reihe_030_Band_005_Teil_1_reduziert_%282017%29.pdf#page=335",
     "text": "„Potter“ heißt Töpfer. In der Ochtruper Liste stehen mehrere: Potter Johan, Potter Berndt, Potter Euert und Potters Gese. Das Töpferhandwerk hat in Ochtrup eine lange Geschichte, bis heute gibt es die Töpferstraße."
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 4. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/CI3W54FJAXU5MJEB2KFTEVIFRE7WI2BE?issuepage=2",
+    "meldungen": [
+     {
+      "titel": "Hemmschuh auf dem Gleis.",
+      "text": "Am Neujahrstag bemerkt der Lokführer des Mittagszuges aus Gronau etwa 500 Meter vor dem Bahnhof Burgsteinfurt einen Hemmschuh auf den Schienen und bringt den Zug rechtzeitig zum Stehen. Ob Anschlag oder Fahrlässigkeit, ist noch ungeklärt."
+     }
+    ]
    }
   },
   "2027-01-06": {
@@ -536,6 +661,17 @@
     "deutsch": "Erlen",
     "spruch": "„Vosse Haor un Jällenholt waßt selten op gueden Grund.“",
     "erkl": "Fuchsrotes Haar und Erlenholz wachsen selten auf gutem Grund."
+   },
+   "zeitung": {
+    "kopf": "Westfälischer Merkur, 6. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/QVEX2FFJW74XV42ZM3BYKZHRGGW4IKO6?issuepage=2",
+    "meldungen": [
+     {
+      "titel": "300 Jahre Coesfelder Sodalität.",
+      "text": "Die Marianische Sodalität in Coesfeld wird 300 Jahre alt und will im Juni feiern, mit zwei neuen Fahnen und einer Festschrift. Sie hat rund 1300 Mitglieder, bei 14 000 Einwohnern in Stadt und Land mehr als jeder Zehnte."
+     }
+    ]
    }
   },
   "2027-01-07": {
@@ -631,6 +767,17 @@
     "bild": "metelen",
     "antwort": "Metelen",
     "text": "Das ist Metelen, der alte Stiftsort an der Vechte."
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 8. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/EBQT736FOPCYBAXXIXFO7XXQ2KIDCKJG?issuepage=5",
+    "meldungen": [
+     {
+      "titel": "Ein Motorrad und die Grenze.",
+      "text": "Vor dem Schöffengericht: Ein Schlosser hatte in der Inflationszeit in Gronau ein Motorrad für Gulden an einen Holländer verkauft, es zur „Reparatur“ wieder abgeholt und wollte damit über die Grenze. Das Rad fand sich Wochen später in einer Scheune, den Mann erwischte die Polizei erst Jahre später in Düsseldorf."
+     }
+    ]
    }
   },
   "2027-01-09": {
@@ -654,6 +801,17 @@
     "deutsch": "Pappeln",
     "spruch": "",
     "erkl": ""
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 9. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/IFAQ7FVJPZHTGE3DDCML2YHNFVVLRJ53?issuepage=3",
+    "meldungen": [
+     {
+      "titel": "28 000 Mark aus der Sparkasse.",
+      "text": "In Burgsteinfurt hat ein junger Sparkassenangestellter von 1924 bis 1926 insgesamt 28 000 Mark unterschlagen. Er hatte mit Wertpapieren spekuliert, die fielen statt stiegen, und die Löcher mit einem erfundenen Konto und nicht abgelieferten Einzahlungen gestopft."
+     }
+    ]
    }
   },
   "2027-01-10": {
@@ -691,6 +849,17 @@
     "deutsch": "Heidekraut",
     "spruch": "„Dat de Heide wackelt.“",
     "erkl": "Jemanden schlagen, „dass die Heide wackelt“."
+   },
+   "zeitung": {
+    "kopf": "Westfälischer Merkur, 9. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/2DAAPVORPVGTWRTFKBK6I33KTIRQLZZ2?issuepage=2",
+    "meldungen": [
+     {
+      "titel": "Rheine will ein Oberlyzeum.",
+      "text": "Im Lyzeum fragt man die Schülerinnen, wer weiterlernen möchte. Eltern aus Rheine und Umgebung verbinden das mit dem Ausbau zum Oberlyzeum. Ein Studium auswärts koste mindestens 1000 bis 1200 Mark, schreibt die Zeitung, das könnten sich viele Familien nicht leisten."
+     }
+    ]
    }
   },
   "2027-01-11": {
@@ -765,6 +934,17 @@
     "seite": 313,
     "url": "https://www.lwl.org/hiko-download/HiKo-Reihe_030_Band_005_Teil_1_reduziert_%282017%29.pdf#page=334",
     "text": "„Hoetmeker“ ist der Hutmacher. Auch Jurgien Hoetmeker und Michael Hoetmeker stehen in der Liste. Viele heutige Familiennamen sind so entstanden: aus dem Beruf, den jemand im Dorf ausübte."
+   },
+   "zeitung": {
+    "kopf": "Westfälischer Merkur, 12. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/J2MVXTZDHPBPDLW2HFLI32OP6CUHWPME?issuepage=3",
+    "meldungen": [
+     {
+      "titel": "Ein Pfarrerleben.",
+      "text": "In seinem Heimatort bei Mesum wird Pfarrer i. R. Joseph Niehoff-Werning beerdigt, geboren 1860, Priester seit 1885. Er war Kaplan in Rhede und Nordkirchen, Pfarrer in Marienthal und Pfalzdorf und zuletzt Rektor an der Klosterkirche Maria Hamicolt."
+     }
+    ]
    }
   },
   "2027-01-13": {
@@ -793,6 +973,17 @@
     "deutsch": "Pilz, wörtlich „Krötenstuhl“",
     "spruch": "„Dao waßt em de Peddenstöhl op’n Puckel.“",
     "erkl": "Bei Dauerregen „wachsen einem die Pilze auf dem Rücken“."
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 13. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/4JPOCOSIU4354OEX7E6NTS7C4FJB4IPA?issuepage=11",
+    "meldungen": [
+     {
+      "titel": "Bauern und Handwerk halten zusammen.",
+      "text": "In Coesfeld beraten Landwirtschaft, gewerblicher Mittelstand und Industrie, die seit einer Kundgebung in Dülmen enger zusammenarbeiten. Hauptthema ist die Steuerlast, die die Versammlung „unerträglich“ nennt."
+     }
+    ]
    }
   },
   "2027-01-14": {
@@ -827,6 +1018,17 @@
      "t": "Liste der Baudenkmäler in Ochtrup, Wikipedia",
      "u": "https://de.wikipedia.org/wiki/Liste_der_Baudenkm%C3%A4ler_in_Ochtrup"
     }
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 14. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/UPEJB7YJ5ZODAFVSOQWDBQVFH2M2AA3H?issuepage=2",
+    "meldungen": [
+     {
+      "titel": "Ein Regimentsdenkmal für Gronau.",
+      "text": "Die Vereine der ehemaligen 17er beschließen, das Denkmal des Infanterie-Regiments Graf Barfuß Nr. 17 in Gronau zu bauen, der Kriegsgarnison. Die Friedensgarnison Mörchingen in Lothringen ist verloren, und viele Soldaten des Regiments kamen aus dem Münsterland. Das Ehrenmal soll in den Park kommen."
+     }
+    ]
    }
   },
   "2027-01-15": {
@@ -938,6 +1140,17 @@
     "deutsch": "Schneeglöckchen",
     "spruch": "",
     "erkl": "Auch Nakenjüfferkes, „nackte Jüngferchen“."
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 17. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/KEJ7QLDUA2RSY3TORMIPEUVTAM7PLUWA?issuepage=1",
+    "meldungen": [
+     {
+      "titel": "Hölderlin in Münster.",
+      "text": "Die Sprechkünstlerin Vilma Mönckeberg trägt zum zweiten Mal in Münster Gedichte von Hölderlin vor. Der Saal der Westfälischen Schule für Bewegung, Sprache und Musik kann die Besucher kaum fassen."
+     }
+    ]
    }
   },
   "2027-01-18": {
@@ -971,6 +1184,17 @@
     "bild": "heuwer",
     "name": "Heuwer",
     "text": "Um 1840 stehen hier die Höfe Heuwer und Sünker nebeneinander, umgeben von Heide. Den Namen Sünker zeigt auch die heutige Karte noch, unten im Ausschnitt."
+   },
+   "zeitung": {
+    "kopf": "Westfälischer Merkur, 18. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/LX6VS42EVGJGOGJ5YGDABZYZTISST3H3?issuepage=3",
+    "meldungen": [
+     {
+      "titel": "Coesfeld trauert um seinen Dechanten.",
+      "text": "„Wohl noch niemals“ habe Coesfeld einen solchen Leichenzug gesehen wie bei der Beerdigung von Dechant Kösters. Tausende kamen in den Tagen davor zur Aufbahrung, das Requiem ist in St. Lamberti, und Bischof Johannes Poggenburg, ein Studienfreund des Verstorbenen, ist dabei."
+     }
+    ]
    }
   },
   "2027-01-19": {
@@ -1002,6 +1226,21 @@
     "seite": 314,
     "url": "https://www.lwl.org/hiko-download/HiKo-Reihe_030_Band_005_Teil_1_reduziert_%282017%29.pdf#page=335",
     "text": "„de Weuer“ bedeutet „der Weber“. Hier ist der Beruf noch deutlich als Beiname zu erkennen, mit Artikel. An anderer Stelle heißt es schon „Weuer Iacob“, fast wie ein Familienname."
+   },
+   "zeitung": {
+    "kopf": "Westfälischer Merkur, 20. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/I3IRI2UDEXOIVJ7YRJG3Z6IY67JKIZFZ?issuepage=2",
+    "meldungen": [
+     {
+      "titel": "Rheine plant den Festzug.",
+      "text": "Zur 600-Jahr-Feier im September soll ein großer historischer Festzug ziehen: Germanen, Christianisierung, die Verleihung der Stadtrechte 1327, Burgmannshöfe, der Dreißigjährige Krieg, Bernhard von Galen, die Franziskaner, Schützengilden und Ziegenhirten, bis zur Textilindustrie."
+     },
+     {
+      "titel": "Zweite Emsbrücke.",
+      "text": "Bald soll der Bau einer zweiten Emsbrücke aus Beton beginnen."
+     }
+    ]
    }
   },
   "2027-01-20": {
@@ -1031,6 +1270,17 @@
     "deutsch": "Brennnessel",
     "spruch": "„Kloke Höhner leggt auk wull äs in de Nietteln.“",
     "erkl": "Auch kluge Hühner legen mal in die Nesseln: Missgeschick trifft jeden."
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 20. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/ALU54I5TS75ASZEGBYHLQRUTCRYXTT32?issuepage=5",
+    "meldungen": [
+     {
+      "titel": "Eisenbahner tagen in Rheine.",
+      "text": "Fünf Stunden lang beraten die Arbeiter der Ausbesserungs- und Betriebswerke aus dem Bezirk Münster in Rheine. Am Ende steht eine Entschließung: Die Löhne der Eisenbahner seien vielerorts deutlich zu niedrig."
+     }
+    ]
    }
   },
   "2027-01-21": {
@@ -1070,6 +1320,17 @@
      "t": "Liste der Baudenkmäler in Ochtrup, Wikipedia",
      "u": "https://de.wikipedia.org/wiki/Liste_der_Baudenkm%C3%A4ler_in_Ochtrup"
     }
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 23. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/KJ6XKUNUQUSOFOGLCRXQO6IKBDPWV5UX?issuepage=5",
+    "meldungen": [
+     {
+      "titel": "Kolonialgesellschaft in Rheine.",
+      "text": "Im Zentralhotel tagt erstmals die neue Ortsabteilung der Deutschen Kolonialgesellschaft, Landrat Russell ist dabei. Nach zwei Monaten zählt sie schon 65 Mitglieder."
+     }
+    ]
    }
   },
   "2027-01-22": {
@@ -1109,6 +1370,17 @@
     "bild": "gronau",
     "antwort": "Gronau",
     "text": "Das ist Gronau, die Stadt an der Grenze zu den Niederlanden."
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 23. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/KJ6XKUNUQUSOFOGLCRXQO6IKBDPWV5UX?issuepage=6",
+    "meldungen": [
+     {
+      "titel": "Ein Lehrer fehlt.",
+      "text": "Die Gemeindevertretung Rheine links der Ems bewilligt eine Vertretung für den einzigen evangelischen Lehrer der Schule in Dutum, der seit Wochen krank ist, rund 200 Mark im Monat. Die Kinder hätten schon lange keinen geordneten Unterricht mehr."
+     }
+    ]
    }
   },
   "2027-01-23": {
@@ -1141,6 +1413,17 @@
     "deutsch": "Saubohnen, dicke Bohnen",
     "spruch": "„Drei Baunen sind so gued äs ne Mul vull Braut.“",
     "erkl": "Drei Bohnen sind so gut wie ein Mund voll Brot."
+   },
+   "zeitung": {
+    "kopf": "Westfälischer Merkur, 23. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/JS3VV3KPHA5S545W6IVLRFSZZ622GJSB?issuepage=2",
+    "meldungen": [
+     {
+      "titel": "33 Jahre Gemeindevorsteher.",
+      "text": "In Asbeck legt Paul Eismann nach 33 Jahren sein Ehrenamt als Gemeindevorsteher nieder. Im Gemeinderat dankt ihm Ehrenamtmann Freiherr von Oer und überreicht eine künstlerisch gestaltete Ehrenurkunde."
+     }
+    ]
    }
   },
   "2027-01-24": {
@@ -1169,6 +1452,17 @@
     "deutsch": "Speck und Bohnen",
     "spruch": "„Jungs un Wichter häört tohaup äs Speck un Baunen.“",
     "erkl": "Jungen und Mädchen gehören zusammen wie Speck und Bohnen."
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 24. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/PTX4GPHBLF75EYPCTFAB7XKMZIRMMXPW?issuepage=6",
+    "meldungen": [
+     {
+      "titel": "Wetter.",
+      "text": "Im Flachland ist es wärmer geworden, es taut leicht. In den Gebirgen hält der Frost, und Sauerland, Rhön, Taunus und Schwarzwald melden noch gutes Wintersportwetter. Die Aussicht: „Vorherrschend Frost und trocken.“"
+     }
+    ]
    }
   },
   "2027-01-25": {
@@ -1258,6 +1552,17 @@
     "deutsch": "Möhren",
     "spruch": "„Wuortelsaot mott met wassen Lecht saiht wäern.“",
     "erkl": "Möhrensamen muss man bei zunehmendem Mond säen."
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 27. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/JHCBDDLXG5CJHF552YEVAFM2NKFPUB5N?issuepage=5",
+    "meldungen": [
+     {
+      "titel": "Feuer in Ochtrup.",
+      "text": "In der Nacht brennt in Ochtrup der Schuppen mit Stallung eines Landwirts bis auf die Grundmauern nieder. Das Vieh wird gerettet, nur etwa 30 Hühner und der Hofhund kommen um. Wie das Feuer entstand, ist unbekannt."
+     }
+    ]
    }
   },
   "2027-01-28": {
@@ -1293,6 +1598,17 @@
      "t": "Liste der Baudenkmäler in Ochtrup, Wikipedia",
      "u": "https://de.wikipedia.org/wiki/Liste_der_Baudenkm%C3%A4ler_in_Ochtrup"
     }
+   },
+   "zeitung": {
+    "kopf": "Westfälischer Merkur, 28. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/2K6G6HVZIBI3DR6FOYXRRVIE4IO55LME?issuepage=3",
+    "meldungen": [
+     {
+      "titel": "Der falsche holländische Blumenkohl.",
+      "text": "Im Dezember 1925 rollte ein Waggon mit 4420 Kilo Blumenkohl über Bentheim, angemeldet als holländische Ware. In Wahrheit kam er aus der Provence und war in Rotterdam nur umgeladen worden. Der Unterschied: 20 Mark Zoll pro Doppelzentner statt 2,50 Mark. Nun gibt es eine hohe Geldstrafe."
+     }
+    ]
    }
   },
   "2027-01-29": {
@@ -1321,6 +1637,17 @@
     "bild": "burgsteinfurt",
     "antwort": "Burgsteinfurt",
     "text": "Das ist Burgsteinfurt. Gut zu erkennen ist die runde Altstadt, daneben liegt das Schloss."
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 29. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/AIJMVZ3GZXM4TLDFAVXHTLDQYNZPMD2N?issuepage=2",
+    "meldungen": [
+     {
+      "titel": "Polizeiausstellung in Münster.",
+      "text": "Die Polizeiverwaltung Münster eröffnet eine Ausstellung über Verbrechen und ihre Aufklärung, mit Anschauungsstücken zu bekannten Fällen aus der Stadt. Die Zeitung meint, das sei mehr als Sensationslust: Wer die Methoden kenne, schütze sich besser."
+     }
+    ]
    }
   },
   "2027-01-30": {
@@ -1349,6 +1676,17 @@
     "deutsch": "Salbei",
     "spruch": "„Selwe is en gued Krut, man et wäß nich in allemanns Gaorn.“",
     "erkl": "Wortspiel: Salbei und „selbst“ klingen gleich. Selbständigkeit wächst nicht in jedermanns Garten."
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 30. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/JM2474EGRZSJWE33G6GOYBQBFZTDCEWB?issuepage=6",
+    "meldungen": [
+     {
+      "titel": "Strom für das Kirchspiel Coesfeld.",
+      "text": "Die Gemeindevertretung nimmt einstimmig einen 30-jährigen Konzessionsvertrag mit den Vereinigten Elektrizitätswerken Westfalen an. Die früheren Mitglieder der Kreiselektrizitätsgenossenschaft bekommen dafür 20 Mark je Geschäftsanteil."
+     }
+    ]
    }
   },
   "2027-01-31": {
@@ -1373,6 +1711,17 @@
     "deutsch": "Wermut",
     "spruch": "„Bitter in de Mund is’t Hiärt gesund.“",
     "erkl": "Wermut galt als Magenmittel, als Tee oder auf Schnaps gesetzt."
+   },
+   "zeitung": {
+    "kopf": "Dorstener Volkszeitung, 31. Januar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/TGMGIDHZ26XQLKDPJ4VWWCEOFCPAXOD4?issuepage=7",
+    "meldungen": [
+     {
+      "titel": "Schneidertagung in Coesfeld.",
+      "text": "Schneider aus den fünf Landkreisen des westlichen Münsterlandes beraten über die Lage ihres Handwerks. Man ist sich einig: Nur gemeinsamer Einkauf, gemeinsame Werbung und eine starke Organisation helfen weiter."
+     }
+    ]
    }
   },
   "2027-02-01": {
@@ -1401,6 +1750,17 @@
     "bild": "rensing",
     "name": "Rensing",
     "text": "Um 1840 liegen Rensing, Wigger und Erling am Rand der Oster Heide. Heute ist die Heide verschwunden, die Flur heißt schlicht „Oster“, und am Westrand steht „Holtmannskötter“."
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 1. Februar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/YSPCWWEINFJBAORFWBIEYWZDR5U5COCQ?issuepage=5",
+    "meldungen": [
+     {
+      "titel": "Bauern in Stadtlohn.",
+      "text": "In der Turn- und Schützenhalle in Stadtlohn kommen Bauern aus den Kreisen Ahaus, Borken und Coesfeld zu einer großen Kundgebung des Westfälischen Bauernvereins zusammen, gegen Sozialisierungspläne des Reiches und gegen die „Einigungsbestrebungen“ des Freiherrn von Lüninck."
+     }
+    ]
    }
   },
   "2027-02-02": {
@@ -1442,6 +1802,17 @@
     "seite": 313,
     "url": "https://www.lwl.org/hiko-download/HiKo-Reihe_030_Band_005_Teil_1_reduziert_%282017%29.pdf#page=334",
     "text": "Ein Name, der lange hält: Johan Rensinck steht 1498 in der Liste. Rund 340 Jahre später ist auf der Uraufnahme in der Bauerschaft Oster ein Hof „Rensing“ eingetragen. Ob es dieselbe Hofstelle ist, verrät die Liste nicht."
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 2. Februar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/CB4F43N3BWG24KN2ZAY52MI2GEGX2HWT?issuepage=2",
+    "meldungen": [
+     {
+      "titel": "Eine mutige Tat.",
+      "text": "Auf der Chaussee zwischen Asbeck und Legden scheut ein Pferd vor einem Motorrad und geht mit dem Wagen durch. Eine junge Frau, die gerade vorbeikommt, wirft sich dem Gespann entgegen, fällt dem Pferd in die Zügel und bringt es zum Stehen."
+     }
+    ]
    }
   },
   "2027-02-03": {
@@ -1474,6 +1845,17 @@
     "deutsch": "Buchsbaum",
     "spruch": "",
     "erkl": ""
+   },
+   "zeitung": {
+    "kopf": "Central-Volksblatt für das Sauerland, 3. Februar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/UNB52DAJPYGBLP2V7P2RRPU4O2G4HNX4?issuepage=4",
+    "meldungen": [
+     {
+      "titel": "Teure Zeche.",
+      "text": "Ein Maler hatte in Coesfeld bei vier Wirten Zechschulden gemacht und sich dann nicht mehr blicken lassen. Das Schöffengericht in Münster verurteilt ihn dafür zu fünf Monaten Gefängnis."
+     }
+    ]
    }
   },
   "2027-02-04": {
@@ -1513,6 +1895,17 @@
      "t": "Liste der Baudenkmäler in Ochtrup, Wikipedia",
      "u": "https://de.wikipedia.org/wiki/Liste_der_Baudenkm%C3%A4ler_in_Ochtrup"
     }
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 4. Februar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/TKGVD6HKRB5SJ4IA4YRFOF4EVUFQ5R66?issuepage=3",
+    "meldungen": [
+     {
+      "titel": "Ein Chor feiert seinen Dirigenten.",
+      "text": "Der Männerchor „Constantia“ in Münster, 120 Sänger, steht seit 35 Jahren unter Chormeister Grein. Zum Jubiläum gibt er am Sonntag ein Konzert in der Stadthalle, mit dem ganzen Städtischen Orchester."
+     }
+    ]
    }
   },
   "2027-02-05": {
@@ -1551,6 +1944,17 @@
     "bild": "neuenkirchen",
     "antwort": "Neuenkirchen",
     "text": "Das ist Neuenkirchen, der Nachbarort von Rheine."
+   },
+   "zeitung": {
+    "kopf": "Westfälischer Merkur, 7. Februar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/FO6FFPFQJNCS7EP7VAXYT356QD562CWI?issuepage=2",
+    "meldungen": [
+     {
+      "titel": "Neue Post in Bocholt.",
+      "text": "Am Samstag wird in Bocholt das neue große Postgebäude eingeweiht, mit etwa 80 Ehrengästen im Schalterraum. Ein Männergesangverein eröffnet die Feier."
+     }
+    ]
    }
   },
   "2027-02-06": {
@@ -1574,6 +1978,17 @@
     "deutsch": "Ringelblume",
     "spruch": "",
     "erkl": "Auch Goldblome."
+   },
+   "zeitung": {
+    "kopf": "Westfälischer Merkur, 7. Februar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/FO6FFPFQJNCS7EP7VAXYT356QD562CWI?issuepage=2",
+    "meldungen": [
+     {
+      "titel": "Brand bei Coesfeld.",
+      "text": "Am Sonntag gegen 6 Uhr abends steht ein Anwesen in der Coesfelder Feldmark in Flammen. In der Nähe gibt es kein Wasser, Haus und Ställe brennen nieder, ein Teil des Viehs kommt um. Die Versicherung deckt den Schaden größtenteils."
+     }
+    ]
    }
   },
   "2027-02-07": {
@@ -1597,6 +2012,17 @@
     "deutsch": "Rose",
     "spruch": "„En Buer rück leiwer Mest äs Rausen.“",
     "erkl": "Ein Bauer riecht lieber Mist als Rosen."
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 8. Februar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/TJ4XB5KJKSA33MFZOQ6ZQPOOTFGTI2PX?issuepage=2",
+    "meldungen": [
+     {
+      "titel": "Werbeabend des Turnvereins.",
+      "text": "Der Turnverein Schüttorf von 1890 lädt in den Lindemannschen Saal. Drei Mitglieder werden für 25 Jahre Treue geehrt, der Turnwart wird Ehrenmitglied, und Turnerinnen und Turner zeigen Tänze und lebende Bilder."
+     }
+    ]
    }
   },
   "2027-02-08": {
@@ -1625,6 +2051,17 @@
     "bild": "schlatemann",
     "name": "Schlatemann",
     "text": "In der Bauerschaft Wester steht um 1840 der Hof Schlatemann, nicht weit von Wenningmann. Heute heißt das Feld nördlich „Löffelts Esch“, unten im Bild steht der Name Rensing."
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 10. Februar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/EGPHSVUCEQ5IWZMBZOV4LSE4UWJ47SC5?issuepage=5",
+    "meldungen": [
+     {
+      "titel": "Schüttorf baut gegen die Wohnungsnot.",
+      "text": "Die Stadt nimmt 60 000 Mark auf. Wer bauen will, bekommt bis zu 4000 Mark zu verbilligtem Zins, und die Stadt selbst will in diesem Jahr fünf Häuser bauen."
+     }
+    ]
    }
   },
   "2027-02-09": {
@@ -1664,6 +2101,17 @@
     "seite": 315,
     "url": "https://www.lwl.org/hiko-download/HiKo-Reihe_030_Band_005_Teil_1_reduziert_%282017%29.pdf#page=336",
     "text": "Ein „schulte“ ist ein Schulze, der Bauer auf einem besonders bedeutenden Hof. Hier steht nur das Amt mit dem Hofnamen Eppenhof, kein Vorname."
+   },
+   "zeitung": {
+    "kopf": "Westfälischer Merkur, 10. Februar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/R3WTHEDAC446CLJGXN2RRIFYTPHH5GS6?issuepage=2",
+    "meldungen": [
+     {
+      "titel": "Schöppingen ist seuchenfrei.",
+      "text": "Auf zwei Höfen ist die Maul- und Klauenseuche erloschen. Es waren die letzten Fälle, der Amtsbezirk Schöppingen ist nun völlig seuchenfrei."
+     }
+    ]
    }
   },
   "2027-02-10": {
@@ -1697,6 +2145,17 @@
     "deutsch": "Brombeeren",
     "spruch": "",
     "erkl": ""
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 11. Februar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/LPEIAMLKE33QOF5ZAIXPL2RKRRQHNED2?issuepage=5",
+    "meldungen": [
+     {
+      "titel": "Der älteste Bürger von Neuenhaus.",
+      "text": "Der Tabak- und Zigarrenfabrikant F. L. Harger ist mit 87 Jahren gestorben. In der ganzen Grafschaft Bentheim sei er bekannt gewesen, und „mancher Grafschafter“ habe sich bei ihm Rat geholt."
+     }
+    ]
    }
   },
   "2027-02-11": {
@@ -1742,6 +2201,17 @@
      "t": "Liste der Baudenkmäler in Ochtrup, Wikipedia",
      "u": "https://de.wikipedia.org/wiki/Liste_der_Baudenkm%C3%A4ler_in_Ochtrup"
     }
+   },
+   "zeitung": {
+    "kopf": "Westfälischer Merkur, 10. Februar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/R3WTHEDAC446CLJGXN2RRIFYTPHH5GS6?issuepage=2",
+    "meldungen": [
+     {
+      "titel": "Die Alten von Velen.",
+      "text": "Eine neue Statistik zählt in den Velener Gemeinden die alten Leute. Allein in Dorfvelen und in Waldvelen leben jeweils sieben Menschen, die älter als 80 Jahre sind."
+     }
+    ]
    }
   },
   "2027-02-12": {
@@ -1770,6 +2240,17 @@
     "bild": "rheine",
     "antwort": "Rheine",
     "text": "Das ist Rheine an der Ems. Rechts neben der Altstadt fließt der Fluss."
+   },
+   "zeitung": {
+    "kopf": "Westfälischer Merkur, 12. Februar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/CXKBEKSBL236KI2EABS43IVHXIQ24ZJL?issuepage=2",
+    "meldungen": [
+     {
+      "titel": "Aufruf des Bürgermeisters.",
+      "text": "Rheine bekam vor 600 Jahren die Stadtrechte. Gefeiert wird am 10., 11. und 12. September, und der Bürgermeister bittet die ganze Bürgerschaft, beim historischen Festzug mitzumachen."
+     }
+    ]
    }
   },
   "2027-02-13": {
@@ -1799,6 +2280,17 @@
     "deutsch": "Hirtentäschel, wörtlich „Taschendieb“",
     "spruch": "",
     "erkl": ""
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 13. Februar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/CZAQBFKEN5OLAYQJ6AARDAY5FQMZIIUQ?issuepage=2",
+    "meldungen": [
+     {
+      "titel": "Sonne in Münster.",
+      "text": "„In diesem sonst so trüben Winter“ meldet die Wetterecke etwas Bemerkenswertes: seit vier Tagen ununterbrochen Sonnenschein, kaum eine Wolke. In London dagegen liegt dichter Nebel, Büros arbeiten bei Lampenlicht."
+     }
+    ]
    }
   },
   "2027-02-14": {
@@ -1835,6 +2327,17 @@
     "deutsch": "Löwenzahn",
     "spruch": "",
     "erkl": "Auch Kieddenblome, weil Kinder aus den Stängeln Ketten machten, und Pusteblome."
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 14. Februar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/TDMZ6KBXNKX3S62KBWTPFRELEYZSI4MQ?issuepage=2",
+    "meldungen": [
+     {
+      "titel": "Kundgebung in Rheine.",
+      "text": "Gut 400 führende Leute der christlichen Arbeitnehmerbewegung im Münsterland kommen in Rheine zusammen. Es geht um die Wirtschaftslage und um die Aufgaben der Betriebsräte."
+     }
+    ]
    }
   },
   "2027-02-15": {
@@ -1868,6 +2371,17 @@
     "bild": "wisterich",
     "name": "Wisterich",
     "text": "Um 1840 liegt Wisterich an der Straße durch die Bauerschaft Wester, nahe Mieling und Rohling. Die heutige Karte zeigt noch Höfe an denselben Wegen, aber ohne Namen. Vergleich mit dem Regler, welche Hofstelle geblieben ist."
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 15. Februar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/QM5FKQDCOZIFUYOOHW54FIHRCDVBT4BQ?issuepage=5",
+    "meldungen": [
+     {
+      "titel": "Bentheim kämpft um seine Viehmärkte.",
+      "text": "Die Regierung will die kleinen Viehmärkte einschränken oder abschaffen. Die Stadt Bentheim legt Einspruch ein: Viele Bürger kaufen dort ihre Ferkel für die Hausschlachtung, und die Bauern der Umgebung verkaufen sie dort."
+     }
+    ]
    }
   },
   "2027-02-16": {
@@ -1907,6 +2421,17 @@
     "seite": 316,
     "url": "https://www.lwl.org/hiko-download/HiKo-Reihe_030_Band_005_Teil_1_reduziert_%282017%29.pdf#page=337",
     "text": "„Zwei Schäfer bei den Hornekotten.“ So steht es in der Liste für 1499. Der Schreiber nennt keine Namen, nur ihre Arbeit und wo sie lebten. Gezählt wurden sie trotzdem."
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 16. Februar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/LGBKDPWTQORKOEP7G76JVYDYGLWJEZKB?issuepage=2",
+    "meldungen": [
+     {
+      "titel": "„Vorfrühling in Münster?“",
+      "text": "Jeden Morgen fällt die Sonne ins Zimmer und lockt nach draußen, schreibt die Zeitung, nur in den Winkeln und am Grabenrand glitzert noch der letzte Raureif."
+     }
+    ]
    }
   },
   "2027-02-17": {
@@ -1935,6 +2460,17 @@
     "deutsch": "Glockenblume, auch Akelei",
     "spruch": "",
     "erkl": ""
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 18. Februar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/D5OVSTGPCNDGBUJM6WIICIBZ6VIB64K2?issuepage=2",
+    "meldungen": [
+     {
+      "titel": "Heimatverein der Grafschaft.",
+      "text": "In Nordhorn tagt der Heimatverein der Grafschaft Bentheim, auch viele Mitglieder aus Holland sind gekommen. Museumsdirektor Dr. Reichling aus Münster spricht über Naturschutz: Die Landschaft habe sich durch Meliorationen und Fabriken stark verändert, das Eigentümliche der Heimat müsse man schützen."
+     }
+    ]
    }
   },
   "2027-02-18": {
@@ -1974,6 +2510,17 @@
      "t": "Liste der Baudenkmäler in Ochtrup, Wikipedia",
      "u": "https://de.wikipedia.org/wiki/Liste_der_Baudenkm%C3%A4ler_in_Ochtrup"
     }
+   },
+   "zeitung": {
+    "kopf": "Westfälischer Merkur, 19. Februar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/EXQ3ZL4V3J4I2P2WQA6KLWAO3S46AQ27?issuepage=3",
+    "meldungen": [
+     {
+      "titel": "Die Rekordkuh.",
+      "text": "Beim landwirtschaftlichen Ortsverein in Legden zeigt ein Landwirtschaftslehrer aus Ahaus Lichtbilder zur westfälischen Rinderzucht. Eine Kuh in Westerkappeln gibt 9399 Liter Milch im Jahr, ein Rekord, der aber nicht für jeden Stall das Ziel sein müsse."
+     }
+    ]
    }
   },
   "2027-02-19": {
@@ -1998,6 +2545,17 @@
     "deutsch": "kriechender Hahnenfuß",
     "spruch": "",
     "erkl": "Wörtlich „Krähenfüße“."
+   },
+   "zeitung": {
+    "kopf": "Westfälischer Merkur, 19. Februar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/EXQ3ZL4V3J4I2P2WQA6KLWAO3S46AQ27?issuepage=3",
+    "meldungen": [
+     {
+      "titel": "Probealarm am Bahnhof Coesfeld.",
+      "text": "Lange Sirenen der Lokomotive, Sanitäter und Ärzte eilen herbei, alles läuft zum Bahnhof. Doch es ist nur eine Probe: Die Bahn wollte sehen, wie schnell ihr Hilfszug fertig ist. Die „angenehme Enttäuschung“ der Helfer vermerkt die Zeitung gleich mit."
+     }
+    ]
    }
   },
   "2027-02-20": {
@@ -2021,6 +2579,17 @@
     "deutsch": "Holunder",
     "spruch": "",
     "erkl": "Auch Büßholt, weil die Jungen sich daraus Knallbüchsen machten. Holundertee heißt „Flierntee“."
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 20. Februar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/ES3XZBDWKKRZASGZNPU5MHJR446GGGGQ?issuepage=5",
+    "meldungen": [
+     {
+      "titel": "Flurbereinigung in Harle.",
+      "text": "Im Coesfelder Gesellenhaus wählen die Grundbesitzer ihre Vertreter für die Verkoppelung Harle, also die Zusammenlegung der Felder. Die Versammlung ist gut besucht, die Wahlen sind einstimmig."
+     }
+    ]
    }
   },
   "2027-02-21": {
@@ -2045,6 +2614,17 @@
     "deutsch": "Esche",
     "spruch": "„Grönt de Eicke vor de Eske, dann häölt de Summer Wäske; grönt de Eske vor de Eicke, dann häölt de Summer Bleike.“",
     "erkl": "Grünt die Eiche vor der Esche, gibt es einen nassen Sommer, sonst einen trockenen."
+   },
+   "zeitung": {
+    "kopf": "Münsterischer Anzeiger, 21. Februar 1927",
+    "blatt": "Deutsches Zeitungsportal",
+    "url": "https://www.deutsche-digitale-bibliothek.de/newspaper/item/CVT6JCQNA7HWSL6RR2WE4RK7KLGEXAPK?issuepage=6",
+    "meldungen": [
+     {
+      "titel": "Kommt ein Nachwinter?",
+      "text": "In Schwarzwald, Taunus und Sauerland fallen 10 bis 20 Zentimeter Schnee. Die Wetterecke warnt vor „vorzeitigen Frühlingsgedanken“: Die letzten Wochen seien kälter gewesen als Dezember und Januar."
+     }
+    ]
    }
   }
  },

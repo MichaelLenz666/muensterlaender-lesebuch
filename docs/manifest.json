@@ -176,7 +176,7 @@
   "content/feast-08.json": "97bfc5783edd6317fa6b3080c9ad02928f660abec2cc2c3805885293fcd18411",
   "content/feast-09.json": "583914b07aa4c9c51487f92178d0a43446bc09895cfa4a463d022722df02110f",
   "content/feast-41.json": "7c9b01944cf79257a9f5fd6e10daba9ee9fdb7978c37e090d3d3b48ce334cff6",
-  "content/historie.json": "20a20ce4fc4365cffd9557b8707a8d88bcb9ed72b6238ef7a935ac02f8d9b5b3",
+  "content/historie.json": "9111227b93b8de3123bc322dc5aa1eaa00b5d56403363542c1dae3294ddba57e",
   "content/index.json": "14da2af828cb3c06ce3da0a8802e61483b18da949dcdd0c7020f550f39e8c905",
   "content/namenstage.json": "7606d3b24a338c2b6e57bff0535f5d2acfdac34704bb4a8dba95de460587682b",
   "content/wetter.json": "194c2c2ec1a1364edd297cffd5ab7a8d0cfa08d10f50c089e0a040a2df663c0e",
@@ -247,5 +247,5 @@
   "vorschau/fest-8.jpg": "a236ae1d1775ff1266722b7249c1189080e54348552624266b7166fc9d3a3cf5"
  },
  "minApp": 9,
- "version": 4
+ "version": 5
 }
