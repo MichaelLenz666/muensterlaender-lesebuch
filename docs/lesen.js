@@ -496,7 +496,7 @@ function todayPage(article, entry){
   if(bar){if(entry.date===currentDay)bar.remove();else bar.replaceWith(node('p',longDay.format(dateOf(entry)),'story-date'))}
   story.append(label,article);
   page.append(head,weatherCard(currentDay),story);
-  const map=thenAndNow(currentDay);if(map)page.append(map);
+  for(const f of [newspaperCard,plattCard,card1498,hofCard,denkmalCard,raetselCard,thenAndNow]){const c=f(currentDay);if(c)page.append(c)}
   const quiz=weekQuestion(currentDay);if(quiz)page.append(quiz);
   page.append(memorialCard(),creditsBox());
   return page;
@@ -533,6 +533,10 @@ function creditsBox(){
   item('Heute vor …','Münsterscher Geschichtskalender, Wikipedia, Heimatverein Ochtrup u. a., jeweils am Eintrag verlinkt');
   item('Sprüche','Karl Wagenfeld (1911/12), ',link('Riesenbecker Platt',weatherWordsSource),', Lostagsregeln nach Wikipedia');
   item('Karten','Geobasis NRW, Preußische Uraufnahme und DTK, Datenlizenz Deutschland – Zero');
+  item('Platt-Wort','Karl Wagenfeld, Pflanzennamen im Plattdeutschen des Münsterlandes (1911/12)');
+  item('1498','Joachim Hartig (Hg.), Register der Willkommschatzung, Historische Kommission für Westfalen');
+  item('Denkmäler','Denkmalliste der Stadt Ochtrup nach Wikipedia, Fotos von Wikimedia Commons mit Urheber am Bild');
+  item('Zeitung','zeit.punktNRW, Zeitungsportal NRW, jeweils mit Link zur Ausgabe');
   item('Gedenkseiten',link('Volkery Bestattungen',memorialBase+'/'));
   box.append(ul);
   return box;
@@ -609,4 +613,76 @@ function thenAndNow(day){
   box.append(stage,range,node('p','Regler nach links: heute · nach rechts: um 1840','map-hint'));
   const src=node('p','','hist-source');src.append('Karten: Geobasis NRW, Preußische Uraufnahme (1836–1850) und Digitale Topographische Karte, ',link('Datenlizenz Deutschland – Zero ↗','https://www.govdata.de/dl-de/zero-2-0'));
   box.append(src);return box;
+}
+
+function compareStage(oldSrc,newSrc,oldTag,newTag){
+  const stage=node('div','','map-stage');
+  const now=node('img');now.src=asset(newSrc);now.alt='Heutige Karte';
+  const old=node('img','','map-old');old.src=asset(oldSrc);old.alt='Karte um 1840';
+  const handle=node('span','','map-handle');handle.setAttribute('aria-hidden','true');
+  stage.append(now,old,handle,node('span',oldTag,'map-tag map-tag-old'),node('span',newTag,'map-tag map-tag-now'));
+  const range=node('input');range.type='range';range.min='0';range.max='100';range.value='50';range.setAttribute('aria-label','Zwischen alter und heutiger Karte wechseln');
+  const set=v=>{old.style.clipPath='inset(0 '+(100-v)+'% 0 0)';handle.style.left=v+'%'};
+  range.oninput=()=>set(Number(range.value));set(50);
+  return [stage,range];
+}
+function mapSource(){
+  const src=node('p','','hist-source');
+  src.append('Karten: Geobasis NRW, Preußische Uraufnahme (1836–1850) und Digitale Topographische Karte, ',link('Datenlizenz Deutschland – Zero ↗','https://www.govdata.de/dl-de/zero-2-0'));
+  return src;
+}
+function plattCard(day){
+  const w=chronik?.tage?.[day]?.plattwort;if(!w)return null;
+  const box=node('section','','plattcard');
+  box.append(cardHead('🗣️','Platt-Wort des Tages'));
+  const h=node('p','','platt-word');h.append(node('strong',w.wort),' ',node('span','· '+w.deutsch,'platt-de'));box.append(h);
+  if(w.spruch)box.append(node('blockquote',w.spruch,'platt-quote'));
+  if(w.erkl)box.append(node('p',w.erkl,'platt-expl'));
+  const q=chronik.plattquelle;const src=node('p','','hist-source');src.append('Aus: ',link(q.t+' ↗',q.u));box.append(src);
+  return box;
+}
+function card1498(day){
+  const n=chronik?.tage?.[day]?.n1498;if(!n)return null;
+  const box=node('section','','card1498');
+  box.append(cardHead('📜','Ochtruper von 1498'));
+  const e=node('p','','reg-entry');e.append(node('span',n.name,'reg-name'));if(n.zusatz)e.append(node('span',n.zusatz,'reg-add'));box.append(e);
+  box.append(node('p',n.text));
+  const g=node('details');g.append(node('summary','Was heißen die Kürzel?'),node('p','„c. uxore“ heißt „mit Ehefrau“, „c. filia“ „mit Tochter“, „c. filio“ „mit Sohn“, „c. famula“ „mit Magd“. Eine Zahl allein steht oft ohne Erklärung. Die Liste entstand für die Willkommschatzung des Bischofs Konrad von Rietberg.'));box.append(g);
+  const src=node('p','','hist-source');src.append('Quelle: Joachim Hartig (Hg.), Die Register der Willkommschatzung von 1498 und 1499 im Fürstbistum Münster, Teil 1, ',link('S. '+n.seite+' ↗',n.url));box.append(src);
+  return box;
+}
+function hofCard(day){
+  const h=chronik?.tage?.[day]?.hof;if(!h)return null;
+  const box=node('section','','mapcard hofcard');
+  box.append(cardHead('🏡','Hof der Woche: '+h.name),node('p',h.text,'map-text'));
+  box.append(...compareStage('bilder/hof-'+h.bild+'-damals.jpg','bilder/hof-'+h.bild+'-heute.jpg','um 1840','heute'));
+  box.append(node('p','Der Hof steht in der Mitte des Ausschnitts.','map-hint'),mapSource());return box;
+}
+function raetselCard(day){
+  const r=chronik?.tage?.[day]?.raetsel;if(!r)return null;
+  const box=node('section','','mapcard raetselcard');
+  box.append(cardHead('🔎','Wo ist das?'),node('p','Ein Ort aus der Gegend auf der Karte um 1840. Erkennst du ihn? Manchmal verrät die alte Schrift schon den Namen.','map-text'));
+  const img=node('img','','raetsel-img');img.src=asset('bilder/raetsel-'+r.bild+'-damals.jpg');img.alt='Kartenausschnitt um 1840';box.append(img);
+  const d=node('details');d.append(node('summary','Auflösung zeigen'),node('p',r.text,'quiz-answer'));
+  const now=node('img','','raetsel-img');now.src=asset('bilder/raetsel-'+r.bild+'-heute.jpg');now.alt=r.antwort+' heute';d.append(now);
+  box.append(d,mapSource());return box;
+}
+function denkmalCard(day){
+  const m=chronik?.tage?.[day]?.denkmal;if(!m)return null;
+  const box=node('section','','denkmalcard');
+  box.append(cardHead('🏛️','Denkmal der Woche'));
+  const f=chronik.fotos?.[m.bild];
+  if(f){const fig=node('figure');const im=node('img');im.src=asset('bilder/denkmal-'+m.bild+'.jpg');im.alt=m.name;const c=node('figcaption');c.append('Foto: '+f[0]+', ',link(f[1]+' ↗',f[2]));fig.append(im,c);box.append(fig)}
+  box.append(node('h3',m.name),node('p',m.adresse+' · erbaut '+m.bauzeit,'denkmal-meta'),node('p',m.text));
+  const src=node('p','','hist-source');src.append('Quelle: ',link(m.quelle.t+' ↗',m.quelle.u));box.append(src);
+  return box;
+}
+function newspaperCard(day){
+  const z=chronik?.tage?.[day]?.zeitung;if(!z)return null;
+  const box=node('section','','newscard');
+  box.append(cardHead('📰','Die Zeitung vor 100 Jahren'));
+  box.append(node('p',z.kopf,'news-head'));
+  for(const m of z.meldungen){const p=node('p','','news-item');if(m.titel)p.append(node('b',m.titel+' '));p.append(m.text);box.append(p)}
+  const src=node('p','','hist-source');src.append(z.blatt+', ',link('Ausgabe bei zeit.punktNRW ↗',z.url));box.append(src);
+  return box;
 }

@@ -245,3 +245,27 @@ body{background:var(--paper) radial-gradient(ellipse at 50% -10%,#f7f0de 0,trans
 .map-tag-old{left:10px}.map-tag-now{right:10px}
 .mapcard input[type=range]{width:100%;margin:14px 0 2px;accent-color:var(--accent);height:32px}
 .map-hint{margin:0;font-size:.82rem;color:var(--sub);text-align:center}
+
+/* Neue Bausteine (Seitenversion 3) */
+.plattcard,.card1498,.denkmalcard,.newscard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 18px 14px;margin:14px 0;box-shadow:0 4px 14px #4a33180f}
+.platt-word{font-size:1.35rem;margin:.3em 0}
+.platt-word strong{color:var(--accent)}
+.platt-de{color:var(--navy2);font-size:1rem}
+.platt-quote{margin:.5em 0;padding:.4em .8em;border-left:3px solid var(--accent);font-style:italic}
+.platt-expl{margin:.4em 0}
+.reg-entry{font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-size:1.3rem;background:#f3ead2;border:1px dashed #b49a6a;border-radius:10px;padding:.5em .8em;display:flex;flex-wrap:wrap;gap:.6em;align-items:baseline}
+.reg-name{font-weight:700;color:var(--navy)}
+.reg-add{font-style:italic;color:var(--accent);font-size:1rem}
+.card1498 details summary,.raetselcard details summary{cursor:pointer;color:var(--accent);font-weight:700;margin:.4em 0}
+.raetsel-img{width:100%;border-radius:12px;display:block;margin:.5em 0}
+.denkmalcard figure{margin:0 0 .6em}
+.denkmalcard img{width:100%;max-height:340px;object-fit:cover;border-radius:12px;display:block}
+.denkmalcard figcaption{font-size:.75rem;color:var(--navy2);margin-top:.3em}
+.denkmalcard h3{margin:.2em 0;color:var(--navy)}
+.denkmal-meta{font-size:.9rem;color:var(--accent);margin:.1em 0 .5em;font-weight:700}
+.news-head{font-family:"UnifrakturMaguntia","Old English Text MT",Palatino,serif;font-size:1.1rem;border-bottom:2px double var(--navy2);padding-bottom:.3em;margin:.3em 0 .6em}
+.news-item{margin:.5em 0;line-height:1.5}
+.plattcard h2,.card1498 h2,.denkmalcard h2,.newscard h2{display:flex;align-items:center;gap:12px;margin:0 0 10px;font:800 .82rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.plattcard .ico,.card1498 .ico,.denkmalcard .ico,.newscard .ico{background:var(--accent)}
+.card1498 h2{color:var(--navy)}.card1498 .ico{background:var(--navy)}
+.denkmalcard h2{color:var(--green)}.denkmalcard .ico{background:var(--green)}
