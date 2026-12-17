@@ -6,7 +6,7 @@ const scale = document.querySelector('#scale');
 const cache = new Map();
 const positions = new Map();
 const pack = window.LESEBUCH;
-let catalog = [], currentDay = '', viewKey = '', searchQuery = '', archiveMode = '', activePictures = [], revision = 0;
+let chronik = null, catalog = [], currentDay = '', viewKey = '', searchQuery = '', archiveMode = '', activePictures = [], revision = 0;
 const dayFormat = new Intl.DateTimeFormat('de-DE',{weekday:'long'});
 const monthFormat = new Intl.DateTimeFormat('de-DE',{month:'long',year:'numeric'});
 const shortDay = new Intl.DateTimeFormat('de-DE',{weekday:'short'});
@@ -82,10 +82,12 @@ function renderArticle(entry,base,extra,feast){
   else{if(flag)info.append(node('strong',flag));info.append('Blatt '+entry.id+' von '+catalog.length)}
   bar.append(num,dateLabel,info);art.append(bar,node('p',entry.context,'context'),node('h1',entry.title));
   const body=node('div','','prose');activePictures=[];
-  for(const b of entry.blocks){
+  const price=!extra?chronik?.preise?.[entry.id]:null;
+  entry.blocks.forEach((b,i)=>{
     if(b.type==='figure'){activePictures.push(b);body.append(fig(b,activePictures.length,base))}
     else body.append(node(b.type==='heading'?'h2':'p',b.text));
-  }
+    if(price&&i===price.nach)body.append(priceBox(price));
+  });
   const feastTitle=catalog[entry.id-1].feastTitle;
   if(!extra && feastTitle){
     const companion=link('','#brauch/'+entry.id,'feast-link');
@@ -242,7 +244,9 @@ function refreshDay(){
   currentDay=next;viewKey='';if(catalog.length)render();
 }
 async function start(){
-  catalog=pack?pack.index:await loadJSON('index');currentDay=isoToday();await render();
+  catalog=pack?pack.index:await loadJSON('index');
+  chronik=pack?.history||await loadJSON('historie').catch(()=>null);
+  currentDay=isoToday();await render();
   window.addEventListener('hashchange',()=>render());
   function refreshWeather(){
     const card=main.querySelector('.weather');
@@ -378,6 +382,8 @@ function weatherCard(day) {
   details.append(summary);
   current.append(node('h2','Wetter in Ochtrup'),node('p','Wetter wird geladen …'));
   box.append(current,details);
+  const saying=daySaying(day);
+  if(saying)details.before(saying);
   weatherArchive ??= pack?.weather ? Promise.resolve(pack.weather) : loadJSON('wetter').catch(() => null);
   const archive = weatherArchive.then(data => {
     if (!data) weatherArchive = undefined;
@@ -438,7 +444,7 @@ function weatherCard(day) {
       if (hourly) current.append(hourly);
       current.append(link('Vorhersage: Open-Meteo ↗','https://open-meteo.com/'));
     }
-    const note=regionalWeatherNote(day,live);
+    const note=daySaying(day)?null:regionalWeatherNote(day,live);
     if(note)details.before(note);
     showHistory();
   });
@@ -479,7 +485,8 @@ function todayPage(article, entry){
   if(currentDay<first) note='Vorschau · Das Lesebuch beginnt am '+longDay.format(dateOf({date:first}))+'.';
   else if(currentDay>last) note='Das letzte Blatt dieser Ausgabe · Alle Blätter stehen im Archiv.';
   else note='Blatt '+entry.id+' von '+catalog.length;
-  head.append(node('p',greeting(),'greeting'),heading,namedayBadge(),node('p',note,'leafnote'));
+  head.append(node('p',greeting(),'greeting'),node('p',churchDate(currentDay),'churchdate'),heading,namedayBadge(),node('p',note,'leafnote'));
+  const past=pastToday(currentDay);if(past)head.append(past);
   const story=node('section','','story-card');
   story.setAttribute('aria-label','Das Blatt für heute');
   const label=node('p','','story-label');
@@ -488,7 +495,10 @@ function todayPage(article, entry){
   const bar=article.querySelector('.datebar');
   if(bar){if(entry.date===currentDay)bar.remove();else bar.replaceWith(node('p',longDay.format(dateOf(entry)),'story-date'))}
   story.append(label,article);
-  page.append(head,weatherCard(currentDay),story,memorialCard(),creditsBox());
+  page.append(head,weatherCard(currentDay),story);
+  const map=thenAndNow(currentDay);if(map)page.append(map);
+  const quiz=weekQuestion(currentDay);if(quiz)page.append(quiz);
+  page.append(memorialCard(),creditsBox());
   return page;
 }
 
@@ -520,6 +530,9 @@ function creditsBox(){
   const item=(label,...parts)=>{const li=node('li');li.append(node('b',label+': '),...parts);ul.append(li)};
   item('Wetter',link('Open-Meteo','https://open-meteo.com/'),' · Rückblick: ',link('Deutscher Wetterdienst','https://www.dwd.de/'));
   item('Namenstage','Liste nach dem katholischen Heiligenkalender, ohne Gewähr · ',link('katholisch.de','https://namenstage.katholisch.de/'));
+  item('Heute vor …','Münsterscher Geschichtskalender, Wikipedia, Heimatverein Ochtrup u. a., jeweils am Eintrag verlinkt');
+  item('Sprüche','Karl Wagenfeld (1911/12), ',link('Riesenbecker Platt',weatherWordsSource),', Lostagsregeln nach Wikipedia');
+  item('Karten','Geobasis NRW, Preußische Uraufnahme und DTK, Datenlizenz Deutschland – Zero');
   item('Gedenkseiten',link('Volkery Bestattungen',memorialBase+'/'));
   box.append(ul);
   return box;
@@ -527,3 +540,73 @@ function creditsBox(){
 
 start().catch(e=>{console.error(e);main.replaceChildren(node('h1','Lesebuch nicht verfügbar'),node('p','Bitte öffne die App erneut.'))});
 function storyWrap(article){const s=node('section','','story-card single');s.append(article);return s}
+
+// ---- Historischer Teil: Heute vor …, Sprüche, Preis-Kasten, Wochenfrage ----
+function segments(parts){
+  const p=node('p','','hist-source');
+  for(const x of parts||[])p.append(typeof x==='string'?x:link(x.t+(x.u.startsWith('#')?' →':' ↗'),x.u));
+  return p;
+}
+function churchDate(day){
+  const d=dateOf({date:day});
+  const month=['Januar','Februar','März','April','Mai','Junius','Julius','August','September','October','November','December'][d.getMonth()];
+  return dayFormat.format(d)+', den '+d.getDate()+'. '+month+' '+d.getFullYear();
+}
+function pastToday(day){
+  const e=chronik?.tage?.[day]?.heute;if(!e?.text)return null;
+  const year=Number(day.slice(0,4))-e.jahr;
+  const box=node('details','','pastday');
+  const sum=node('summary');
+  const glass=node('span','⏳','ico');glass.setAttribute('aria-hidden','true');
+  const when=e.datum?'Vor '+year+' Jahren, am '+e.datum:'Heute vor '+year+' Jahren';
+  const head=node('span','','pastday-head');head.append(node('b',when),node('span',' · '+e.ort+' · '+e.jahr,'pastday-place'));
+  sum.append(glass,head,node('span',e.kurz,'pastday-short'),node('span','Weiterlesen','pastday-more'));
+  box.append(sum);
+  const body=node('div','','pastday-body');
+  body.append(node('h3',e.titel),node('p',e.text),segments(e.quelle));
+  if(e.extra)body.append(segments(['Mehr dazu: ',e.extra]));
+  box.append(body);return box;
+}
+function daySaying(day){
+  const s=chronik?.tage?.[day]?.spruch;if(!s)return null;
+  const box=node('figure','','saying');
+  const tag=node('span',s.art==='Lostag'?'Lostag':s.art==='Wetterwort'?'Wetterwort · Platt':'Platt','saying-tag');
+  const q=node('blockquote',s.text);
+  const cap=node('figcaption');cap.append(node('span',s.deutsch),' ');
+  cap.append(typeof s.quelle==='string'?node('small',s.quelle):link(s.quelle.t+' ↗',s.quelle.u));
+  box.append(tag,q,cap);return box;
+}
+function priceBox(p){
+  const box=node('aside','','pricebox');
+  box.append(node('p','Was kostete das damals?','pricebox-label'),node('h3',p.titel),node('p',p.text));
+  box.append(typeof p.quelle==='string'?node('small',p.quelle==='aus dem Blatt'?'Zahlen aus diesem Blatt':p.quelle):segments(['Quelle: ',p.quelle]));
+  return box;
+}
+function weekQuestion(day){
+  const q=(chronik?.fragen||[]).filter(f=>f.ab<=day&&(dateOf({date:day})-dateOf({date:f.ab}))/864e5<7).pop();
+  if(!q)return null;
+  const box=node('section','','quizcard');
+  box.append(cardHead('❓','Frage der Woche'),node('p',q.frage,'quiz-question'));
+  const d=node('details');d.append(node('summary','Auflösung zeigen'),node('p',q.antwort,'quiz-answer'),segments(['Quelle: ',q.quelle]));
+  box.append(d);
+  const when=dateOf({date:q.ab});const next=new Date(when.getTime()+7*864e5);
+  box.append(node('small','Die nächste Frage kommt am Sonntag, '+longDay.format(next).replace(/ \d{4}$/,'')+'.','quiz-next'));
+  return box;
+}
+function thenAndNow(day){
+  const k=chronik?.tage?.[day]?.karte;if(!k)return null;
+  const box=node('section','','mapcard');
+  box.append(cardHead('🗺️','Damals und heute'),node('p',k.text,'map-text'));
+  const stage=node('div','','map-stage');
+  const now=node('img');now.src=asset('bilder/karte-'+k.ort+'-heute.jpg');now.alt='Heutige Karte';
+  const old=node('img','','map-old');old.src=asset('bilder/karte-'+k.ort+'-damals.jpg');old.alt='Karte um 1840';
+  const l1=node('span','um 1840','map-tag map-tag-old'),l2=node('span','heute','map-tag map-tag-now');
+  const handle=node('span','','map-handle');handle.setAttribute('aria-hidden','true');
+  stage.append(now,old,handle,l1,l2);
+  const range=node('input');range.type='range';range.min='0';range.max='100';range.value='50';range.setAttribute('aria-label','Zwischen alter und heutiger Karte wechseln');
+  const set=v=>{old.style.clipPath='inset(0 '+(100-v)+'% 0 0)';handle.style.left=v+'%'};
+  range.oninput=()=>set(Number(range.value));set(50);
+  box.append(stage,range,node('p','Regler nach links: heute · nach rechts: um 1840','map-hint'));
+  const src=node('p','','hist-source');src.append('Karten: Geobasis NRW, Preußische Uraufnahme (1836–1850) und Digitale Topographische Karte, ',link('Datenlizenz Deutschland – Zero ↗','https://www.govdata.de/dl-de/zero-2-0'));
+  box.append(src);return box;
+}

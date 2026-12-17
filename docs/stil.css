@@ -171,3 +171,77 @@ main{padding-left:14px;padding-right:14px}
 .story-card.single{margin-top:12px}
 .story-card .datebar{border-top-width:0;padding-top:0}
 .imgmissing{margin:0;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;background:#f6f2e8;font-size:.9rem;color:var(--muted)}
+/* ---- Historischer Anstrich (1.9): Papier, Braun und Weinrot, Antiqua ---- */
+:root{--paper:#efe7d4;--card:#fbf6e8;--ink:#2e2118;--sub:#6a5646;--muted:#6f5d4c;--line:#d3c4a4;--accent:#7d2a26;--green:#4b5e36;--navy:#3b2618;--navy2:#4e3322;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Noto Serif",Georgia,serif}
+body{background:var(--paper) radial-gradient(ellipse at 50% -10%,#f7f0de 0,transparent 60%) no-repeat}
+.mast,.dock{background:#f3ecdb}
+.dock a[aria-current]{color:var(--accent)}.dock a[aria-current]:before{background:var(--accent)}
+.brand{color:var(--ink)}.bookicon{border-color:var(--accent);background:linear-gradient(90deg,transparent 46%,var(--accent) 46%,var(--accent) 52%,transparent 52%)}
+.greeting{font-style:italic;color:var(--sub)}
+.churchdate{margin:2px 0 0;font:italic .95rem var(--serif);color:var(--accent);letter-spacing:.02em}
+.today-heading{font-family:var(--serif);font-weight:600;color:var(--ink)}
+.nameday-badge{background:#f3e3c3;color:#3d2a12;border:1px solid #dcc59a}
+.nameday-badge a{color:var(--accent)}
+.story-card,.quizcard{background:var(--card);border:1px solid var(--line);box-shadow:0 1px 0 #fff8 inset,0 4px 14px #4a33180f}
+.story-label{color:var(--accent)}.story-label .ico{background:var(--accent)}
+.context{color:var(--accent);font-variant:small-caps;letter-spacing:.06em;font-size:.9rem}
+.story-card h1,h1,h2{font-family:var(--serif);color:var(--ink)}
+.prose p{font-size:clamp(1.16rem,3.9vw,1.27rem)}
+.prose p:first-child::first-letter{float:left;font:600 3.6em/.82 var(--serif);color:var(--accent);margin:.06em .08em 0 0;padding:.04em .1em 0 .02em;border:1px solid #c9a87a;background:#f4e6c8;border-radius:3px}
+.further{border-left-color:var(--accent)}
+.weather,.todaypage .weather{background:var(--navy2)}
+.todaypage .weather-current,.weather-current{background:linear-gradient(180deg,#3b2618,#4e3322)}
+.todaypage .weather-today,.todaypage .weather-current a,.todaypage .weather-legend,.todaypage .weather-date,.todaypage .weather-compare,.todaypage .weather-detail a,.todaypage .weather-metrics dt{color:#dcc8a8}
+.todaypage .weather-history,.todaypage .regional-weather{background:var(--navy2)}
+.todaypage .weather-history-title{color:#f1c76a}
+/* Sprechblase mit Spruch */
+.saying{position:relative;margin:6px 14px 14px;padding:12px 16px 12px;border-radius:18px;background:#f8efd8;color:#3a2716;border:1px solid #e0c99a}
+.saying:before{content:'';position:absolute;top:-9px;left:30px;border:9px solid transparent;border-top:0;border-bottom-color:#f8efd8}
+.saying-tag{display:inline-block;font:800 .7rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.saying blockquote{margin:4px 0 6px;font:italic 500 1.22rem/1.38 var(--serif)}
+.saying figcaption{font-size:.9rem;color:#6a5646}
+.saying figcaption a,.saying small{display:inline-block;font-size:.78rem;color:#7d5a3c}
+/* Heute vor … */
+.pastday{margin:4px 0 10px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 14px 14px 4px;background:var(--card)}
+.pastday summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:11px 14px;min-height:44px}
+.pastday summary::-webkit-details-marker{display:none}
+.pastday .ico{grid-row:span 3;font-size:1.3rem;line-height:1.4}
+.pastday-head b{font:700 .78rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.pastday-place{font:500 .8rem var(--sans);color:var(--sub)}
+.pastday-short{font:500 1.08rem/1.4 var(--serif);color:var(--ink)}
+.pastday-more{font:600 .85rem var(--sans);color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+.pastday[open] .pastday-more{display:none}
+.pastday-body{padding:0 16px 14px}
+.pastday-body h3{margin:4px 0 6px;font:600 1.3rem/1.25 var(--serif)}
+.pastday-body p{margin:.4em 0;font:1.08rem/1.55 var(--serif);hyphens:auto}
+.hist-source{font:.86rem/1.5 var(--sans)!important;color:var(--sub)}
+.hist-source a{color:var(--accent)}
+/* Preis-Kasten im Blatt */
+.pricebox{margin:22px 0;padding:14px 16px;border:1px solid #c9a87a;border-radius:6px;background:#f4e6c8;box-shadow:3px 3px 0 #e0cba3}
+.pricebox-label{margin:0;font:800 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.pricebox h3{margin:4px 0 6px;font:600 1.25rem var(--serif)}
+.prose .pricebox p:not(.pricebox-label){font:1.05rem/1.5 var(--serif);margin:.3em 0}
+.prose .pricebox p:first-child::first-letter{all:unset}
+.pricebox small,.pricebox .hist-source{font-size:.8rem;color:var(--sub)}
+/* Frage der Woche */
+.quizcard{border-radius:24px;padding:18px 18px 16px;margin:14px 0}
+.quizcard h2{display:flex;align-items:center;gap:12px;margin:0 0 10px;font:800 .82rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.quizcard .ico{background:var(--green)}
+.quiz-question{margin:0 0 10px;font:500 1.3rem/1.35 var(--serif)}
+.quizcard summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--green);border-radius:12px;color:var(--green);font-weight:650}
+.quiz-answer{font:600 1.15rem/1.45 var(--serif);margin:12px 0 4px}
+.quiz-next{display:block;margin-top:10px;color:var(--sub)}
+.pastday .ico{width:auto;height:auto;background:none;border-radius:0;display:block}
+.prose .pricebox .pricebox-label{font:800 .72rem/1.3 var(--sans);letter-spacing:.14em}
+.brand{background:var(--accent);color:#fbf1dd}
+.mapcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 18px 14px;margin:14px 0;box-shadow:0 4px 14px #4a33180f}
+.mapcard h2{display:flex;align-items:center;gap:12px;margin:0 0 10px;font:800 .82rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.mapcard .ico{background:var(--accent)}
+.map-text{margin:0 0 12px;font:1.1rem/1.45 var(--serif)}
+.map-stage{position:relative;aspect-ratio:1;overflow:hidden;border-radius:10px;border:1px solid #c9a87a;background:#e8dcc0}
+.map-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.map-handle{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fffbef;box-shadow:0 0 0 1px #7d2a26aa}
+.map-tag{position:absolute;bottom:10px;padding:3px 9px;border-radius:999px;font:700 .75rem var(--sans);background:#2e2118cc;color:#fbf1dd}
+.map-tag-old{left:10px}.map-tag-now{right:10px}
+.mapcard input[type=range]{width:100%;margin:14px 0 2px;accent-color:var(--accent);height:32px}
+.map-hint{margin:0;font-size:.82rem;color:var(--sub);text-align:center}
