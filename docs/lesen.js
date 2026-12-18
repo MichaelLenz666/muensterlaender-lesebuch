@@ -656,7 +656,7 @@ const MOON_EVENTS={
  '2027-02-20':'Halbschatten-Mondfinsternis: In der Nacht auf den 21. Februar, gegen 0:13 Uhr, streift der Vollmond den Halbschatten der Erde. Mit bloßem Auge sieht man höchstens eine leichte Abdunklung am Mondrand.',
  '2027-08-02':'Sonnenfinsternis: Über Ägypten wird es heute für Minuten Nacht. In Ochtrup schiebt sich der Mond um die Mittagszeit nur teilweise vor die Sonne. Nur mit Finsternisbrille hinschauen!'
 };
-const ZODIAC=[['Widder','Fruchttag','Früchte und Samen'],['Stier','Wurzeltag','Wurzelgemüse wie Möhren und Kartoffeln'],['Zwillinge','Blütentag','Blumen'],['Krebs','Blatttag','Salat und Kohl'],['Löwe','Fruchttag','Früchte und Samen'],['Jungfrau','Wurzeltag','Wurzelgemüse wie Möhren und Kartoffeln'],['Waage','Blütentag','Blumen'],['Skorpion','Blatttag','Salat und Kohl'],['Schütze','Fruchttag','Früchte und Samen'],['Steinbock','Wurzeltag','Wurzelgemüse wie Möhren und Kartoffeln'],['Wassermann','Blütentag','Blumen'],['Fische','Blatttag','Salat und Kohl']];
+const ZODIAC=[['im Widder','Fruchttag','Früchte und Samen'],['im Stier','Wurzeltag','Wurzelgemüse wie Möhren und Kartoffeln'],['in den Zwillingen','Blütentag','Blumen'],['im Krebs','Blatttag','Salat und Kohl'],['im Löwen','Fruchttag','Früchte und Samen'],['in der Jungfrau','Wurzeltag','Wurzelgemüse wie Möhren und Kartoffeln'],['in der Waage','Blütentag','Blumen'],['im Skorpion','Blatttag','Salat und Kohl'],['im Schützen','Fruchttag','Früchte und Samen'],['im Steinbock','Wurzeltag','Wurzelgemüse wie Möhren und Kartoffeln'],['im Wassermann','Blütentag','Blumen'],['in den Fischen','Blatttag','Salat und Kohl']];
 function moonAlt(t){
   const {ra,dec,d}=moonPos(t);
   const gmst=(280.46061837+360.98564736629*d)*RAD,ha=gmst+MOON_LON*RAD-ra,phi=MOON_LAT*RAD;
@@ -709,7 +709,7 @@ function moonCard(day){
   const pos=moonPos(noon),z=ZODIAC[Math.floor(pos.lon/30)];
   const up=moonPos(noon+12*3600000).dec>moonPos(noon-12*3600000).dec;
   const farm=node('div','','moon-farm');
-  farm.append(node('p','Mond im '+z[0]+' · '+z[1]+' · '+(up?'aufsteigend':'absteigend'),'moon-farm-head'));
+  farm.append(node('p','Mond '+z[0]+' · '+z[1]+' · '+(up?'aufsteigend':'absteigend'),'moon-farm-head'));
   farm.append(node('p','Nach altem Bauern- und Gärtnerbrauch ein guter Tag für '+z[2]+'. '+(up?'Aufsteigender Mond galt als Erntezeit: Was über der Erde wächst, wird jetzt gepflückt.':'Absteigender Mond galt als Pflanzzeit: Setzen, Umpflanzen und Düngen.'),'moon-farm-text'));
   farm.append(node('p','Volksbrauch, keine Wissenschaft.','moon-farm-note'));
   box.append(farm);
