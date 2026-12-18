@@ -15,8 +15,9 @@ const todayLink = document.querySelector('#today');
 const archiveLink = document.querySelector('#archive');
 history.scrollRestoration = 'manual';
 const testDay=(()=>{try{const q=new URLSearchParams(location.search).get('datum');return /^\d{4}-\d\d-\d\d$/.test(q||'')?q:(new URLSearchParams(location.search).has('test')?'2026-12-24':'')}catch(e){return ''}})();
+let testDayNow=testDay;
 function isoToday(){
-  if(testDay)return testDay;
+  if(testDayNow)return testDayNow;
   const d=new Date(); return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 }
 function dateOf(item){const [y,m,d]=item.date.split('-').map(Number);return new Date(y,m-1,d,12)}
@@ -691,11 +692,15 @@ function newspaperCard(day){
 
 if(testDay){addEventListener('DOMContentLoaded',()=>{
   const bar=document.createElement('div');bar.className='testbar';
-  const go=v=>{const u=new URL(location.href);u.searchParams.set('datum',v);u.hash='';location.href=u.toString()};
-  const shift=n=>{const [y,m,d]=testDay.split('-').map(Number);const x=new Date(y,m-1,d+n,12);go([x.getFullYear(),String(x.getMonth()+1).padStart(2,'0'),String(x.getDate()).padStart(2,'0')].join('-'))};
+  const go=v=>{const u=new URL(location.href);u.searchParams.set('datum',v);u.hash='';if(document.fullscreenElement){history.replaceState(null,'',u.toString());testDayNow=v;inp.value=v;currentDay=v;viewKey='';window.scrollTo(0,0);render()}else location.href=u.toString()};
+  const shift=n=>{const [y,m,d]=testDayNow.split('-').map(Number);const x=new Date(y,m-1,d+n,12);go([x.getFullYear(),String(x.getMonth()+1).padStart(2,'0'),String(x.getDate()).padStart(2,'0')].join('-'))};
   const prev=document.createElement('button');prev.textContent='◀';prev.onclick=()=>shift(-1);
   const inp=document.createElement('input');inp.type='date';inp.value=testDay;inp.min='2026-12-24';inp.max='2027-02-21';inp.onchange=()=>inp.value&&go(inp.value);
   const next=document.createElement('button');next.textContent='▶';next.onclick=()=>shift(1);
   const lab=document.createElement('span');lab.textContent='Testdatum';
-  bar.append(lab,prev,inp,next);document.body.append(bar);
+  const fs=document.createElement('button');fs.textContent='⛶';fs.title='Vollbild';
+  const full=()=>{const el=document.documentElement;if(document.fullscreenElement)return document.exitFullscreen?.();(el.requestFullscreen||el.webkitRequestFullscreen)?.call(el,{navigationUI:'hide'})?.catch?.(()=>{})};
+  fs.onclick=e=>{e.stopPropagation();full()};
+  addEventListener('pointerdown',function once(e){if(bar.contains(e.target))return;removeEventListener('pointerdown',once,true);if(!document.fullscreenElement)full()},true);
+  bar.append(lab,prev,inp,next,fs);document.body.append(bar);
 })}
