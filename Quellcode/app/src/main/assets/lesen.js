@@ -648,8 +648,15 @@ function moonPos(t){
   const eps=(23.439-0.0000004*d)*RAD,l=lon*RAD,b=lat*RAD;
   const ra=Math.atan2(Math.sin(l)*Math.cos(eps)-Math.tan(b)*Math.sin(eps),Math.cos(l));
   const dec=Math.asin(Math.sin(b)*Math.cos(eps)+Math.cos(b)*Math.sin(eps)*Math.sin(l));
-  return {ra,dec,T,d};
+  return {ra,dec,T,d,lon:((lon%360)+360)%360};
 }
+function moonDist(t){const d=jdOf(t)-2451545.0,D=(297.850+12.190749*d)*RAD,Mm=(134.963+13.064993*d)*RAD,M=(357.529+0.98560028*d)*RAD;
+  return 385000.56-20905.355*Math.cos(Mm)-3699.111*Math.cos(2*D-Mm)-2955.968*Math.cos(2*D)-569.925*Math.cos(2*Mm)+48.888*Math.cos(M)-3.149*Math.cos(2*D-2*Mm)}
+const MOON_EVENTS={
+ '2027-02-20':'Halbschatten-Mondfinsternis: In der Nacht auf den 21. Februar, gegen 0:13 Uhr, streift der Vollmond den Halbschatten der Erde. Mit bloßem Auge sieht man höchstens eine leichte Abdunklung am Mondrand.',
+ '2027-08-02':'Sonnenfinsternis: Über Ägypten wird es heute für Minuten Nacht. In Ochtrup schiebt sich der Mond um die Mittagszeit nur teilweise vor die Sonne. Nur mit Finsternisbrille hinschauen!'
+};
+const ZODIAC=[['Widder','Fruchttag','Früchte und Samen'],['Stier','Wurzeltag','Wurzelgemüse wie Möhren und Kartoffeln'],['Zwillinge','Blütentag','Blumen'],['Krebs','Blatttag','Salat und Kohl'],['Löwe','Fruchttag','Früchte und Samen'],['Jungfrau','Wurzeltag','Wurzelgemüse wie Möhren und Kartoffeln'],['Waage','Blütentag','Blumen'],['Skorpion','Blatttag','Salat und Kohl'],['Schütze','Fruchttag','Früchte und Samen'],['Steinbock','Wurzeltag','Wurzelgemüse wie Möhren und Kartoffeln'],['Wassermann','Blütentag','Blumen'],['Fische','Blatttag','Salat und Kohl']];
 function moonAlt(t){
   const {ra,dec,d}=moonPos(t);
   const gmst=(280.46061837+360.98564736629*d)*RAD,ha=gmst+MOON_LON*RAD-ra,phi=MOON_LAT*RAD;
@@ -698,6 +705,22 @@ function moonCard(day){
   row('Nächster Vollmond',fd.format(nextPhase(base,0.5)));
   row('Nächster Neumond',fd.format(nextPhase(base,0)));
   box.append(dl);
+  const noon=new Date(day+'T12:00:00').getTime();
+  const pos=moonPos(noon),z=ZODIAC[Math.floor(pos.lon/30)];
+  const up=moonPos(noon+12*3600000).dec>moonPos(noon-12*3600000).dec;
+  const farm=node('div','','moon-farm');
+  farm.append(node('p','Mond im '+z[0]+' · '+z[1]+' · '+(up?'aufsteigend':'absteigend'),'moon-farm-head'));
+  farm.append(node('p','Nach altem Bauern- und Gärtnerbrauch ein guter Tag für '+z[2]+'. '+(up?'Aufsteigender Mond galt als Erntezeit: Was über der Erde wächst, wird jetzt gepflückt.':'Absteigender Mond galt als Pflanzzeit: Setzen, Umpflanzen und Düngen.'),'moon-farm-text'));
+  farm.append(node('p','Volksbrauch, keine Wissenschaft.','moon-farm-note'));
+  box.append(farm);
+  const ds=[];for(let h=-36;h<=60;h++)ds.push(moonDist(new Date(day+'T00:00:00').getTime()+h*3600000));
+  let mi=0,ma=0;ds.forEach((v,i)=>{if(v<ds[mi])mi=i;if(v>ds[ma])ma=i});
+  const inDay=i=>i>=36&&i<60&&i>0&&i<ds.length-1;
+  const notes=[];
+  if(inDay(mi))notes.push(moonIllum(noon)>0.9&&ds[mi]<362000?'Supermond: Der Mond steht heute nah an der Erde, nur rund '+(Math.round(ds[mi]/1000)*1000).toLocaleString('de-DE')+' km entfernt, und wirkt als fast voller Mond etwas größer und heller.':'Erdnähe: Der Mond kommt der Erde heute besonders nahe, rund '+(Math.round(ds[mi]/1000)*1000).toLocaleString('de-DE')+' km.');
+  if(inDay(ma))notes.push('Erdferne: Heute ist der Mond am weitesten weg, rund '+(Math.round(ds[ma]/1000)*1000).toLocaleString('de-DE')+' km.');
+  if(MOON_EVENTS[day])notes.push(MOON_EVENTS[day]);
+  for(const n of notes)box.append(node('p',n,'moon-event'));
   box.append(node('p','Zeiten für Ochtrup, auf wenige Minuten genau berechnet.','hist-source'));
   return box;
 }
