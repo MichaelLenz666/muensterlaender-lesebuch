@@ -16,6 +16,7 @@ const archiveLink = document.querySelector('#archive');
 history.scrollRestoration = 'manual';
 const testDay=(()=>{try{const q=new URLSearchParams(location.search).get('datum');return /^\d{4}-\d\d-\d\d$/.test(q||'')?q:(new URLSearchParams(location.search).has('test')?'2026-12-24':'')}catch(e){return ''}})();
 let testDayNow=testDay;
+function isoTodayReal(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function isoToday(){
   if(testDayNow)return testDayNow;
   const d=new Date(); return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
@@ -488,7 +489,7 @@ function todayPage(article, entry){
   if(currentDay<first) note='Vorschau · Das Lesebuch beginnt am '+longDay.format(dateOf({date:first}))+'.';
   else if(currentDay>last) note='Das letzte Blatt dieser Ausgabe · Alle Blätter stehen im Archiv.';
   else note='Blatt '+entry.id+' von '+catalog.length;
-  head.append(node('p',greeting(),'greeting'),node('p',churchDate(currentDay),'churchdate'),heading,namedayBadge(),node('p',note,'leafnote'));
+  head.append(node('p',greeting(),'greeting'),heading,namedayBadge());if(currentDay<first||currentDay>last)head.append(node('p',note,'leafnote'));
   const past=pastToday(currentDay);
   const story=node('section','','story-card');
   story.setAttribute('aria-label','Das Blatt für heute');
@@ -499,7 +500,7 @@ function todayPage(article, entry){
   if(bar){if(entry.date===currentDay)bar.remove();else bar.replaceWith(node('p',longDay.format(dateOf(entry)),'story-date'))}
   story.append(label,article);
   page.append(head,weatherCard(currentDay));if(past)page.append(past);page.append(story);
-  for(const f of [newspaperCard,nameCard,plattCard,card1498,hofCard,denkmalCard,raetselCard,thenAndNow]){const c=f(currentDay);if(c)page.append(c)}
+  for(const f of [moonCard,newspaperCard,nameCard,plattCard,card1498,hofCard,denkmalCard,raetselCard,thenAndNow]){const c=f(currentDay);if(c)page.append(c)}
   const quiz=weekQuestion(currentDay);if(quiz)page.append(quiz);
   page.append(memorialCard(),creditsBox());
   return page;
@@ -528,7 +529,7 @@ function memorialCard(){
   return box;
 }
 function creditsBox(){
-  const box=node('footer','','credits');box.append(node('h2','Quellen und Hinweise'));
+  const box=node('details','','credits');box.append(node('summary','Quellen und Hinweise'));
   const ul=node('ul');
   const item=(label,...parts)=>{const li=node('li');li.append(node('b',label+': '),...parts);ul.append(li)};
   item('Wetter',link('Open-Meteo','https://open-meteo.com/'),' · Rückblick: ',link('Deutscher Wetterdienst','https://www.dwd.de/'));
@@ -540,6 +541,8 @@ function creditsBox(){
   item('1498','Joachim Hartig (Hg.), Register der Willkommschatzung, Historische Kommission für Westfalen');
   item('Denkmäler','Denkmalliste der Stadt Ochtrup nach Wikipedia, Fotos von Wikimedia Commons mit Urheber am Bild');
   item('Zeitung','Deutsches Zeitungsportal (Digitalisate der ULB Münster u. a.), jeweils mit Link zur Ausgabe');
+  item('Mond','eigene Berechnung nach Jean Meeus, Astronomical Algorithms (vereinfacht), Uhrzeiten auf wenige Minuten genau');
+  item('Namensherkunft','Westfälisches Ortsnamenbuch (Bände 13 und 17), Pfeifer/DWDS u. a., jeweils am Eintrag genannt');
   item('Gedenkseiten',link('Volkery Bestattungen',memorialBase+'/'));
   box.append(ul);
   return box;
@@ -633,6 +636,70 @@ function mapSource(){
   const src=node('p','','hist-source');
   src.append('Karten: Geobasis NRW, Preußische Uraufnahme (1836–1850) und Digitale Topographische Karte, ',link('Datenlizenz Deutschland – Zero ↗','https://www.govdata.de/dl-de/zero-2-0'));
   return src;
+}
+/* Mond: vereinfachte Formeln nach Meeus, Ort Ochtrup */
+const MOON_LAT=52.207,MOON_LON=7.19,RAD=Math.PI/180;
+function jdOf(t){return t/86400000+2440587.5}
+function moonPos(t){
+  const d=jdOf(t)-2451545.0,T=d/36525;
+  const L=218.316+13.176396*d,M=134.963+13.064993*d,F=93.272+13.229350*d,D=297.850+12.190749*d,Ms=357.529+0.98560028*d;
+  const lon=L+6.289*Math.sin(M*RAD)+1.274*Math.sin((2*D-M)*RAD)+0.658*Math.sin(2*D*RAD)+0.214*Math.sin(2*M*RAD)-0.186*Math.sin(Ms*RAD)-0.114*Math.sin(2*F*RAD);
+  const lat=5.128*Math.sin(F*RAD);
+  const eps=(23.439-0.0000004*d)*RAD,l=lon*RAD,b=lat*RAD;
+  const ra=Math.atan2(Math.sin(l)*Math.cos(eps)-Math.tan(b)*Math.sin(eps),Math.cos(l));
+  const dec=Math.asin(Math.sin(b)*Math.cos(eps)+Math.cos(b)*Math.sin(eps)*Math.sin(l));
+  return {ra,dec,T,d};
+}
+function moonAlt(t){
+  const {ra,dec,d}=moonPos(t);
+  const gmst=(280.46061837+360.98564736629*d)*RAD,ha=gmst+MOON_LON*RAD-ra,phi=MOON_LAT*RAD;
+  return Math.asin(Math.sin(phi)*Math.sin(dec)+Math.cos(phi)*Math.cos(dec)*Math.cos(ha))/RAD;
+}
+function moonIllum(t){
+  const d=jdOf(t)-2451545.0;
+  const D=(297.850+12.190749*d)*RAD,M=(357.529+0.98560028*d)*RAD,Mm=(134.963+13.064993*d)*RAD;
+  const i=Math.PI-D-6.289*RAD*Math.sin(Mm)+2.100*RAD*Math.sin(M)-1.274*RAD*Math.sin(2*D-Mm)-0.658*RAD*Math.sin(2*D)-0.214*RAD*Math.sin(2*Mm)-0.110*RAD*Math.sin(D);
+  return (1+Math.cos(i))/2;
+}
+const SYN=29.530588853;
+function moonAge(t){const ref=Date.UTC(2000,0,6,18,14);let a=((t-ref)/86400000)%SYN;return a<0?a+SYN:a}
+function nextPhase(t,target){/* target: 0 Neumond, 0.5 Vollmond – grob über Alter, dann über Beleuchtung verfeinern */
+  let age=moonAge(t),dt=((target*SYN-age)%SYN+SYN)%SYN;if(dt<0.5)dt+=SYN;
+  let best=t+dt*86400000,bv=null;
+  for(let h=-30;h<=30;h++){const x=best+h*3600000,v=moonIllum(x);if(bv===null||(target?v>bv:v<bv)){bv=v;var bx=x}}
+  return bx;
+}
+function riseSet(day){
+  const start=new Date(day+'T00:00:00').getTime();let rise=null,set=null,prev=moonAlt(start)+0.3;
+  for(let m=10;m<=1440;m+=10){const t=start+m*60000,a=moonAlt(t)+0.3;
+    if(prev<0&&a>=0&&!rise)rise=t-10*60000*a/(a-prev);if(prev>=0&&a<0&&!set)set=t-10*60000*a/(a-prev);prev=a}
+  return {rise,set};
+}
+function moonCard(day){
+  const now=Date.now(),real=day===isoTodayReal();
+  const t=real?now:new Date(day+'T21:00:00').getTime();
+  const age=moonAge(t),ill=moonIllum(t),waxing=age<SYN/2;
+  const names=[[1.2,'Neumond','🌑'],[6.4,'Zunehmende Sichel','🌒'],[8.4,'Erstes Viertel','🌓'],[13.8,'Zunehmender Mond','🌔'],[15.8,'Vollmond','🌕'],[21.1,'Abnehmender Mond','🌖'],[23.1,'Letztes Viertel','🌗'],[28.3,'Abnehmende Sichel','🌘'],[99,'Neumond','🌑']];
+  const [,name,icon]=names.find(n=>age<n[0]);
+  const box=node('section','','mooncard');
+  box.append(cardHead('🌙','Der Mond über Ochtrup'));
+  const hero=node('div','','moon-hero');
+  hero.append(node('span',icon,'moon-big'));
+  const txt=node('div');txt.append(node('p',name,'moon-name'),node('p',Math.round(ill*100)+' % beleuchtet · '+(waxing?'zunehmend':'abnehmend')+' · '+Math.round(age)+' Tage alt','moon-sub'));
+  hero.append(txt);box.append(hero);
+  const fmt=new Intl.DateTimeFormat('de-DE',{hour:'2-digit',minute:'2-digit'});
+  const fd=new Intl.DateTimeFormat('de-DE',{weekday:'short',day:'numeric',month:'long'});
+  const {rise,set}=riseSet(day);
+  const dl=node('dl','','moon-facts');
+  const row=(k,v)=>{dl.append(node('dt',k),node('dd',v))};
+  row('Mondaufgang',rise?fmt.format(rise)+' Uhr':'heute keiner');
+  row('Monduntergang',set?fmt.format(set)+' Uhr':'heute keiner');
+  const base=new Date(day+'T00:00:00').getTime();
+  row('Nächster Vollmond',fd.format(nextPhase(base,0.5)));
+  row('Nächster Neumond',fd.format(nextPhase(base,0)));
+  box.append(dl);
+  box.append(node('p','Zeiten für Ochtrup, auf wenige Minuten genau berechnet.','hist-source'));
+  return box;
 }
 function nameCard(day){
   const n=chronik?.tage?.[day]?.name;if(!n)return null;

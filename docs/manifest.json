@@ -667,9 +667,9 @@
   "content/index.json": "a1e311e4dfbc7c15ba5b5d8ac8d6744743e585b0be94d3c390db12376f302a3b",
   "content/namenstage.json": "7606d3b24a338c2b6e57bff0535f5d2acfdac34704bb4a8dba95de460587682b",
   "content/wetter.json": "194c2c2ec1a1364edd297cffd5ab7a8d0cfa08d10f50c089e0a040a2df663c0e",
-  "index.html": "2511e4c1ccfadbfbd8abb92af7c9267b37615a4c40e8b72e7d729a3a6fdf0f0f",
-  "lesen.js": "986893f7982aa76a2b3560e6b0083a0142a5f9850e04b0fa65f41cdd851ae894",
-  "stil.css": "1e3f222fe163ea09e96c0ccc257ed856ad575f6b2c3b35a4027af22a45cd328d",
+  "index.html": "abf3a4f8b4fc7973761786773ef7d2a4f6b70e5863a42f290d3568e568c20581",
+  "lesen.js": "9e92c270854717096a6d848a19d00f6db3aece150ddc43b119e3f49c9d5c1829",
+  "stil.css": "74ae22762f0d1448ab81c6ca8ef86d648c55e8968ec6e7d83ac879c301c4de60",
   "vorschau/03-1.jpg": "23912de666ead8f9a6f43c8a24b9544e7ac1d9ec5f2d6c709ea60bb637b0323f",
   "vorschau/04-1.jpg": "904f02ee1ff1885eeed602e1f5ba45d15165965535dab6872125f1700c63c1ef",
   "vorschau/05-1.jpg": "ebc479c50a2e2bb2d0403dc69d3d4e437d992d074b452103f87f81ec21d2923f",
@@ -913,5 +913,5 @@
   "vorschau/foto-98.jpg": "b8de2bef58ca00aba0ea3f98670f921b8982e174b92be201251d55ef493396ae"
  },
  "minApp": 9,
- "version": 16
+ "version": 17
 }

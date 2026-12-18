@@ -274,3 +274,40 @@ body{background:var(--paper) radial-gradient(ellipse at 50% -10%,#f7f0de 0,trans
 .testbar button{background:#fff2;color:#fff;border:0;border-radius:50%;width:32px;height:32px;font-size:14px;cursor:pointer}
 .testbar input{font:inherit;border:0;border-radius:8px;padding:4px 6px}
 .refs span{font-size:.92rem;line-height:1.5;display:block;padding:7px 0}
+
+/* Seitenversion 17: Michaels Wünsche vom 18.12. */
+.mast{display:none}
+.todaypage .weather,.todaypage .weather-history,.todaypage .regional-weather{background:#17394a;color:#e1f1f3}
+.todaypage .weather-current{background:linear-gradient(180deg,#0d2539,#132e44 24%,#17394a 65%)}
+.todaypage .weather-today,.todaypage .weather-time,.todaypage .weather-legend,.todaypage .weather-range,.todaypage .weather-current a{color:#e1f1f3cc}
+.todaypage .weather-hour-rain{color:#bce4fa}
+.todaypage .weather-strip{background:#ffffff13}
+/* Rubriken farblich trennen */
+.newscard{background:#f4f2ee;border-color:#cfcac0}
+.newscard h2{color:#3a3a3a}.newscard .ico{background:#3a3a3a}
+.namecard{background:#e5f0ee;border-color:#b5d0cb}
+.namecard h2{color:#2c6766}.namecard .ico{background:#2c6766}
+.namecard .platt-word{color:#1f4c4b;font-weight:700}
+.plattcard:not(.namecard){background:#edf2e1;border-color:#c5d3a8}
+.plattcard:not(.namecard) h2{color:#4b5e36}.plattcard:not(.namecard) .ico{background:#4b5e36}
+.card1498{background:#f6ecd2;border-color:#dcc796}
+.denkmalcard{background:#e7edf3;border-color:#bccbd9}
+.denkmalcard h2{color:#3d5a73}.denkmalcard .ico{background:#3d5a73}
+.hofcard{background:#f7e9dc;border-color:#e0c3a6}
+.raetselcard{background:#eee8f4;border-color:#cbbfdc}
+.raetselcard h2{color:#5b4a7a}.raetselcard .ico{background:#5b4a7a}
+.quizcard{background:#fbeee0}
+/* Mond */
+.mooncard{background:linear-gradient(180deg,#151a33,#232a4d);color:#e8e9f5;border-radius:24px;padding:18px 18px 14px;margin:14px 0;box-shadow:0 4px 14px #0000001f}
+.mooncard h2{display:flex;align-items:center;gap:12px;margin:0 0 10px;font:800 .82rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#f1e3b0}
+.mooncard .ico{background:#ffffff1a}
+.moon-hero{display:flex;align-items:center;gap:16px;margin:6px 0 10px}
+.moon-big{font-size:3.6rem;line-height:1}
+.moon-name{font:600 1.45rem/1.2 var(--serif);margin:0;color:#fff}
+.moon-sub{margin:.2em 0 0;font-size:.9rem;color:#c3c6e0}
+.moon-facts{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:8px 0;padding:10px 12px;border-radius:14px;background:#ffffff12}
+.moon-facts dt{color:#c3c6e0;font-size:.92rem}.moon-facts dd{margin:0;font-weight:650;text-align:right}
+.mooncard .hist-source{color:#a9add0}
+/* Quellen zum Ausklappen */
+details.credits summary{cursor:pointer;font:800 .78rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:10px 0;min-height:44px}
+details.credits ul{margin-top:6px}
