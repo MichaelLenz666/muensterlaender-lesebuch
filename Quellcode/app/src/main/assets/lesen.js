@@ -499,7 +499,7 @@ function todayPage(article, entry){
   if(bar){if(entry.date===currentDay)bar.remove();else bar.replaceWith(node('p',longDay.format(dateOf(entry)),'story-date'))}
   story.append(label,article);
   page.append(head,weatherCard(currentDay));if(past)page.append(past);page.append(story);
-  for(const f of [newspaperCard,plattCard,card1498,hofCard,denkmalCard,raetselCard,thenAndNow]){const c=f(currentDay);if(c)page.append(c)}
+  for(const f of [newspaperCard,nameCard,plattCard,card1498,hofCard,denkmalCard,raetselCard,thenAndNow]){const c=f(currentDay);if(c)page.append(c)}
   const quiz=weekQuestion(currentDay);if(quiz)page.append(quiz);
   page.append(memorialCard(),creditsBox());
   return page;
@@ -633,6 +633,14 @@ function mapSource(){
   const src=node('p','','hist-source');
   src.append('Karten: Geobasis NRW, Preußische Uraufnahme (1836–1850) und Digitale Topographische Karte, ',link('Datenlizenz Deutschland – Zero ↗','https://www.govdata.de/dl-de/zero-2-0'));
   return src;
+}
+function nameCard(day){
+  const n=chronik?.tage?.[day]?.name;if(!n)return null;
+  const box=node('section','','plattcard namecard');
+  box.append(cardHead('🔤','Woher kommt der Name?'));
+  box.append(node('p',n.titel,'platt-word'),node('p',n.text,'platt-expl'));
+  const src=node('p','','hist-source');src.append((n.sicher?'Deutung: '+n.sicher+'. ':'')+'Quelle: '+n.quelle);box.append(src);
+  return box;
 }
 function plattCard(day){
   const w=chronik?.tage?.[day]?.plattwort;if(!w)return null;

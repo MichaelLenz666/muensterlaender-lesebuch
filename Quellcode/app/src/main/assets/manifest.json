@@ -663,12 +663,12 @@
   "content/feast-08.json": "97bfc5783edd6317fa6b3080c9ad02928f660abec2cc2c3805885293fcd18411",
   "content/feast-09.json": "583914b07aa4c9c51487f92178d0a43446bc09895cfa4a463d022722df02110f",
   "content/feast-41.json": "7c9b01944cf79257a9f5fd6e10daba9ee9fdb7978c37e090d3d3b48ce334cff6",
-  "content/historie.json": "9111227b93b8de3123bc322dc5aa1eaa00b5d56403363542c1dae3294ddba57e",
+  "content/historie.json": "a0f44b555c4d786dc8f3dc1000c15e8ff4c32d17a9df3b970503926bd7ce7eca",
   "content/index.json": "a1e311e4dfbc7c15ba5b5d8ac8d6744743e585b0be94d3c390db12376f302a3b",
   "content/namenstage.json": "7606d3b24a338c2b6e57bff0535f5d2acfdac34704bb4a8dba95de460587682b",
   "content/wetter.json": "194c2c2ec1a1364edd297cffd5ab7a8d0cfa08d10f50c089e0a040a2df663c0e",
-  "index.html": "e42050c6d0e35917bbb87c75aa9e3f246f9984719bb6766c3af6bb1169c3a776",
-  "lesen.js": "221b7663faa88045051fae0ad08b267ac60580e0efc63db8b57d9906ef2405c9",
+  "index.html": "2511e4c1ccfadbfbd8abb92af7c9267b37615a4c40e8b72e7d729a3a6fdf0f0f",
+  "lesen.js": "986893f7982aa76a2b3560e6b0083a0142a5f9850e04b0fa65f41cdd851ae894",
   "stil.css": "1e3f222fe163ea09e96c0ccc257ed856ad575f6b2c3b35a4027af22a45cd328d",
   "vorschau/03-1.jpg": "23912de666ead8f9a6f43c8a24b9544e7ac1d9ec5f2d6c709ea60bb637b0323f",
   "vorschau/04-1.jpg": "904f02ee1ff1885eeed602e1f5ba45d15165965535dab6872125f1700c63c1ef",
@@ -913,5 +913,5 @@
   "vorschau/foto-98.jpg": "b8de2bef58ca00aba0ea3f98670f921b8982e174b92be201251d55ef493396ae"
  },
  "minApp": 9,
- "version": 15
+ "version": 16
 }
