@@ -102,9 +102,9 @@ function renderArticle(entry,base,extra,feast){
   art.append(body);
   const more=node('section','','further');more.append(node('h2','Mehr zum Thema'));
   for(const f of entry.further)more.append(link(f.label+' ↗',f.url),node('p',f.description));
-  art.append(more);
+  if(entry.further.length)art.append(more);
   const refs=node('details','','refs');refs.append(node('summary','Quellen zum Blatt'));
-  for(const s of entry.sources)refs.append(link(s.label+' ↗',s.url));art.append(refs);
+  for(const s of entry.sources)refs.append(s.url?link(s.label+' ↗',s.url):node('span',s.label));art.append(refs);
   const related=node('section','','related');related.append(node('h2','Im Lesebuch'));
   
   for(const id of entry.related){
@@ -159,7 +159,7 @@ function displayList(container, supplements){
     const row=link('',(showExtra?'#exkurs/':'#blatt/')+item.id,'row');row.dataset.entry=String(item.id);
     const date=node('span',String(d.getDate()).padStart(2,'0'),'rowdate');date.append(node('small',shortDay.format(d)));
     const copy=node('span');copy.append(node('span',showExtra?item.extraTitle:item.title,'rtitle'),node('span',showExtra?'Vertiefung · '+item.extraContext:item.context,'rcontext'));
-    const img=node('img');img.src=asset(showExtra?item.extraThumb:item.thumb);img.alt='';img.loading='lazy';img.onerror=()=>img.remove();row.append(date,copy,img);container.append(row);
+    const th=showExtra?item.extraThumb:item.thumb;row.append(date,copy);if(th){const img=node('img');img.src=asset(th);img.alt='';img.loading='lazy';img.onerror=()=>img.remove();row.append(img)}container.append(row);
   }
   const additional=catalog.filter(item=>matchesArchive(item,true,query) &&
     (!query || !items.includes(item) || matchesArchive(item,false,query,longDay.format(dateOf(item)))));
@@ -695,7 +695,7 @@ if(testDay){addEventListener('DOMContentLoaded',()=>{
   const go=v=>{const u=new URL(location.href);u.searchParams.set('datum',v);u.hash='';if(document.fullscreenElement){history.replaceState(null,'',u.toString());testDayNow=v;inp.value=v;currentDay=v;viewKey='';window.scrollTo(0,0);render()}else location.href=u.toString()};
   const shift=n=>{const [y,m,d]=testDayNow.split('-').map(Number);const x=new Date(y,m-1,d+n,12);go([x.getFullYear(),String(x.getMonth()+1).padStart(2,'0'),String(x.getDate()).padStart(2,'0')].join('-'))};
   const prev=document.createElement('button');prev.textContent='◀';prev.onclick=()=>shift(-1);
-  const inp=document.createElement('input');inp.type='date';inp.value=testDay;inp.min='2026-12-24';inp.max='2027-02-21';inp.onchange=()=>inp.value&&go(inp.value);
+  const inp=document.createElement('input');inp.type='date';inp.value=testDay;inp.min='2026-12-24';inp.max='2027-12-23';inp.onchange=()=>inp.value&&go(inp.value);
   const next=document.createElement('button');next.textContent='▶';next.onclick=()=>shift(1);
   const lab=document.createElement('span');lab.textContent='Testdatum';
   const fs=document.createElement('button');fs.textContent='⛶';fs.title='Vollbild';
