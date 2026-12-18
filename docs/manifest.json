@@ -1,5 +1,6 @@
 {
  "files": {
+  "app.webmanifest": "c28d22fc4aad24460476e35ddbee8b430b559379f565c04941145b6eb8bd5477",
   "bilder/03-1.jpg": "09ab3e158825e0c8f8a0865ea9bb8cadb3053a7eb4aaf74108bcacac102f0e8e",
   "bilder/04-1.jpg": "c124f579e1d9409d1aa5b7ff509dafec91935e0c545609406e4efa85bca4f781",
   "bilder/05-1.jpg": "88395aac2ab27f5e41feb0078e2e0ec547d2b504973737fd3c6a23ac683160fa",
@@ -83,6 +84,8 @@
   "bilder/hof-wisterich-heute.jpg": "8ac0baa95de7466e2d8c2808abf53805485bd189513cf1a0a43a692aaae1cfdb",
   "bilder/hof-wolter-damals.jpg": "489e7afeade32c9b5ccb19e801e7b5f0e254360fcb8b43047be03dbff7543288",
   "bilder/hof-wolter-heute.jpg": "f653010506c746f9078ecf4670235384ce3107f8bdc3d88d5c469f9c6c314a4a",
+  "bilder/icon-192.png": "8445c341df17b4717b11072f88106e19840fd9e5c14a3cc588f1501e3c83fb0a",
+  "bilder/icon-512.png": "10a7ca7f4f3b7f68a5c55f1cd39b219a6330c83767bbbcbf8f4e88386feb1dcb",
   "bilder/karte-langenhorst-damals.jpg": "8a1cc18c147d64732a535d0d4a74f890023f7d56135f10f0e86a58eccde0dbf2",
   "bilder/karte-langenhorst-heute.jpg": "179bae38b1ff732b43740eb0aa5655898f8963041e2fcc451d8539043d85c6d5",
   "bilder/karte-ochtrup-damals.jpg": "cb414b405606a89853f07191123f8d330616d3fb1ea77f5c41af64febd9c9fe9",
@@ -180,7 +183,7 @@
   "content/index.json": "14da2af828cb3c06ce3da0a8802e61483b18da949dcdd0c7020f550f39e8c905",
   "content/namenstage.json": "7606d3b24a338c2b6e57bff0535f5d2acfdac34704bb4a8dba95de460587682b",
   "content/wetter.json": "194c2c2ec1a1364edd297cffd5ab7a8d0cfa08d10f50c089e0a040a2df663c0e",
-  "index.html": "cf8ed4d5f74cdc2e144d974ff7a85528c15f528c801b22b0d6b75d630eadd14f",
+  "index.html": "6ab5c41fd507278abf4c93407e98fd3507133906feb60225a7b420a4b698ad74",
   "lesen.js": "24dfb86e8fbf3036d06f7222dd44353d915353c42eed3d93e2cc0e16302458f6",
   "stil.css": "b0734e0c2c4f543abcbde5f2fb59a78322d2f4d99c16e239a9a6d29179c28e30",
   "vorschau/03-1.jpg": "23912de666ead8f9a6f43c8a24b9544e7ac1d9ec5f2d6c709ea60bb637b0323f",
@@ -247,5 +250,5 @@
   "vorschau/fest-8.jpg": "a236ae1d1775ff1266722b7249c1189080e54348552624266b7166fc9d3a3cf5"
  },
  "minApp": 9,
- "version": 9
+ "version": 10
 }
