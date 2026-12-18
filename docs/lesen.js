@@ -600,7 +600,7 @@ function weekQuestion(day){
   const d=node('details');d.append(node('summary','Auflösung zeigen'),node('p',q.antwort,'quiz-answer'),segments(['Quelle: ',q.quelle]));
   box.append(d);
   const when=dateOf({date:q.ab});const next=new Date(when.getTime()+7*864e5);
-  box.append(node('small','Die nächste Frage kommt am Sonntag, '+longDay.format(next).replace(/ \d{4}$/,'')+'.','quiz-next'));
+  if((chronik.fragen||[]).some(f=>f.ab>q.ab))box.append(node('small','Die nächste Frage kommt am Sonntag, '+longDay.format(next).replace(/ \d{4}$/,'')+'.','quiz-next'));
   return box;
 }
 function thenAndNow(day){
@@ -739,7 +739,7 @@ function plattCard(day){
   const h=node('p','','platt-word');h.append(node('strong',w.wort),' ',node('span','· '+w.deutsch,'platt-de'));box.append(h);
   if(w.spruch)box.append(node('blockquote',w.spruch,'platt-quote'));
   if(w.erkl)box.append(node('p',w.erkl,'platt-expl'));
-  const q=chronik.plattquelle;const src=node('p','','hist-source');src.append('Aus: ',link(q.t+' ↗',q.u));box.append(src);
+  const q=w.quelle||chronik.plattquelle;const src=node('p','','hist-source');src.append('Aus: ',link(q.t+' ↗',q.u));box.append(src);
   return box;
 }
 function card1498(day){
@@ -774,7 +774,7 @@ function denkmalCard(day){
   box.append(cardHead('🏛️','Denkmal der Woche'));
   const f=chronik.fotos?.[m.bild];
   if(f){const fig=node('figure');const im=node('img');im.src=asset('bilder/denkmal-'+m.bild+'.jpg');im.alt=m.name;const c=node('figcaption');c.append('Foto: '+f[0]+', ',link(f[1]+' ↗',f[2]));fig.append(im,c);box.append(fig)}
-  box.append(node('h3',m.name),node('p',m.adresse+' · erbaut '+m.bauzeit,'denkmal-meta'),node('p',m.text));
+  box.append(node('h3',m.name),node('p',m.adresse+(m.bauzeit?' · erbaut '+m.bauzeit:''),'denkmal-meta'),node('p',m.text));
   const src=node('p','','hist-source');src.append('Quelle: ',link(m.quelle.t+' ↗',m.quelle.u));box.append(src);
   return box;
 }
