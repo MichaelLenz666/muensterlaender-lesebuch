@@ -25,11 +25,11 @@ function featured(){const done=released();return done.length?done[done.length-1]
 function route(){
   const parts=(location.hash.slice(1)||'heute').split('/');
   const archived=parts[0]==='archiv';
-  const candidate=catalog.find(x=>x.id===Number(parts[1]));
+  const candidate=catalog.find(x=>x.id===Number(parts[1]) && x.date<=currentDay);
   const feast=parts[0]==='brauch' && Boolean(candidate?.feastTitle);
   const extra=feast || (parts[0]==='exkurs' && Boolean(candidate?.extraTitle));
   const explicit=(parts[0]==='blatt' && Boolean(candidate)) || extra;
-  const item=explicit?catalog[Number(parts[1])-1]:featured();
+  const item=explicit?candidate:featured();
   const i=parts.indexOf('bild');
   const key=archived?'archiv':(feast?'brauch/':extra?'exkurs/':explicit?'blatt/':'heute/')+item.id;
   return {archived,item,extra,feast,picture:i>-1?Number(parts[i+1]):0,base:archived||explicit?key:'heute',key};
@@ -109,7 +109,7 @@ function renderArticle(entry,base,extra,feast){
   for(const id of entry.related){
     if(!extra && Math.abs(entry.id-id)===1)continue;
     const item=catalog[id-1];
-    if(!item)continue;
+    if(!item||item.date>currentDay)continue;
     const original=!entry.fest && item.extraTitle;
     related.append(link((original?item.extraTitle:item.title)+' →',(original?'#exkurs/':'#blatt/')+id));
   }
@@ -117,17 +117,16 @@ function renderArticle(entry,base,extra,feast){
     const group=[[1,2,3],[8,9]].find(ids=>ids.includes(entry.id))||[];
     for(const id of group.filter(id=>id!==entry.id)){
       const item=catalog[id-1];
-      if(item?.feastTitle)related.append(link(item.feastTitle+' →','#brauch/'+id));
+      if(item?.feastTitle&&item.date<=currentDay)related.append(link(item.feastTitle+' →','#brauch/'+id));
     }
-    if(entry.id===9)related.append(link(catalog[7].title+' →','#blatt/8'));
-    if(entry.id===41)related.append(link(catalog[3].title+' →','#blatt/4'));
+    if(entry.id===9&&catalog[7].date<=currentDay)related.append(link(catalog[7].title+' →','#blatt/8'));
+    if(entry.id===41&&catalog[3].date<=currentDay)related.append(link(catalog[3].title+' →','#blatt/4'));
   }
   if(related.querySelector('a'))art.append(related);
   const nav=node('nav','','stepnav');nav.setAttribute('aria-label','Blättern');
   if(extra)nav.append(link('← Zum Kalenderblatt','#blatt/'+entry.id));
-  if(!extra && entry.id>1)nav.append(link('← Voriges Blatt','#blatt/'+(entry.id-1)));
   nav.append(link('Zum Archiv','#archiv'));
-  if(!extra && entry.id<catalog.length){
+  if(false){
     const next=catalog[entry.id];
     const nextLink=link('','#blatt/'+next.id,'nextleaf');
     nextLink.append(node('small','Nächstes Kalenderblatt · '+new Intl.DateTimeFormat('de-DE',{day:'numeric',month:'long'}).format(dateOf(next))),node('span',next.title+' →'));
@@ -488,7 +487,7 @@ function todayPage(article, entry){
   else if(currentDay>last) note='Das letzte Blatt dieser Ausgabe · Alle Blätter stehen im Archiv.';
   else note='Blatt '+entry.id+' von '+catalog.length;
   head.append(node('p',greeting(),'greeting'),node('p',churchDate(currentDay),'churchdate'),heading,namedayBadge(),node('p',note,'leafnote'));
-  const past=pastToday(currentDay);if(past)head.append(past);
+  const past=pastToday(currentDay);
   const story=node('section','','story-card');
   story.setAttribute('aria-label','Das Blatt für heute');
   const label=node('p','','story-label');
@@ -497,7 +496,7 @@ function todayPage(article, entry){
   const bar=article.querySelector('.datebar');
   if(bar){if(entry.date===currentDay)bar.remove();else bar.replaceWith(node('p',longDay.format(dateOf(entry)),'story-date'))}
   story.append(label,article);
-  page.append(head,weatherCard(currentDay),story);
+  page.append(head,weatherCard(currentDay));if(past)page.append(past);page.append(story);
   for(const f of [newspaperCard,plattCard,card1498,hofCard,denkmalCard,raetselCard,thenAndNow]){const c=f(currentDay);if(c)page.append(c)}
   const quiz=weekQuestion(currentDay);if(quiz)page.append(quiz);
   page.append(memorialCard(),creditsBox());
