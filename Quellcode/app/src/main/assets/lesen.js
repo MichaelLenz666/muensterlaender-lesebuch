@@ -268,7 +268,7 @@ function forecastFor(day) {
   if (forecastRequest?.day === day && Date.now() - forecastRequest.time < 900000) return forecastRequest.result;
   const result = fetch(weatherUrl, { credentials: 'omit', signal: AbortSignal.timeout(9000) })
     .then(response => { if (!response.ok) throw Error(); return response.json(); })
-    .then(data => data.daily.time[0] === day && [data.current.temperature_2m, data.daily.temperature_2m_min[0], data.daily.temperature_2m_max[0]].every(Number.isFinite) ? data : null)
+    .then(data => (data.daily.time[0] === day || testDay) && [data.current.temperature_2m, data.daily.temperature_2m_min[0], data.daily.temperature_2m_max[0]].every(Number.isFinite) ? data : null)
     .catch(() => null);
   forecastRequest = {day, time: Date.now(), result};
   return result;
@@ -444,6 +444,7 @@ function weatherCard(day) {
       const hourly=hourlyForecast(live);
       if (hourly) current.append(hourly);
       current.append(link('Vorhersage: Open-Meteo ↗','https://open-meteo.com/'));
+      if (testDay) current.append(node('p','Testansicht: Vorhersage von heute als Platzhalter','weather-time'));
     }
     const note=daySaying(day)?null:regionalWeatherNote(day,live);
     if(note)details.before(note);
