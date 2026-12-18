@@ -499,8 +499,8 @@ function todayPage(article, entry){
   const bar=article.querySelector('.datebar');
   if(bar){if(entry.date===currentDay)bar.remove();else bar.replaceWith(node('p',longDay.format(dateOf(entry)),'story-date'))}
   story.append(label,article);
-  page.append(head,weatherCard(currentDay));if(past)page.append(past);page.append(story);
-  for(const f of [moonCard,newspaperCard,nameCard,plattCard,card1498,hofCard,denkmalCard,raetselCard,thenAndNow]){const c=f(currentDay);if(c)page.append(c)}
+  page.append(head,weatherCard(currentDay),moonCard(currentDay));if(past)page.append(past);page.append(story);
+  for(const f of [newspaperCard,nameCard,plattCard,card1498,hofCard,denkmalCard,raetselCard,thenAndNow]){const c=f(currentDay);if(c)page.append(c)}
   const quiz=weekQuestion(currentDay);if(quiz)page.append(quiz);
   page.append(memorialCard(),creditsBox());
   return page;
