@@ -22,10 +22,17 @@ P = {
  299: (4, '76 und 35 Reichsmark', 'Der Volksempfänger VE 301 kostete 76 Reichsmark, das kleinere Modell von 1938 nur 35 Reichsmark, also weniger als die Hälfte.'),
  308: (1, '60 Mark Startgeld', 'Jeder bekam am 21. Juni 1948 sofort 40 Mark Kopfgeld und einen Monat später noch einmal 20, zusammen 60 Mark. Für 100 Reichsmark Ersparnisse gab es am Ende 6,50 D-Mark.'),
 }
+H = {69: 'Heute etwa: 14 Taler von 1837 entsprechen nach der Bundesbank-Tabelle (47,3 Euro je Taler) gut 650 Euro. Sechs Silbergroschen je Meile waren um 1845 (39,8 Euro je Taler) grob 8 Euro.', 125: 'Heute etwa: Drei Goldmark von 1887 entsprechen bei 8,8 Euro je Mark rund 26 Euro.', 152: 'Heute etwa: Fünf Mark von 1950 entsprechen bei 3,39 Euro je D-Mark rund 17 Euro.', 168: 'Heute etwa: 5000 Mark von 1887 entsprechen bei 8,8 Euro je Mark rund 44.000 Euro.', 174: 'Heute etwa: Vier D-Mark von 1950 entsprechen bei 3,39 Euro je D-Mark rund 13,50 Euro.', 189: 'Heute etwa: Mit 34,9 Euro je Taler (Wert von 1862) wären 25.000 Taler gut 870.000 Euro und 65.000 Taler gut 2,2 Millionen Euro.', 299: 'Heute etwa: 76 Reichsmark von 1933 entsprechen bei 5,5 Euro je Reichsmark rund 420 Euro, 35 Reichsmark von 1938 bei 5,2 Euro rund 180 Euro. Für diese Jahre nennt die Bundesbank eine große Unsicherheit.', 308: 'Heute etwa: 60 D-Mark von 1948 entsprechen bei 3,13 Euro je D-Mark rund 190 Euro.'}
+BB = 'https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf'
 p = f'{A}/content/historie.json'; h = json.load(open(p))
+h['preise'] = {k: v for k, v in h['preise'].items() if k in ('3', '31', '34', '40')}  # Neuaufbau
 for i, (nach, titel, text) in P.items():
     b = json.load(open(f'{A}/content/{i}.json'))['blocks']
     assert b[nach]['type'] == 'paragraph'
-    h['preise'][str(i)] = {'nach': nach, 'titel': titel, 'text': text, 'quelle': AB}
+    e = {'nach': nach, 'titel': titel, 'text': text, 'quelle': AB}
+    if i in H:
+        e['heute'] = H[i]
+        e['quelle'] = {'t': 'Zahlen aus dem Blatt; Umrechnung: Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026)', 'u': BB}
+    h['preise'][str(i)] = e
 json.dump(h, open(p, 'w'), ensure_ascii=False, indent=0)
 print(len(h['preise']), 'Preis-Kästen')

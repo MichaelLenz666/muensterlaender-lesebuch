@@ -589,6 +589,7 @@ function daySaying(day){
 function priceBox(p){
   const box=node('aside','','pricebox');
   box.append(node('p','Was kostete das damals?','pricebox-label'),node('h3',p.titel),node('p',p.text));
+  if(p.heute)box.append(node('p',p.heute,'pricebox-now'));
   box.append(typeof p.quelle==='string'?node('small',p.quelle==='aus dem Blatt'?'Zahlen aus diesem Blatt':p.quelle):segments(['Quelle: ',p.quelle]));
   return box;
 }

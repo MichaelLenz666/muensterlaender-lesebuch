@@ -16609,7 +16609,11 @@
 "nach": 1,
 "titel": "Sechs Silbergroschen die Meile",
 "text": "Um 1840/50 kostete eine Fahrt auf preußischem Gebiet 6 Silbergroschen pro Person und Meile, mit der Schnellpost 9. Dreißig Silbergroschen ergaben einen Taler, die Strecke Berlin–Hannover kostete 1837 fast 14 Taler, also über 400 Silbergroschen.",
-"quelle": "aus dem Blatt"
+"quelle": {
+"t": "Zahlen aus dem Blatt; Umrechnung: Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026)",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+},
+"heute": "Heute etwa: 14 Taler von 1837 entsprechen nach der Bundesbank-Tabelle (47,3 Euro je Taler) gut 650 Euro. Sechs Silbergroschen je Meile waren um 1845 (39,8 Euro je Taler) grob 8 Euro."
 },
 "70": {
 "nach": 1,
@@ -16621,7 +16625,11 @@
 "nach": 2,
 "titel": "Kaffee gegen Roggen",
 "text": "1887 kostete ein Kilo Kaffeebohnen fast drei Goldmark, so viel wie 40 Kilo guter Roggen.",
-"quelle": "aus dem Blatt"
+"quelle": {
+"t": "Zahlen aus dem Blatt; Umrechnung: Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026)",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+},
+"heute": "Heute etwa: Drei Goldmark von 1887 entsprechen bei 8,8 Euro je Mark rund 26 Euro."
 },
 "127": {
 "nach": 4,
@@ -16633,7 +16641,11 @@
 "nach": 4,
 "titel": "Eine Stunde Lohnschnitt",
 "text": "1950 kostete eine Stunde Lohnschnitt fünf Mark.",
-"quelle": "aus dem Blatt"
+"quelle": {
+"t": "Zahlen aus dem Blatt; Umrechnung: Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026)",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+},
+"heute": "Heute etwa: Fünf Mark von 1950 entsprechen bei 3,39 Euro je D-Mark rund 17 Euro."
 },
 "154": {
 "nach": 4,
@@ -16651,7 +16663,11 @@
 "nach": 3,
 "titel": "5000 Mark für die Germania",
 "text": "Das ganze Denkmal kostete rund 5000 Mark. Bezahlt wurde es aus Spenden.",
-"quelle": "aus dem Blatt"
+"quelle": {
+"t": "Zahlen aus dem Blatt; Umrechnung: Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026)",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+},
+"heute": "Heute etwa: 5000 Mark von 1887 entsprechen bei 8,8 Euro je Mark rund 44.000 Euro."
 },
 "172": {
 "nach": 4,
@@ -16663,7 +16679,11 @@
 "nach": 5,
 "titel": "Vier D-Mark das Paar",
 "text": "Um 1950 kostete ein Paar Klumpen in Größe 40 genau 4 DM.",
-"quelle": "aus dem Blatt"
+"quelle": {
+"t": "Zahlen aus dem Blatt; Umrechnung: Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026)",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+},
+"heute": "Heute etwa: Vier D-Mark von 1950 entsprechen bei 3,39 Euro je D-Mark rund 13,50 Euro."
 },
 "178": {
 "nach": 5,
@@ -16675,7 +16695,11 @@
 "nach": 3,
 "titel": "25.000 und 65.000 Taler",
 "text": "1862 waren für die neue Kirche 25.000 Taler zusammen. Am Ende hatte der Bau mehr als 65.000 Taler gekostet, also über das Zweieinhalbfache.",
-"quelle": "aus dem Blatt"
+"quelle": {
+"t": "Zahlen aus dem Blatt; Umrechnung: Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026)",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+},
+"heute": "Heute etwa: Mit 34,9 Euro je Taler (Wert von 1862) wären 25.000 Taler gut 870.000 Euro und 65.000 Taler gut 2,2 Millionen Euro."
 },
 "207": {
 "nach": 3,
@@ -16699,13 +16723,417 @@
 "nach": 4,
 "titel": "76 und 35 Reichsmark",
 "text": "Der Volksempfänger VE 301 kostete 76 Reichsmark, das kleinere Modell von 1938 nur 35 Reichsmark, also weniger als die Hälfte.",
-"quelle": "aus dem Blatt"
+"quelle": {
+"t": "Zahlen aus dem Blatt; Umrechnung: Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026)",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+},
+"heute": "Heute etwa: 76 Reichsmark von 1933 entsprechen bei 5,5 Euro je Reichsmark rund 420 Euro, 35 Reichsmark von 1938 bei 5,2 Euro rund 180 Euro. Für diese Jahre nennt die Bundesbank eine große Unsicherheit."
 },
 "308": {
 "nach": 1,
 "titel": "60 Mark Startgeld",
 "text": "Jeder bekam am 21. Juni 1948 sofort 40 Mark Kopfgeld und einen Monat später noch einmal 20, zusammen 60 Mark. Für 100 Reichsmark Ersparnisse gab es am Ende 6,50 D-Mark.",
-"quelle": "aus dem Blatt"
+"quelle": {
+"t": "Zahlen aus dem Blatt; Umrechnung: Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026)",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+},
+"heute": "Heute etwa: 60 D-Mark von 1948 entsprechen bei 3,13 Euro je D-Mark rund 190 Euro."
+},
+"63": {
+"nach": 2,
+"titel": "Geld im Jahr 1983",
+"text": "Zur Einordnung des Jahres 1983: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer D-Mark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 1,1 Euro. Zehn D-Mark von damals wären demnach rund 11,4 Euro, hundert rund 110 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"71": {
+"nach": 5,
+"titel": "Geld im Jahr 1993",
+"text": "Zur Einordnung des Jahres 1993: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer D-Mark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 0,9 Euro. Zehn D-Mark von damals wären demnach rund 9,2 Euro, hundert rund 92 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"76": {
+"nach": 0,
+"titel": "Geld im Jahr 1956",
+"text": "Zur Einordnung des Jahres 1956: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer D-Mark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 3 Euro. Zehn D-Mark von damals wären demnach rund 29,8 Euro, hundert rund 300 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"83": {
+"nach": 6,
+"titel": "Geld im Jahr 1934",
+"text": "Zur Einordnung des Jahres 1934: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer Reichsmark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 5,5 Euro. Zehn Reichsmark von damals wären demnach rund 55 Euro, hundert rund 550 Euro. Für diese Jahre nennt die Bundesbank eine große Unsicherheit.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"89": {
+"nach": 0,
+"titel": "Geld im Jahr 1992",
+"text": "Zur Einordnung des Jahres 1992: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer D-Mark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 0,9 Euro. Zehn D-Mark von damals wären demnach rund 9,5 Euro, hundert rund 95 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"98": {
+"nach": 0,
+"titel": "Geld im Jahr 1966",
+"text": "Zur Einordnung des Jahres 1966: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer D-Mark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 2,4 Euro. Zehn D-Mark von damals wären demnach rund 23,6 Euro, hundert rund 240 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"105": {
+"nach": 0,
+"titel": "Geld im Jahr 1815",
+"text": "Zur Einordnung des Jahres 1815: Nach der Bundesbank-Tabelle entsprach die Kaufkraft eines Talers aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 42 Euro. Zehn Taler von damals wären demnach rund 420 Euro, hundert rund 4.200 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"111": {
+"nach": 4,
+"titel": "Geld im Jahr 1968",
+"text": "Zur Einordnung des Jahres 1968: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer D-Mark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 2,3 Euro. Zehn D-Mark von damals wären demnach rund 22,8 Euro, hundert rund 230 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"119": {
+"nach": 6,
+"titel": "Geld im Jahr 1817",
+"text": "Zur Einordnung des Jahres 1817: Nach der Bundesbank-Tabelle entsprach die Kaufkraft eines Talers aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 23,9 Euro. Zehn Taler von damals wären demnach rund 240 Euro, hundert rund 2.400 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"126": {
+"nach": 4,
+"titel": "Geld im Jahr 1995",
+"text": "Zur Einordnung des Jahres 1995: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer D-Mark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 0,9 Euro. Zehn D-Mark von damals wären demnach rund 8,8 Euro, hundert rund 88 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"132": {
+"nach": 3,
+"titel": "Geld im Jahr 1951",
+"text": "Zur Einordnung des Jahres 1951: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer D-Mark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 3,1 Euro. Zehn D-Mark von damals wären demnach rund 31,5 Euro, hundert rund 320 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"142": {
+"nach": 5,
+"titel": "Geld im Jahr 1944",
+"text": "Zur Einordnung des Jahres 1944: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer Reichsmark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 4,7 Euro. Zehn Reichsmark von damals wären demnach rund 47 Euro, hundert rund 470 Euro. Für diese Jahre nennt die Bundesbank eine große Unsicherheit.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"147": {
+"nach": 2,
+"titel": "Geld im Jahr 1962",
+"text": "Zur Einordnung des Jahres 1962: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer D-Mark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 2,6 Euro. Zehn D-Mark von damals wären demnach rund 26,5 Euro, hundert rund 260 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"158": {
+"nach": 5,
+"titel": "Geld im Jahr 1867",
+"text": "Zur Einordnung des Jahres 1867: Nach der Bundesbank-Tabelle entsprach die Kaufkraft eines Talers aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 32 Euro. Zehn Taler von damals wären demnach rund 320 Euro, hundert rund 3.200 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"160": {
+"nach": 5,
+"titel": "Geld im Jahr 1939",
+"text": "Zur Einordnung des Jahres 1939: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer Reichsmark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 5,2 Euro. Zehn Reichsmark von damals wären demnach rund 52 Euro, hundert rund 520 Euro. Für diese Jahre nennt die Bundesbank eine große Unsicherheit.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"170": {
+"nach": 2,
+"titel": "Geld im Jahr 1929",
+"text": "Zur Einordnung des Jahres 1929: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer Reichsmark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 4,3 Euro. Zehn Reichsmark von damals wären demnach rund 43 Euro, hundert rund 430 Euro. Für diese Jahre nennt die Bundesbank eine große Unsicherheit.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"175": {
+"nach": 5,
+"titel": "Geld im Jahr 1840",
+"text": "Zur Einordnung des Jahres 1840: Nach der Bundesbank-Tabelle entsprach die Kaufkraft eines Talers aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 46,3 Euro. Zehn Taler von damals wären demnach rund 460 Euro, hundert rund 4.600 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"181": {
+"nach": 6,
+"titel": "Geld im Jahr 1849",
+"text": "Zur Einordnung des Jahres 1849: Nach der Bundesbank-Tabelle entsprach die Kaufkraft eines Talers aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 51,6 Euro. Zehn Taler von damals wären demnach rund 520 Euro, hundert rund 5.200 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"188": {
+"nach": 1,
+"titel": "Geld im Jahr 1881",
+"text": "Zur Einordnung des Jahres 1881: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer Mark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 8,9 Euro. Zehn Mark von damals wären demnach rund 89 Euro, hundert rund 890 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"196": {
+"nach": 2,
+"titel": "Geld im Jahr 1988",
+"text": "Zur Einordnung des Jahres 1988: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer D-Mark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 1,1 Euro. Zehn D-Mark von damals wären demnach rund 10,8 Euro, hundert rund 110 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"202": {
+"nach": 3,
+"titel": "Geld im Jahr 1941",
+"text": "Zur Einordnung des Jahres 1941: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer Reichsmark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 5 Euro. Zehn Reichsmark von damals wären demnach rund 50 Euro, hundert rund 500 Euro. Für diese Jahre nennt die Bundesbank eine große Unsicherheit.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"213": {
+"nach": 4,
+"titel": "Geld im Jahr 1900",
+"text": "Zur Einordnung des Jahres 1900: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer Mark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 8,5 Euro. Zehn Mark von damals wären demnach rund 85 Euro, hundert rund 850 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"217": {
+"nach": 5,
+"titel": "Geld im Jahr 1941",
+"text": "Zur Einordnung des Jahres 1941: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer Reichsmark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 5 Euro. Zehn Reichsmark von damals wären demnach rund 50 Euro, hundert rund 500 Euro. Für diese Jahre nennt die Bundesbank eine große Unsicherheit.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"224": {
+"nach": 3,
+"titel": "Geld im Jahr 1815",
+"text": "Zur Einordnung des Jahres 1815: Nach der Bundesbank-Tabelle entsprach die Kaufkraft eines Talers aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 42 Euro. Zehn Taler von damals wären demnach rund 420 Euro, hundert rund 4.200 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"231": {
+"nach": 5,
+"titel": "Geld im Jahr 1899",
+"text": "Zur Einordnung des Jahres 1899: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer Mark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 8,5 Euro. Zehn Mark von damals wären demnach rund 85 Euro, hundert rund 850 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"238": {
+"nach": 3,
+"titel": "Geld im Jahr 1924",
+"text": "Zur Einordnung des Jahres 1924: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer Reichsmark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 5,1 Euro. Zehn Reichsmark von damals wären demnach rund 51 Euro, hundert rund 510 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"245": {
+"nach": 2,
+"titel": "Geld im Jahr 1909",
+"text": "Zur Einordnung des Jahres 1909: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer Mark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 7,2 Euro. Zehn Mark von damals wären demnach rund 72 Euro, hundert rund 720 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"252": {
+"nach": 1,
+"titel": "Geld im Jahr 1871",
+"text": "Zur Einordnung des Jahres 1871: Nach der Bundesbank-Tabelle entsprach die Kaufkraft eines Talers aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 28,4 Euro. Zehn Taler von damals wären demnach rund 280 Euro, hundert rund 2.800 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"259": {
+"nach": 6,
+"titel": "Geld im Jahr 1811",
+"text": "Zur Einordnung des Jahres 1811: Nach der Bundesbank-Tabelle entsprach die Kaufkraft eines Talers aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 51,6 Euro. Zehn Taler von damals wären demnach rund 520 Euro, hundert rund 5.200 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"266": {
+"nach": 6,
+"titel": "Geld im Jahr 1822",
+"text": "Zur Einordnung des Jahres 1822: Nach der Bundesbank-Tabelle entsprach die Kaufkraft eines Talers aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 47,3 Euro. Zehn Taler von damals wären demnach rund 470 Euro, hundert rund 4.700 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"273": {
+"nach": 3,
+"titel": "Geld im Jahr 1897",
+"text": "Zur Einordnung des Jahres 1897: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer Mark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 8,7 Euro. Zehn Mark von damals wären demnach rund 87 Euro, hundert rund 870 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"282": {
+"nach": 5,
+"titel": "Geld im Jahr 1811",
+"text": "Zur Einordnung des Jahres 1811: Nach der Bundesbank-Tabelle entsprach die Kaufkraft eines Talers aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 51,6 Euro. Zehn Taler von damals wären demnach rund 520 Euro, hundert rund 5.200 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"287": {
+"nach": 3,
+"titel": "Geld im Jahr 1860",
+"text": "Zur Einordnung des Jahres 1860: Nach der Bundesbank-Tabelle entsprach die Kaufkraft eines Talers aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 36,6 Euro. Zehn Taler von damals wären demnach rund 370 Euro, hundert rund 3.700 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"294": {
+"nach": 5,
+"titel": "Geld im Jahr 1924",
+"text": "Zur Einordnung des Jahres 1924: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer Reichsmark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 5,1 Euro. Zehn Reichsmark von damals wären demnach rund 51 Euro, hundert rund 510 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"301": {
+"nach": 1,
+"titel": "Geld im Jahr 1940",
+"text": "Zur Einordnung des Jahres 1940: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer Reichsmark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 5,1 Euro. Zehn Reichsmark von damals wären demnach rund 51 Euro, hundert rund 510 Euro. Für diese Jahre nennt die Bundesbank eine große Unsicherheit.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"309": {
+"nach": 4,
+"titel": "Geld im Jahr 1958",
+"text": "Zur Einordnung des Jahres 1958: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer D-Mark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 2,9 Euro. Zehn D-Mark von damals wären demnach rund 28,6 Euro, hundert rund 290 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"316": {
+"nach": 5,
+"titel": "Geld im Jahr 1816",
+"text": "Zur Einordnung des Jahres 1816: Nach der Bundesbank-Tabelle entsprach die Kaufkraft eines Talers aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 33,9 Euro. Zehn Taler von damals wären demnach rund 340 Euro, hundert rund 3.400 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"322": {
+"nach": 2,
+"titel": "Geld im Jahr 1992",
+"text": "Zur Einordnung des Jahres 1992: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer D-Mark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 0,9 Euro. Zehn D-Mark von damals wären demnach rund 9,5 Euro, hundert rund 95 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"329": {
+"nach": 2,
+"titel": "Geld im Jahr 1878",
+"text": "Zur Einordnung des Jahres 1878: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer Mark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 8,9 Euro. Zehn Mark von damals wären demnach rund 89 Euro, hundert rund 890 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"335": {
+"nach": 3,
+"titel": "Geld im Jahr 1875",
+"text": "Zur Einordnung des Jahres 1875: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer Mark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 8,2 Euro. Zehn Mark von damals wären demnach rund 82 Euro, hundert rund 820 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"344": {
+"nach": 1,
+"titel": "Geld im Jahr 1839",
+"text": "Zur Einordnung des Jahres 1839: Nach der Bundesbank-Tabelle entsprach die Kaufkraft eines Talers aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 42 Euro. Zehn Taler von damals wären demnach rund 420 Euro, hundert rund 4.200 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"351": {
+"nach": 3,
+"titel": "Geld im Jahr 1955",
+"text": "Zur Einordnung des Jahres 1955: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer D-Mark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 3,1 Euro. Zehn D-Mark von damals wären demnach rund 30,7 Euro, hundert rund 310 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"356": {
+"nach": 3,
+"titel": "Geld im Jahr 1970",
+"text": "Zur Einordnung des Jahres 1970: Nach der Bundesbank-Tabelle entsprach die Kaufkraft einer D-Mark aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 2,2 Euro. Zehn D-Mark von damals wären demnach rund 21,6 Euro, hundert rund 220 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
+},
+"364": {
+"nach": 7,
+"titel": "Geld im Jahr 1811",
+"text": "Zur Einordnung des Jahres 1811: Nach der Bundesbank-Tabelle entsprach die Kaufkraft eines Talers aus diesem Jahr im Durchschnitt des Jahres 2025 etwa 51,6 Euro. Zehn Taler von damals wären demnach rund 520 Euro, hundert rund 5.200 Euro.",
+"quelle": {
+"t": "Bundesbank, Kaufkraftäquivalente historischer Beträge (Euro des Jahres 2025, Stand Januar 2026); Jahr aus dem Blatt",
+"u": "https://www.bundesbank.de/resource/blob/615162/94b87ff6d25eceb84c9cfb801162b334/mL/kaufkraftaequivalente-historischer-betraege-in-deutschen-waehrungen-data.pdf"
+}
 }
 },
 "fragen": [
