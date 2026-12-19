@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
-    <application android:label="Münsterländer Lesebuch · Weihnachten" android:icon="@drawable/lesebuch" android:theme="@style/Lesebuch" android:allowBackup="false" android:usesCleartextTraffic="false" android:enableOnBackInvokedCallback="false">
+    <application android:label="Münsterländer Lesebuch" android:icon="@drawable/lesebuch" android:theme="@style/Lesebuch" android:allowBackup="false" android:usesCleartextTraffic="false" android:enableOnBackInvokedCallback="false">
         <activity android:name="de.muensterland.lesebuch.ReaderActivity" android:exported="true" android:configChanges="orientation|keyboardHidden|screenSize|screenLayout|smallestScreenSize">
             <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
         </activity>

@@ -4,8 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 : "${ANDROID_PLATFORM_JAR:?Pfad zur android.jar ab API 34 angeben}"
-VERSION_CODE="${VERSION_CODE:-9}"
-VERSION_NAME="${VERSION_NAME:-1.8}"
+VERSION_CODE="${VERSION_CODE:-10}"
+VERSION_NAME="${VERSION_NAME:-1.9}"
 KEYSTORE="${APK_KEYSTORE:?Pfad zum Signierschlüssel lesebuch-test-signatur.p12 angeben}"
 output="${1:-../Muensterlaender-Lesebuch-$VERSION_NAME.apk}"
 work="$(mktemp -d)"
