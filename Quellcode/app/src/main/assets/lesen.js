@@ -13,6 +13,7 @@ const shortDay = new Intl.DateTimeFormat('de-DE',{weekday:'short'});
 const longDay = new Intl.DateTimeFormat('de-DE',{day:'numeric', month:'long', year:'numeric'});
 const todayLink = document.querySelector('#today');
 const archiveLink = document.querySelector('#archive');
+const welcomeLink = document.querySelector('#welcome');
 history.scrollRestoration = 'manual';
 const testDay=(()=>{try{const q=new URLSearchParams(location.search).get('datum');return /^\d{4}-\d\d-\d\d$/.test(q||'')?q:(new URLSearchParams(location.search).has('test')?'2026-12-24':'')}catch(e){return ''}})();
 let testDayNow=testDay;
@@ -27,6 +28,7 @@ function featured(){const done=released();return done.length?done[done.length-1]
 function route(){
   const parts=(location.hash.slice(1)||'heute').split('/');
   const archived=parts[0]==='archiv';
+  if(parts[0]==='willkommen')return {archived:false,intro:true,item:featured(),extra:false,feast:false,picture:0,base:'willkommen',key:'willkommen'};
   const candidate=catalog.find(x=>x.id===Number(parts[1]) && x.date<=currentDay);
   const feast=parts[0]==='brauch' && Boolean(candidate?.feastTitle);
   const extra=feast || (parts[0]==='exkurs' && Boolean(candidate?.extraTitle));
@@ -230,6 +232,11 @@ async function render(){
   if(!r.picture)hidePic();
   if(r.key!==viewKey){
     const prev=viewKey;if(prev)positions.set(prev,window.scrollY);
+    if(r.intro){
+      main.replaceChildren(introPage());viewKey=r.key;document.title='Willkommen · Münsterländer Lesebuch';
+      for(const l of [todayLink,archiveLink])l.removeAttribute('aria-current');welcomeLink.setAttribute('aria-current','page');
+      window.scrollTo(0,0);return;
+    }
     const entry=r.archived?null:await getEntry(r.item.id,r.extra,r.feast);
     if(serial!==revision)return;
     const content=r.archived?archivePage():renderArticle(entry,r.base,r.extra,r.feast);
@@ -237,7 +244,7 @@ async function render(){
     viewKey=r.key;
     document.title=(r.archived?'Archiv':entry.title)+' · Münsterländer Lesebuch';
     const active=r.archived?archiveLink:todayLink, inactive=r.archived?todayLink:archiveLink;
-    active.setAttribute('aria-current','page');inactive.removeAttribute('aria-current');
+    active.setAttribute('aria-current','page');inactive.removeAttribute('aria-current');welcomeLink.removeAttribute('aria-current');
     if(prev)main.focus({preventScroll:true});window.scrollTo(0,positions.get(r.key)||0);
   }
   if(r.picture&&!r.archived)showPic(r.picture);
@@ -249,7 +256,9 @@ function refreshDay(){
 async function start(){
   catalog=pack?pack.index:await loadJSON('index');
   chronik=pack?.history||await loadJSON('historie').catch(()=>null);
-  currentDay=isoToday();await render();
+  currentDay=isoToday();
+  try{if(!localStorage.getItem('lesebuch-willkommen')&&!location.hash)location.hash='#willkommen'}catch(e){}
+  await render();
   window.addEventListener('hashchange',()=>render());
   function refreshWeather(){
     const card=main.querySelector('.weather');
@@ -479,6 +488,28 @@ function namedayBadge(){
     more.textContent='mehr ↗';
   });
   return p;
+}
+
+function introPage(){
+  const seen=()=>{try{localStorage.setItem('lesebuch-willkommen','1')}catch(e){}};
+  const page=node('div','','intro');
+  const sky=node('div','','intro-sky');sky.setAttribute('aria-hidden','true');
+  for(let i=0;i<34;i++){const f=node('i','❄');const s=(i*37)%100;f.style.left=s+'%';f.style.fontSize=(10+(i*7)%16)+'px';f.style.animationDuration=(9+(i*5)%9)+'s';f.style.animationDelay=(-(i*3)%14)+'s';f.style.opacity=(.35+((i*13)%6)/10).toFixed(2);sky.append(f)}
+  const tree=node('div','🎄','intro-tree');tree.setAttribute('aria-hidden','true');
+  const head=node('header','','intro-head');
+  head.append(node('p','Ein Geschenk für das ganze Jahr','intro-kicker'),node('h1','Frohe Weihnachten!','intro-title'),
+    node('p','Dein Münsterländer Lesebuch ist ein Abreißkalender zum Lesen: Jeden Morgen liegt ein neues Blatt für dich bereit, vom 24. Dezember 2026 bis zum 23. Dezember 2027.','intro-lead'));
+  const star=node('div','','intro-flakes');star.append(sky);
+  const box=(title,items,cls)=>{const s=node('section','','intro-card '+(cls||''));s.append(node('h2',title));const ul=node('ul');for(const [k,v] of items){const li=node('li');if(k)li.append(node('b',k+' '));li.append(document.createTextNode(v));ul.append(li)}s.append(ul);return s};
+  const cards=[
+    box('Jeden Tag',[['Wetter und Mond:','Das Wetter für Ochtrup, dazu Mondphase, Auf- und Untergang und der Bauernmond.'],['Namenstag und Heute vor …:','Wer heute feiert und was an diesem Tag in der Gegend und in Deutschland geschah.'],['Spruch, Platt-Wort und Namensherkunft:','Eine Bauernregel oder ein Lostag, ein plattdeutsches Wort und die Geschichte eines Orts- oder Familiennamens.'],['Zeitung vor 100 Jahren:','Was damals in den Zeitungen der Gegend stand.'],['Das Tagesblatt:','Eine Geschichte aus Ochtrup und dem Münsterland, mit Fotos, Karten und Quellen.']],'intro-day'),
+    box('In jeder Woche',[['Montag:','ein Hof der Gegend.'],['Dienstag:','ein Ochtruper von 1498.'],['Donnerstag:','ein Denkmal.'],['Freitag:','ein Kartenrätsel, „Wo ist das?“'],['Sonntag:','die Frage der Woche, die Antwort steht zum Aufdecken darunter.'],['Dazu:','„Was kostete das damals?“ mit der Umrechnung in heutiges Geld.']]),
+    box('So geht es',[['Nichts vorblättern:','Jedes Blatt gehört seinem Tag. Was schon erschienen ist, findest du im Archiv, mit Suche nach Orten und Stichworten.'],['Bilder antippen:','Fotos und Karten lassen sich vergrößern. Die Quellen stehen ganz unten, zum Aufklappen.'],['Von selbst aktuell:','Neue Blätter kommen automatisch auf das Handy. Du musst nichts tun.']]),
+  ];
+  const go=link('Los geht’s: das Blatt für heute','#heute','intro-go');go.addEventListener('click',seen);
+  const foot=node('p','Frohe Weihnachten und ein gutes neues Jahr wünscht dir deine Familie.','intro-sign');
+  page.append(star,head,tree,...cards,foot,go);seen();
+  return page;
 }
 function todayPage(article, entry){
   const page=node('div','','todaypage');
