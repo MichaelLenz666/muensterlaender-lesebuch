@@ -490,47 +490,66 @@ function namedayBadge(){
   return p;
 }
 
+const SKYLINE=`<svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+<g fill="#0b1c30">
+<path d="M0 130V96l14-10 14 10v-6h10V80l16-14 16 14v50z"/>
+<g transform="translate(70 44)"><path d="M6 86 12 22h16l6 64z"/><path d="M10 22 20 10l10 12z"/><g stroke="#0b1c30" stroke-width="3"><path d="M20 12 2-8M20 12l18 20M20 12 38-6M20 12 2 32"/></g><g stroke="#0b1c30" stroke-width="1" fill="none" opacity=".9"><path d="M3-7 8-12M37 31l5-5M37-5l5 5M3 31l-5-5"/></g><circle cx="20" cy="12" r="3"/></g>
+<path d="M104 130V92l18-16 18 16v-4h22V82l13-11 13 11v48z"/>
+<path d="M186 130V88h10V70l8-7 8 7v18h8v42z"/>
+<path d="M236 130V64h6V38h4V8l5-14 5 14v30h4v26h6v66z"/>
+<path d="M268 130V90l16-14 16 14v-6h24V74l14-12 14 12v56z"/>
+<path d="M352 130V94l12-10 12 10v-4h24v40z"/>
+</g>
+<g fill="#ffd98a"><rect x="20" y="104" width="5" height="6"/><rect x="58" y="92" width="5" height="6"/><rect x="118" y="100" width="5" height="6"/><rect x="128" y="100" width="5" height="6"/><rect x="168" y="96" width="5" height="6"/><rect x="200" y="98" width="4" height="6"/><rect x="249" y="72" width="4" height="7" opacity=".8"/><rect x="280" y="102" width="5" height="6"/><rect x="314" y="96" width="5" height="6"/><rect x="336" y="90" width="5" height="6"/><rect x="366" y="104" width="5" height="6"/></g>
+<g fill="#f6fbff"><path d="M0 97 14 87l14 10-2 1-12-8L2 98z"/><path d="M38 81 54 67l16 14-2 1-14-12-14 12z"/><path d="M104 93l18-16 18 16-2 1-16-14-16 14z"/><path d="M162 83l13-11 13 11-2 1-11-9-11 9z"/><path d="M268 91l16-14 16 14-2 1-14-12-14 12z"/><path d="M324 75l14-12 14 12-2 1-12-10-12 10z"/><path d="M352 95l12-10 12 10-2 1-10-8-10 8z"/><path d="M80 66h20l-1 2H81z"/></g>
+<path d="M0 124q50-10 100-2t100-3 100 4 100-6v13H0z" fill="#f3f8fc"/>
+</svg>`;
 function introPage(){
   const seen=()=>{try{localStorage.setItem('lesebuch-willkommen','1')}catch(e){}};
   const el=(t,c,txt)=>node(t,txt||'',c);
   const page=el('div','intro');
+  const stars=el('div','intro-stars');stars.setAttribute('aria-hidden','true');
+  for(let i=0;i<26;i++){const s=el('i');s.style.left=((i*53)%97)+'%';s.style.top=((i*29)%42)+'%';s.style.animationDelay=(-(i%7))+'s';stars.append(s)}
+  const moon=el('div','intro-moon');moon.setAttribute('aria-hidden','true');
   const flakes=el('div','intro-flakes');flakes.setAttribute('aria-hidden','true');
-  for(let i=0;i<40;i++){const f=el('i','','❄');f.style.left=((i*37)%100)+'%';f.style.fontSize=(9+(i*7)%15)+'px';f.style.animationDuration=(10+(i*5)%10)+'s';f.style.animationDelay=(-((i*3)%16))+'s';f.style.opacity=(.3+((i*13)%6)/10).toFixed(2);flakes.append(f)}
-  const drift=el('div','intro-drift');drift.setAttribute('aria-hidden','true');
-  page.append(flakes,drift);
+  for(let i=0;i<46;i++){const f=el('i','','❄');f.style.left=((i*37)%100)+'%';f.style.fontSize=(8+(i*7)%14)+'px';f.style.animationDuration=(11+(i*5)%11)+'s';f.style.animationDelay=(-((i*3)%18))+'s';f.style.opacity=(.35+((i*13)%6)/10).toFixed(2);flakes.append(f)}
+  const town=el('div','intro-town');town.setAttribute('aria-hidden','true');town.innerHTML=SKYLINE;
+  page.append(stars,moon,flakes,town);
   // 1. Abreißblatt
+  const brand=el('div','intro-brand');brand.append(el('span','ib-small','Münsterländer'),el('span','ib-big','Lesebuch'),el('span','ib-line','Heimatkalender für Ochtrup und das Münsterland'));
   const pad=el('div','tearpad');
-  const under=el('div','tearsheet under');under.append(el('span','ts-month','Dezember'),el('span','ts-day','25'),el('span','ts-week','Freitag'));
-  const sheet=el('button','tearsheet');sheet.type='button';sheet.setAttribute('aria-label','Kalenderblatt abreißen');
-  sheet.append(el('span','ts-holes'),el('span','ts-month','Dezember'),el('span','ts-day','24'),el('span','ts-week','Heiligabend'),el('span','ts-year','2026'));
-  pad.append(el('div','ts-ring'),under,sheet);
-  const hint=el('p','tear-hint','Zum Abreißen nach unten wischen oder antippen');
+  const mk=(day,week,top)=>{const s=el(top?'button':'div','tearsheet'+(top?'':' under'));s.append(el('span','ts-head','Heimatkalender'),el('span','ts-month','Dezember 2026'),el('span','ts-day',day),el('span','ts-week',week),el('span','ts-foot','Münsterländer Lesebuch'));return s};
+  const under=mk('25','1. Weihnachtstag',false);
+  const sheet=mk('24','Heiligabend',true);sheet.type='button';sheet.setAttribute('aria-label','Kalenderblatt abreißen');
+  pad.append(el('div','ts-nail'),el('div','ts-ring'),under,sheet);
+  const hint=el('p','tear-hint','Blatt abreißen: nach unten wischen oder antippen');
   const stage1=el('section','intro-stage stage-tear');
-  stage1.append(el('p','intro-kicker','Ein Geschenk für das ganze Jahr'),el('h1','intro-title','Frohe Weihnachten!'),pad,hint);
+  stage1.append(brand,pad,hint);
   // 2. Tour
+  const img=(p,c)=>{const i=document.createElement('img');i.src=asset(p);i.alt='';if(c)i.className=c;return i};
   const mock={
-    wetter:()=>{const m=el('div','mk-weather');m.append(el('span','mk-w-ico','☁︎'),el('b','','3 °C'),el('small','','Ochtrup · bedeckt'));const moon=el('div','mk-moon');moon.append(el('span','mk-moon-disc'),el('small','','zunehmender Mond'));const w=el('div','mk-row');w.append(m,moon);return w},
-    heute:()=>{const m=el('div','mk-card mk-heute');m.append(el('small','mk-label','Heute vor …'),el('b','mk-year','1599'),el('span','','Blitz und Feuer in Ochtrup'));const z=el('div','mk-card mk-paper');z.append(el('small','mk-label','Zeitung vor 100 Jahren'),el('span','mk-lines'));const w=el('div','mk-row');w.append(m,z);return w},
-    blatt:()=>{const m=el('div','mk-card mk-blatt');const img=document.createElement('img');img.src=asset('vorschau/foto-105.jpg');img.alt='';m.append(img,el('small','mk-label','Das Blatt für heute'),el('b','','Geschichten aus Ochtrup und dem Münsterland'));return m},
-    woche:()=>{const m=el('div','mk-week');for(const [d,i,t] of [['Mo','🏡','Hof'],['Di','📜','1498'],['Mi','🪙','Preise'],['Do','🏛️','Denkmal'],['Fr','🗺️','Rätsel'],['Sa','☕','Stöbern'],['So','❓','Frage']]){const c=el('div','mk-day');c.append(el('small','',d),el('span','mk-day-ico',i),el('small','',t));m.append(c)}return m},
-    archiv:()=>{const m=el('div','mk-card mk-arch');const s=el('div','mk-search','🔍  Welbergen');m.append(s);for(const [d,t] of [['14.3.','Die Holzschuhmacher von Ochtrup'],['13.6.','Als Ochtrup 1599 abbrannte'],['25.7.','Wie Ochtrup ein Wigbold wurde']]){const r=el('div','mk-arow');r.append(el('b','',d),el('span','',t));m.append(r)}return m},
+    wetter:()=>{const w=el('div','mk-row');const m=el('div','mk-weather');m.append(el('small','','Ochtrup'),el('b','','2 °C'),el('span','mk-w-ico','❄︎ Schneefall'));const mo=el('div','mk-moon');mo.append(el('span','mk-moon-disc'),el('small','','Vollmond am 22.'));w.append(m,mo);return w},
+    heute:()=>{const w=el('div','mk-stack');const z=el('div','mk-paper');z.append(el('span','mk-paper-head','Münsterländische Volkszeitung'),el('span','mk-paper-date','Ochtrup, 1927'),el('span','mk-lines'));const h=el('div','mk-heute');h.append(el('small','mk-label','Heute vor …'),el('b','mk-year','1599'),el('span','','Blitz und Feuer in Ochtrup'));w.append(z,h);return w},
+    blatt:()=>{const m=el('figure','mk-photo');m.append(img('bilder/foto-254.jpg'),el('figcaption','','Blick auf Langenhorst, Gemälde von Georg Hacker'));return m},
+    woche:()=>{const m=el('div','mk-week');for(const [d,i,t] of [['Mo','🏡','Hof'],['Di','📜','1498'],['Mi','🪙','Preise'],['Do','🏛️','Denkmal'],['Fr','🗺️','Rätsel'],['Sa','📰','Zeitung'],['So','❓','Frage']]){const c=el('div','mk-day');c.append(el('small','',d),el('span','mk-day-ico',i),el('small','',t));m.append(c)}return m},
+    archiv:()=>{const m=el('div','mk-arch');m.append(el('div','mk-search','⌕  Welbergen'));for(const [d,t] of [['14.3.','Die Holzschuhmacher'],['13.6.','Als Ochtrup 1599 abbrannte'],['25.7.','Wie Ochtrup ein Wigbold wurde']]){const r=el('div','mk-arow');r.append(el('b','',d),el('span','',t));m.append(r)}return m},
   };
   const slides=[
-    ['Wetter und Mond','Jeden Morgen das Wetter für Ochtrup und wie der Mond steht.','wetter'],
-    ['Was heute geschah','„Heute vor …“ und die Zeitung von vor 100 Jahren.','heute'],
-    ['Eine Geschichte jeden Tag','365 Blätter aus Ochtrup und dem Münsterland, mit Bildern.','blatt'],
-    ['Jeder Wochentag hat seine Überraschung','Und sonntags gibt es eine Frage zum Raten.','woche'],
-    ['Nichts vorblättern','Jedes Blatt gehört seinem Tag. Im Archiv kannst du alles nachlesen.','archiv'],
+    ['Wetter & Mond','Jeden Morgen: das Wetter für Ochtrup und der Mond.','wetter'],
+    ['Was damals geschah','„Heute vor …“ und die Zeitung von vor 100 Jahren.','heute'],
+    ['Heimatgeschichte','Jeden Tag eine Geschichte aus Ochtrup und dem Münsterland.','blatt'],
+    ['Jeder Tag hat etwas','Hof, Denkmal, Rätsel – und sonntags eine Frage.','woche'],
+    ['Nichts vorblättern','Jedes Blatt gehört seinem Tag. Das Archiv bewahrt alle auf.','archiv'],
   ];
-  const track=el('div','tour');track.setAttribute('aria-roledescription','Karussell');
-  for(const [t,s,k] of slides){const sl=el('section','tour-slide');const card=el('div','tour-card');card.append(mock[k](),el('h2','',t),el('p','',s));sl.append(card);track.append(sl)}
+  const track=el('div','tour');
+  slides.forEach(([t,s,k],i)=>{const sl=el('section','tour-slide');const card=el('div','tour-card');const top=el('div','tc-top');top.append(el('span','','Heimatkalender'),el('span','tc-num',String(i+1)+' / '+slides.length));card.append(top,el('div','tc-mock'),el('h2','',t),el('p','',s));card.querySelector('.tc-mock').append(mock[k]());sl.append(card);track.append(sl)});
   const last=el('section','tour-slide tour-final');const lc=el('div','tour-end');
   const go=link('Zum ersten Blatt','#heute','intro-go');go.addEventListener('click',seen);
-  lc.append(el('div','intro-tree','🎄'),el('h2','','Frohe Weihnachten'),el('p','intro-sign','und ein gutes neues Jahr wünscht dir deine Familie.'),go);
+  lc.append(el('p','te-kicker','Münsterländer Lesebuch'),el('h2','','Frohe Weihnachten'),el('p','intro-sign','und ein gutes neues Jahr\nwünscht dir deine Familie'),go);
   last.append(lc);track.append(last);
   const n=slides.length+1;
   const dots=el('div','tour-dots');for(let i=0;i<n;i++)dots.append(el('span'));
-  const next=el('button','tour-next','Weiter ›');next.type='button';
+  const next=el('button','tour-next','Weiter');next.type='button';
   const nav=el('div','tour-nav');nav.append(dots,next);
   const stage2=el('section','intro-stage stage-tour');stage2.append(track,nav);
   const idx=()=>Math.round(track.scrollLeft/Math.max(1,track.clientWidth));
@@ -538,9 +557,9 @@ function introPage(){
   track.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
   next.onclick=()=>track.scrollTo({left:(idx()+1)*track.clientWidth,behavior:'smooth'});
   page.append(stage1,stage2);
-  let done=false;
-  const tear=()=>{if(done)return;done=true;sheet.classList.add('torn');hint.hidden=true;setTimeout(()=>{page.classList.add('touring');mark();track.scrollLeft=0},reduce?50:900)};
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let done=false;
+  const tear=()=>{if(done)return;done=true;sheet.classList.add('torn');hint.hidden=true;setTimeout(()=>{page.classList.add('touring');mark();track.scrollLeft=0},reduce?50:950)};
   sheet.addEventListener('click',tear);
   let y0=null;sheet.addEventListener('pointerdown',e=>{y0=e.clientY});
   sheet.addEventListener('pointermove',e=>{if(y0!==null&&e.clientY-y0>40){y0=null;tear()}});
