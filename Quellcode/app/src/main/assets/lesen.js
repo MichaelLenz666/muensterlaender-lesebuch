@@ -528,14 +528,14 @@ function introPage(){
   // 2. Tour
   const img=(p,c)=>{const i=document.createElement('img');i.src=asset(p);i.alt='';if(c)i.className=c;return i};
   const mock={
-    wetter:()=>{const w=el('div','mk-row');const m=el('div','mk-weather');m.append(el('small','','Ochtrup'),el('b','','2 °C'),el('span','mk-w-ico','❄︎ Schneefall'));const mo=el('div','mk-moon');mo.append(el('span','mk-moon-disc'),el('small','','Vollmond am 22.'));w.append(m,mo);return w},
+    wetter:()=>{const w=el('div','mk-row');const m=el('div','mk-weather');m.append(el('small','','Ochtrup'),el('b','','2 °C'),el('span','mk-w-ico','❄︎ Schneefall'));const mo=el('div','mk-moon');mo.append(el('span','mk-moon-disc'),el('small','','Vollmond am 22.'));w.append(m,mo);const box=el('div','mk-wrap');const sp=el('div','mk-platt');sp.append(el('b','','„Lechtmiss hell un klaor, giff ’n guet Roggenjaohr.“'),el('small','','Bauernregel op Platt'));box.append(w,sp);return box},
     heute:()=>{const w=el('div','mk-stack');const z=el('div','mk-paper');z.append(el('span','mk-paper-head','Münsterländische Volkszeitung'),el('span','mk-paper-date','Ochtrup, 1927'),el('span','mk-lines'));const h=el('div','mk-heute');h.append(el('small','mk-label','Heute vor …'),el('b','mk-year','1599'),el('span','','Blitz und Feuer in Ochtrup'));w.append(z,h);return w},
     blatt:()=>{const m=el('figure','mk-photo');m.append(img('bilder/foto-254.jpg'),el('figcaption','','Blick auf Langenhorst, Gemälde von Georg Hacker'));return m},
     woche:()=>{const m=el('div','mk-week');for(const [d,i,t] of [['Mo','🏡','Hof'],['Di','📜','1498'],['Mi','🪙','Preise'],['Do','🏛️','Denkmal'],['Fr','🗺️','Rätsel'],['Sa','📰','Zeitung'],['So','❓','Frage']]){const c=el('div','mk-day');c.append(el('small','',d),el('span','mk-day-ico',i),el('small','',t));m.append(c)}return m},
-    archiv:()=>{const m=el('div','mk-arch');m.append(el('div','mk-search','⌕  Welbergen'));for(const [d,t] of [['14.3.','Die Holzschuhmacher'],['13.6.','Als Ochtrup 1599 abbrannte'],['25.7.','Wie Ochtrup ein Wigbold wurde']]){const r=el('div','mk-arow');r.append(el('b','',d),el('span','',t));m.append(r)}return m},
+    archiv:()=>{const m=el('div','mk-arch');m.append(el('div','mk-archhead','Archiv · alle bisherigen Blätter'));for(const [d,t] of [['14.3.','Die Holzschuhmacher'],['13.6.','Als Ochtrup 1599 abbrannte'],['25.7.','Wie Ochtrup ein Wigbold wurde']]){const r=el('div','mk-arow');r.append(el('b','',d),el('span','',t));m.append(r)}return m},
   };
   const slides=[
-    ['Wetter & Mond','Jeden Morgen: das Wetter für Ochtrup und der Mond.','wetter'],
+    ['Wetter, Mond & Platt','Jeden Morgen das Wetter für Ochtrup, der Mond und ein Spruch op Platt.','wetter'],
     ['Was damals geschah','„Heute vor …“ und die Zeitung von vor 100 Jahren.','heute'],
     ['Heimatgeschichte','Jeden Tag eine Geschichte aus Ochtrup und dem Münsterland.','blatt'],
     ['Jeder Tag hat etwas','Hof, Denkmal, Rätsel – und sonntags eine Frage.','woche'],
