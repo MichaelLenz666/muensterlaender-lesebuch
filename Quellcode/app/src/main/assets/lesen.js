@@ -20,7 +20,9 @@ let testDayNow=testDay;
 function isoTodayReal(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function isoToday(){
   if(testDayNow)return testDayNow;
-  const d=new Date(); return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+  const d=new Date(); const iso=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+  // Vor dem ersten Blatt zeigt die App den ersten Tag komplett, damit man alles vorab ansehen kann
+  return catalog.length&&iso<catalog[0].date?catalog[0].date:iso;
 }
 function dateOf(item){const [y,m,d]=item.date.split('-').map(Number);return new Date(y,m-1,d,12)}
 function released(){return catalog.filter(x=>x.date<=currentDay)}
@@ -257,7 +259,8 @@ async function start(){
   catalog=pack?pack.index:await loadJSON('index');
   chronik=pack?.history||await loadJSON('historie').catch(()=>null);
   currentDay=isoToday();
-  try{if(!localStorage.getItem('lesebuch-willkommen')&&!location.hash)location.hash='#willkommen'}catch(e){}
+  let introSeen=null;try{introSeen=localStorage.getItem('lesebuch-willkommen')}catch(e){introSeen=currentDay>catalog[0].date?'1':null}
+  if(!introSeen&&!location.hash)location.hash='#willkommen';
   await render();
   window.addEventListener('hashchange',()=>render());
   function refreshWeather(){

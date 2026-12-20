@@ -52,6 +52,7 @@ public final class ReaderActivity extends Activity {
             setContentView(reader);
         }
         reader.getSettings().setJavaScriptEnabled(true);
+        reader.getSettings().setDomStorageEnabled(true);
         reader.getSettings().setAllowFileAccess(false);
         reader.getSettings().setAllowContentAccess(false);
         reader.getSettings().setBuiltInZoomControls(true);
