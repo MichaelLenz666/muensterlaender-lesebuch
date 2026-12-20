@@ -492,23 +492,59 @@ function namedayBadge(){
 
 function introPage(){
   const seen=()=>{try{localStorage.setItem('lesebuch-willkommen','1')}catch(e){}};
-  const page=node('div','','intro');
-  const sky=node('div','','intro-sky');sky.setAttribute('aria-hidden','true');
-  for(let i=0;i<34;i++){const f=node('i','❄');const s=(i*37)%100;f.style.left=s+'%';f.style.fontSize=(10+(i*7)%16)+'px';f.style.animationDuration=(9+(i*5)%9)+'s';f.style.animationDelay=(-(i*3)%14)+'s';f.style.opacity=(.35+((i*13)%6)/10).toFixed(2);sky.append(f)}
-  const tree=node('div','🎄','intro-tree');tree.setAttribute('aria-hidden','true');
-  const head=node('header','','intro-head');
-  head.append(node('p','Ein Geschenk für das ganze Jahr','intro-kicker'),node('h1','Frohe Weihnachten!','intro-title'),
-    node('p','Dein Münsterländer Lesebuch ist ein Abreißkalender zum Lesen: Jeden Morgen liegt ein neues Blatt für dich bereit, vom 24. Dezember 2026 bis zum 23. Dezember 2027.','intro-lead'));
-  const star=node('div','','intro-flakes');star.append(sky);
-  const box=(title,items,cls)=>{const s=node('section','','intro-card '+(cls||''));s.append(node('h2',title));const ul=node('ul');for(const [k,v] of items){const li=node('li');if(k)li.append(node('b',k+' '));li.append(document.createTextNode(v));ul.append(li)}s.append(ul);return s};
-  const cards=[
-    box('Jeden Tag',[['Wetter und Mond:','Das Wetter für Ochtrup, dazu Mondphase, Auf- und Untergang und der Bauernmond.'],['Namenstag und Heute vor …:','Wer heute feiert und was an diesem Tag in der Gegend und in Deutschland geschah.'],['Spruch, Platt-Wort und Namensherkunft:','Eine Bauernregel oder ein Lostag, ein plattdeutsches Wort und die Geschichte eines Orts- oder Familiennamens.'],['Zeitung vor 100 Jahren:','Was damals in den Zeitungen der Gegend stand.'],['Das Tagesblatt:','Eine Geschichte aus Ochtrup und dem Münsterland, mit Fotos, Karten und Quellen.']],'intro-day'),
-    box('In jeder Woche',[['Montag:','ein Hof der Gegend.'],['Dienstag:','ein Ochtruper von 1498.'],['Donnerstag:','ein Denkmal.'],['Freitag:','ein Kartenrätsel, „Wo ist das?“'],['Sonntag:','die Frage der Woche, die Antwort steht zum Aufdecken darunter.'],['Dazu:','„Was kostete das damals?“ mit der Umrechnung in heutiges Geld.']]),
-    box('So geht es',[['Nichts vorblättern:','Jedes Blatt gehört seinem Tag. Was schon erschienen ist, findest du im Archiv, mit Suche nach Orten und Stichworten.'],['Bilder antippen:','Fotos und Karten lassen sich vergrößern. Die Quellen stehen ganz unten, zum Aufklappen.'],['Von selbst aktuell:','Neue Blätter kommen automatisch auf das Handy. Du musst nichts tun.']]),
+  const el=(t,c,txt)=>node(t,txt||'',c);
+  const page=el('div','intro');
+  const flakes=el('div','intro-flakes');flakes.setAttribute('aria-hidden','true');
+  for(let i=0;i<40;i++){const f=el('i','','❄');f.style.left=((i*37)%100)+'%';f.style.fontSize=(9+(i*7)%15)+'px';f.style.animationDuration=(10+(i*5)%10)+'s';f.style.animationDelay=(-((i*3)%16))+'s';f.style.opacity=(.3+((i*13)%6)/10).toFixed(2);flakes.append(f)}
+  const drift=el('div','intro-drift');drift.setAttribute('aria-hidden','true');
+  page.append(flakes,drift);
+  // 1. Abreißblatt
+  const pad=el('div','tearpad');
+  const under=el('div','tearsheet under');under.append(el('span','ts-month','Dezember'),el('span','ts-day','25'),el('span','ts-week','Freitag'));
+  const sheet=el('button','tearsheet');sheet.type='button';sheet.setAttribute('aria-label','Kalenderblatt abreißen');
+  sheet.append(el('span','ts-holes'),el('span','ts-month','Dezember'),el('span','ts-day','24'),el('span','ts-week','Heiligabend'),el('span','ts-year','2026'));
+  pad.append(el('div','ts-ring'),under,sheet);
+  const hint=el('p','tear-hint','Zum Abreißen nach unten wischen oder antippen');
+  const stage1=el('section','intro-stage stage-tear');
+  stage1.append(el('p','intro-kicker','Ein Geschenk für das ganze Jahr'),el('h1','intro-title','Frohe Weihnachten!'),pad,hint);
+  // 2. Tour
+  const mock={
+    wetter:()=>{const m=el('div','mk-weather');m.append(el('span','mk-w-ico','☁︎'),el('b','','3 °C'),el('small','','Ochtrup · bedeckt'));const moon=el('div','mk-moon');moon.append(el('span','mk-moon-disc'),el('small','','zunehmender Mond'));const w=el('div','mk-row');w.append(m,moon);return w},
+    heute:()=>{const m=el('div','mk-card mk-heute');m.append(el('small','mk-label','Heute vor …'),el('b','mk-year','1599'),el('span','','Blitz und Feuer in Ochtrup'));const z=el('div','mk-card mk-paper');z.append(el('small','mk-label','Zeitung vor 100 Jahren'),el('span','mk-lines'));const w=el('div','mk-row');w.append(m,z);return w},
+    blatt:()=>{const m=el('div','mk-card mk-blatt');const img=document.createElement('img');img.src=asset('vorschau/foto-105.jpg');img.alt='';m.append(img,el('small','mk-label','Das Blatt für heute'),el('b','','Geschichten aus Ochtrup und dem Münsterland'));return m},
+    woche:()=>{const m=el('div','mk-week');for(const [d,i,t] of [['Mo','🏡','Hof'],['Di','📜','1498'],['Mi','🪙','Preise'],['Do','🏛️','Denkmal'],['Fr','🗺️','Rätsel'],['Sa','☕','Stöbern'],['So','❓','Frage']]){const c=el('div','mk-day');c.append(el('small','',d),el('span','mk-day-ico',i),el('small','',t));m.append(c)}return m},
+    archiv:()=>{const m=el('div','mk-card mk-arch');const s=el('div','mk-search','🔍  Welbergen');m.append(s);for(const [d,t] of [['14.3.','Die Holzschuhmacher von Ochtrup'],['13.6.','Als Ochtrup 1599 abbrannte'],['25.7.','Wie Ochtrup ein Wigbold wurde']]){const r=el('div','mk-arow');r.append(el('b','',d),el('span','',t));m.append(r)}return m},
+  };
+  const slides=[
+    ['Wetter und Mond','Jeden Morgen das Wetter für Ochtrup und wie der Mond steht.','wetter'],
+    ['Was heute geschah','„Heute vor …“ und die Zeitung von vor 100 Jahren.','heute'],
+    ['Eine Geschichte jeden Tag','365 Blätter aus Ochtrup und dem Münsterland, mit Bildern.','blatt'],
+    ['Jeder Wochentag hat seine Überraschung','Und sonntags gibt es eine Frage zum Raten.','woche'],
+    ['Nichts vorblättern','Jedes Blatt gehört seinem Tag. Im Archiv kannst du alles nachlesen.','archiv'],
   ];
-  const go=link('Los geht’s: das Blatt für heute','#heute','intro-go');go.addEventListener('click',seen);
-  const foot=node('p','Frohe Weihnachten und ein gutes neues Jahr wünscht dir deine Familie.','intro-sign');
-  page.append(star,head,tree,...cards,foot,go);seen();
+  const track=el('div','tour');track.setAttribute('aria-roledescription','Karussell');
+  for(const [t,s,k] of slides){const sl=el('section','tour-slide');const card=el('div','tour-card');card.append(mock[k](),el('h2','',t),el('p','',s));sl.append(card);track.append(sl)}
+  const last=el('section','tour-slide tour-final');const lc=el('div','tour-end');
+  const go=link('Zum ersten Blatt','#heute','intro-go');go.addEventListener('click',seen);
+  lc.append(el('div','intro-tree','🎄'),el('h2','','Frohe Weihnachten'),el('p','intro-sign','und ein gutes neues Jahr wünscht dir deine Familie.'),go);
+  last.append(lc);track.append(last);
+  const n=slides.length+1;
+  const dots=el('div','tour-dots');for(let i=0;i<n;i++)dots.append(el('span'));
+  const next=el('button','tour-next','Weiter ›');next.type='button';
+  const nav=el('div','tour-nav');nav.append(dots,next);
+  const stage2=el('section','intro-stage stage-tour');stage2.append(track,nav);
+  const idx=()=>Math.round(track.scrollLeft/Math.max(1,track.clientWidth));
+  const mark=()=>{const i=idx();[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));next.hidden=i>=n-1};
+  track.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
+  next.onclick=()=>track.scrollTo({left:(idx()+1)*track.clientWidth,behavior:'smooth'});
+  page.append(stage1,stage2);
+  let done=false;
+  const tear=()=>{if(done)return;done=true;sheet.classList.add('torn');hint.hidden=true;setTimeout(()=>{page.classList.add('touring');mark();track.scrollLeft=0},reduce?50:900)};
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  sheet.addEventListener('click',tear);
+  let y0=null;sheet.addEventListener('pointerdown',e=>{y0=e.clientY});
+  sheet.addEventListener('pointermove',e=>{if(y0!==null&&e.clientY-y0>40){y0=null;tear()}});
+  seen();
   return page;
 }
 function todayPage(article, entry){
