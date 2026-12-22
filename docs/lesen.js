@@ -594,6 +594,7 @@ function todayPage(article, entry){
   story.append(label,article);
   const sky=skyNote(currentDay);
   page.append(head,weatherCard(currentDay),glanceTiles(currentDay));
+  const tv=sportCard(currentDay);if(tv)page.append(tv);
   if(sky)page.append(sky);
   page.append(moonCard(currentDay));
   if(past)page.append(past);
@@ -641,6 +642,17 @@ function glanceTiles(day){
   namedays ??= (pack?.namedays ? Promise.resolve(pack.namedays) : loadJSON('namenstage')).catch(()=>null);
   namedays.then(data=>{const l=data?.tage?.[day.slice(5).replace('-','')];nv.textContent=l?.length?l.slice(0,2).join(', '):'heute keiner'});
   box.append(grid);return box;
+}
+// ---- Sport im TV ----
+function sportCard(day){
+  const l=chronik?.sport?.[day];if(!l?.length)return null;
+  const box=node('aside','','sportcard');
+  box.append(cardHead('📺','Heute im Fernsehen'));
+  for(const g of l){const r=node('div','','sport-row'+(g.frei?' sport-free':''));
+    const i=node('span',g.i,'sport-ico');i.setAttribute('aria-hidden','true');
+    const t=node('div');t.append(node('strong',g.t,'sport-t'),node('span',g.tv,'sport-tv'));
+    r.append(i,t,node('span',g.z+' Uhr','sport-z'));box.append(r)}
+  return box;
 }
 // ---- Am Himmel ----
 function skyNote(day){

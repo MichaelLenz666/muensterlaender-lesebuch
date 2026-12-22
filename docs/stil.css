@@ -443,3 +443,12 @@ details.credits ul{margin-top:6px}
 .bgcard h2,.skynote h2{display:flex;align-items:center;gap:12px;margin:0 0 10px;font:800 .82rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase}
 .bgcard h2{color:#7a4b16}.bgcard .ico{background:#ead7ae}
 .skynote h2{color:#f3dc97}
+.sportcard{margin:0 0 14px;padding:14px 16px;border-radius:20px;background:#fff8d6;border:2px solid #f2c200}
+.sportcard h2{display:flex;align-items:center;gap:12px;margin:0 0 8px;font:800 .82rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#4a3d00}.sportcard .ico{background:#f2c200}
+.sport-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #ecd98a}
+.sport-row:first-of-type{border-top:0}
+.sport-ico{font-size:1.6rem}
+.sport-t{display:block;font:700 1.12rem/1.25 var(--serif);color:#1d1d1b}
+.sport-tv{display:block;font:.82rem/1.35 var(--sans);color:#5d5420}
+.sport-free .sport-tv{color:#2f6b2f;font-weight:650}
+.sport-z{font:800 1.15rem var(--sans);color:#1d1d1b}
