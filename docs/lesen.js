@@ -535,13 +535,17 @@ function introPage(){
     heute:()=>{const w=el('div','mk-stack');const z=el('div','mk-paper');z.append(el('span','mk-paper-head','Münsterländische Volkszeitung'),el('span','mk-paper-date','Ochtrup, 1927'),el('span','mk-lines'));const h=el('div','mk-heute');h.append(el('small','mk-label','Heute vor …'),el('b','mk-year','1599'),el('span','','Blitz und Feuer in Ochtrup'));w.append(z,h);return w},
     blatt:()=>{const m=el('figure','mk-photo');m.append(img('bilder/foto-254.jpg'),el('figcaption','','Blick auf Langenhorst, Gemälde von Georg Hacker'));return m},
     woche:()=>{const m=el('div','mk-week');for(const [d,i,t] of [['Mo','🏡','Hof'],['Di','📜','1498'],['Mi','🪙','Preise'],['Do','🏛️','Denkmal'],['Fr','🗺️','Rätsel'],['Sa','📰','Zeitung'],['So','❓','Frage']]){const c=el('div','mk-day');c.append(el('small','',d),el('span','mk-day-ico',i),el('small','',t));m.append(c)}return m},
+    blick:()=>{const m=el('div','mk-glance');for(const [i,k,v] of [['🌅','Sonne','8:39 – 16:22'],['🌕','Mond','Vollmond'],['🌱','Bauernmond','Blatttag'],['🌸','Namenstag','Adam, Eva']]){const t=el('div','mk-gt');t.append(el('span','mk-gi',i),el('small','',k),el('b','',v));m.append(t)}return m},
+    extra:()=>{const w=el('div','mk-stack');const tv=el('div','mk-tv');tv.append(el('small','mk-tv-k','📺 Heute im Fernsehen'),el('b','','🤾 Deutschland – Serbien'),el('span','','20:30 Uhr · frei bei ProSieben/Sat.1'));const sk=el('div','mk-sky');sk.append(el('small','','✨ Heute am Himmel'),el('span','','Sternschnuppen: die Quadrantiden'));const bg=el('div','mk-fest');bg.append(el('small','','🕯️ Hintergrund zum Fest'),el('span','','Drei Könige, die keine waren'));w.append(tv,sk,bg);return w},
     archiv:()=>{const m=el('div','mk-arch');m.append(el('div','mk-archhead','Archiv · alle bisherigen Blätter'));for(const [d,t] of [['14.3.','Die Holzschuhmacher'],['13.6.','Als Ochtrup 1599 abbrannte'],['25.7.','Wie Ochtrup ein Wigbold wurde']]){const r=el('div','mk-arow');r.append(el('b','',d),el('span','',t));m.append(r)}return m},
   };
   const slides=[
     ['Wetter, Mond & Platt','Jeden Morgen das Wetter für Ochtrup, der Mond und ein Spruch op Platt.','wetter'],
+    ['Auf einen Blick','Sonne, Mond, Bauernmond und Namenstag in vier Kacheln.','blick'],
     ['Was damals geschah','„Heute vor …“ und die Zeitung von vor 100 Jahren.','heute'],
     ['Heimatgeschichte','Jeden Tag eine Geschichte aus Ochtrup und dem Münsterland.','blatt'],
     ['Jeder Tag hat etwas','Hof, Denkmal, Rätsel – und sonntags eine Frage.','woche'],
+    ['Besondere Tage','Wenn BVB oder die Nationalmannschaft frei im Fernsehen läuft, Sternschnuppen fallen oder ein Fest ansteht, steht es auf dem Blatt.','extra'],
     ['Nichts vorblättern','Jedes Blatt gehört seinem Tag. Das Archiv bewahrt alle auf.','archiv'],
   ];
   const track=el('div','tour');
