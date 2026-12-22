@@ -572,13 +572,17 @@ function introPage(){
 function todayPage(article, entry){
   const page=node('div','','todaypage');
   const head=node('header','','dayhead');
-  const heading=node('h1',fullDate.format(dateOf({date:currentDay})).replace(/, (\d)/,', $1'),'today-heading');
+  const d=dateOf({date:currentDay});
+  const sheet=node('div','','kalblatt');sheet.setAttribute('aria-label',fullDate.format(d));
+  const rings=node('div','','kal-rings');rings.setAttribute('aria-hidden','true');
+  const big=node('span',String(d.getDate()),'kal-num');
+  const side=node('div','','kal-side');
+  side.append(node('span',d.toLocaleDateString('de-DE',{weekday:'long'}),'kal-wd'),node('span',d.toLocaleDateString('de-DE',{month:'long',year:'numeric'}),'kal-month'),node('span','Münsterländer Heimatkalender','kal-brand'));
+  const h1=node('h1',fullDate.format(d),'sr-only');
+  sheet.append(rings,big,side);
   const first=catalog[0].date, last=catalog[catalog.length-1].date;
-  let note;
-  if(currentDay<first) note='Vorschau · Das Lesebuch beginnt am '+longDay.format(dateOf({date:first}))+'.';
-  else if(currentDay>last) note='Das letzte Blatt dieser Ausgabe · Alle Blätter stehen im Archiv.';
-  else note='Blatt '+entry.id+' von '+catalog.length;
-  head.append(node('p',greeting(),'greeting'),heading,namedayBadge());if(currentDay<first||currentDay>last)head.append(node('p',note,'leafnote'));
+  head.append(h1,sheet,node('p',greeting(),'greeting'));
+  if(currentDay>last)head.append(node('p','Das letzte Blatt dieser Ausgabe · Alle Blätter stehen im Archiv.','leafnote'));
   const past=pastToday(currentDay);
   const story=node('section','','story-card');
   story.setAttribute('aria-label','Das Blatt für heute');
@@ -588,11 +592,84 @@ function todayPage(article, entry){
   const bar=article.querySelector('.datebar');
   if(bar){if(entry.date===currentDay)bar.remove();else bar.replaceWith(node('p',longDay.format(dateOf(entry)),'story-date'))}
   story.append(label,article);
-  page.append(head,weatherCard(currentDay),moonCard(currentDay));if(past)page.append(past);page.append(story);
-  for(const f of [newspaperCard,nameCard,plattCard,card1498,hofCard,denkmalCard,raetselCard,thenAndNow]){const c=f(currentDay);if(c)page.append(c)}
-  const quiz=weekQuestion(currentDay);if(quiz)page.append(quiz);
-  page.append(memorialCard(),creditsBox());
+  const sky=skyNote(currentDay);
+  page.append(head,weatherCard(currentDay),glanceTiles(currentDay));
+  if(sky)page.append(sky);
+  page.append(moonCard(currentDay));
+  if(past)page.append(past);
+  const band=(t,cls)=>{const b=node('h2',t,'band '+cls);return b};
+  page.append(band('Zum Lesen','band-read'),story);
+  const bg=backgroundCard(currentDay);if(bg)page.append(bg);
+  for(const f of [newspaperCard,nameCard,plattCard,card1498,hofCard,denkmalCard,thenAndNow]){const c=f(currentDay);if(c)page.append(c)}
+  const play=[raetselCard(currentDay),weekQuestion(currentDay)].filter(Boolean);
+  if(play.length)page.append(band('Zum Mitmachen','band-play'),...play);
+  page.append(band('Aus Ochtrup','band-region'),memorialCard());
+  const end=node('div','','dayend');
+  end.append(node('span','❦','dayend-orn'),node('p','Das war dein Blatt für heute.','dayend-title'),node('p',currentDay>=last?'Alle Blätter findest du im Archiv.':'Morgen früh liegt das nächste Blatt bereit. Bis dahin findest du alle bisherigen Blätter im Archiv.','dayend-text'));
+  page.append(end,creditsBox());
   return page;
+}
+// ---- Auf einen Blick ----
+function sunTimes(day){
+  const n=Math.round((new Date(day+'T12:00:00Z')-new Date(day.slice(0,4)+'-01-01T00:00:00Z'))/86400000)+1;
+  const g=2*Math.PI/365*(n-1);
+  const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+  const dec=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+  const phi=MOON_LAT*RAD;
+  const ha=Math.acos(Math.cos(90.833*RAD)/(Math.cos(phi)*Math.cos(dec))-Math.tan(phi)*Math.tan(dec))/RAD;
+  const utc=m=>new Date(Date.parse(day+'T00:00:00Z')+m*60000);
+  return {rise:utc(720-4*(MOON_LON+ha)-eq),set:utc(720-4*(MOON_LON-ha)-eq),len:8*ha};
+}
+function glanceTiles(day){
+  const box=node('section','','glance');box.setAttribute('aria-label','Auf einen Blick');
+  box.append(node('h2','Auf einen Blick','glance-head'));
+  const grid=node('div','','glance-grid');
+  const tile=(icon,k,v,s)=>{const t=node('div','','glance-tile');const i=node('span',icon,'glance-ico');i.setAttribute('aria-hidden','true');t.append(i,node('span',k,'glance-k'),node('strong',v,'glance-v'));if(s)t.append(node('span',s,'glance-s'));grid.append(t)};
+  const fmt=new Intl.DateTimeFormat('de-DE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'});
+  const s=sunTimes(day);
+  const prev=sunTimes(new Date(Date.parse(day+'T12:00:00Z')-86400000).toISOString().slice(0,10));
+  const diff=Math.round(s.len-prev.len);
+  tile('🌅','Sonne',fmt.format(s.rise)+' – '+fmt.format(s.set),Math.floor(s.len/60)+' Std. '+Math.round(s.len%60)+' Min. hell'+(diff?(diff>0?' · +':' · −')+Math.abs(diff)+' Min.':''));
+  const t=new Date(day+'T21:00:00').getTime(),age=moonAge(t);
+  const names=[[1.2,'Neumond','🌑'],[6.4,'Zunehm. Sichel','🌒'],[8.4,'Erstes Viertel','🌓'],[13.8,'Zunehmend','🌔'],[15.8,'Vollmond','🌕'],[21.1,'Abnehmend','🌖'],[23.1,'Letztes Viertel','🌗'],[28.3,'Abnehm. Sichel','🌘'],[99,'Neumond','🌑']];
+  const [,mn,mi]=names.find(x=>age<x[0]);
+  tile(mi,'Mond',mn,Math.round(moonIllum(t)*100)+' % beleuchtet');
+  const z=ZODIAC[Math.floor(moonPos(new Date(day+'T12:00:00').getTime()).lon/30)];
+  tile('🌱','Bauernmond',z[1],'Mond '+z[0]);
+  const nt=node('div','','glance-tile glance-names');const ni=node('span','🌸','glance-ico');ni.setAttribute('aria-hidden','true');
+  const nv=node('strong','…','glance-v');nt.append(ni,node('span','Namenstag','glance-k'),nv);grid.append(nt);
+  namedays ??= (pack?.namedays ? Promise.resolve(pack.namedays) : loadJSON('namenstage')).catch(()=>null);
+  namedays.then(data=>{const l=data?.tage?.[day.slice(5).replace('-','')];nv.textContent=l?.length?l.slice(0,2).join(', '):'heute keiner'});
+  box.append(grid);return box;
+}
+// ---- Am Himmel ----
+function skyNote(day){
+  const h=chronik?.himmel;if(!h)return null;
+  const next=new Date(Date.parse(day+'T12:00:00Z')+86400000).toISOString().slice(0,10);
+  let text=h[day]?.text,src=h[day]?.src,pre=false;
+  if(!text&&h[next]?.pre){text=h[next].pre;src=h[next].src;pre=true}
+  if(!text)return null;
+  const box=node('aside','','skynote');
+  box.append(cardHead('✨',pre?'Morgen am Himmel':'Heute am Himmel'),node('p',text));
+  if(src){const s=node('p','','hist-source');s.append('Quelle: ',link(new URL(src).hostname.replace(/^www\./,'')+' ↗',src));box.append(s)}
+  return box;
+}
+// ---- Hintergrund zum Tag (Feiertage) ----
+function backgroundCard(day){
+  const t=chronik?.hintergrund?.[day];if(!t?.title)return null;
+  const box=node('section','','bgcard');
+  box.append(cardHead('🕯️','Hintergrund zum Fest'),node('h3',t.title,'bg-title'));
+  if(t.intro)box.append(node('p',t.intro,'bg-intro'));
+  if(t.sections?.length){
+    const more=node('details','','bg-more');more.append(node('summary','Weiterlesen'));
+    for(const [hd,tx] of t.sections){more.append(node('h4',hd),node('p',tx))}
+    box.append(more);
+  }
+  if(t.myth){const m=node('div','','bg-myth');m.append(node('p','Stimmt das?','bg-myth-k'),node('p',t.myth[0],'bg-myth-q'),node('p',t.myth[1],'bg-myth-a'));box.append(m)}
+  if(t.read){const r=node('div','','bg-read');r.append(node('p','Lesetipp','bg-myth-k'));r.append(link(t.read[0]+' ↗',t.read[2],'bg-read-t'),node('small',t.read[1],'bg-read-src'));
+    if(t.read[3]){const det=node('details');det.append(node('summary','Worum geht es?'),node('p',t.read[3]));r.append(det)}box.append(r)}
+  if(t.src?.length){const s=node('p','','hist-source');s.append('Quellen: ');t.src.forEach(([n,u],i)=>{if(i)s.append(' · ');s.append(link(n,u))});box.append(s)}
+  return box;
 }
 
 // ---- Gedenkportal (Volkery Bestattungen, Ochtrup) ----
@@ -607,11 +684,10 @@ function memorialCard(){
       if(!inApp)throw Error();
       const r=await fetch('/gedenken.json',{cache:'no-store'});if(!r.ok)throw Error();
       const data=await r.json();if(!Array.isArray(data.orders))throw Error();
-      const entries=data.orders.filter(x=>x.fullName&&/^\/begleiten\/[a-z0-9_%.-]+$/i.test(x.relativeUri)).slice(0,4);
-      list.replaceChildren(...entries.map(x=>{
-        const li=node('li');li.append(link(x.fullName,memorialBase+x.relativeUri));
-        if(x.dateOfDeath)li.append(node('small','Gestorben am '+x.dateOfDeath));return li;
-      }));
+      const entries=data.orders.filter(x=>x.fullName&&/^\/begleiten\/[a-z0-9_%.-]+$/i.test(x.relativeUri)).slice(0,6);
+      const li=x=>{const l=node('li');l.append(link(x.fullName,memorialBase+x.relativeUri));if(x.dateOfDeath)l.append(node('small','Gestorben am '+x.dateOfDeath));return l};
+      list.replaceChildren(...entries.slice(0,1).map(li));
+      if(entries.length>1){const more=node('details','','memorial-more');more.append(node('summary',(entries.length-1)+' weitere'));const ul=node('ul');ul.append(...entries.slice(1).map(li));more.append(ul);list.after(more)}
       status.textContent=entries.length?'Stand '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr':'Keine Einträge verfügbar.';
     }catch{status.textContent='Abruf derzeit nicht möglich. Die Übersicht findest du bei Volkery.'}
   })();
@@ -632,6 +708,9 @@ function creditsBox(){
   item('Zeitung','Deutsches Zeitungsportal (Digitalisate der ULB Münster u. a.), jeweils mit Link zur Ausgabe');
   item('Mond','eigene Berechnung nach Jean Meeus, Astronomical Algorithms (vereinfacht), Uhrzeiten auf wenige Minuten genau');
   item('Namensherkunft','Westfälisches Ortsnamenbuch (Bände 13 und 17), Pfeifer/DWDS u. a., jeweils am Eintrag genannt');
+  item('Am Himmel','sterngucker.de, Star Walk u. a., jeweils am Eintrag verlinkt');
+  item('Sonnenzeiten','eigene Berechnung (NOAA-Näherung) für Ochtrup, auf wenige Minuten genau');
+  item('Hintergrund zum Fest','Wikipedia, LWL, Vatican News u. a., jeweils am Eintrag verlinkt');
   item('Gedenkseiten',link('Volkery Bestattungen',memorialBase+'/'));
   box.append(ul);
   return box;
@@ -809,7 +888,7 @@ function moonCard(day){
   const notes=[];
   if(inDay(mi))notes.push(moonIllum(noon)>0.9&&ds[mi]<362000?'Supermond: Der Mond steht heute nah an der Erde, nur rund '+(Math.round(ds[mi]/1000)*1000).toLocaleString('de-DE')+' km entfernt, und wirkt als fast voller Mond etwas größer und heller.':'Erdnähe: Der Mond kommt der Erde heute besonders nahe, rund '+(Math.round(ds[mi]/1000)*1000).toLocaleString('de-DE')+' km.');
   if(inDay(ma))notes.push('Erdferne: Heute ist der Mond am weitesten weg, rund '+(Math.round(ds[ma]/1000)*1000).toLocaleString('de-DE')+' km.');
-  if(MOON_EVENTS[day])notes.push(MOON_EVENTS[day]);
+  if(MOON_EVENTS[day]&&!chronik?.himmel?.[day])notes.push(MOON_EVENTS[day]);
   for(const n of notes)box.append(node('p',n,'moon-event'));
   box.append(node('p','Zeiten für Ochtrup, auf wenige Minuten genau berechnet.','hist-source'));
   return box;

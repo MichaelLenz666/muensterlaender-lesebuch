@@ -396,3 +396,50 @@ details.credits ul{margin-top:6px}
 .mk-archhead{font:700 .62rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#934530;padding:2px 2px 6px;border-bottom:1px solid #eee6d4}
 .intro-flakes i{animation-name:schnee2}
 @keyframes schnee2{0%{transform:translate(0,-30px) rotate(0)}25%{transform:translate(14px,25vh) rotate(90deg)}50%{transform:translate(-6px,50vh) rotate(180deg)}75%{transform:translate(12px,76vh) rotate(270deg)}100%{transform:translate(-4px,105vh) rotate(360deg)}}
+/* v33: Kalenderblatt-Kopf, Bänder, Auf einen Blick, Himmel, Hintergrund, Abschluss */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dayhead{padding:18px 0 4px}
+.kalblatt{position:relative;display:flex;align-items:center;gap:18px;margin:8px 0 14px;padding:22px 22px 18px;background:#fffdf6;border-radius:6px 6px 14px 14px;box-shadow:0 1px 2px #0000001a,0 8px 22px #0000001a;border-top:14px solid #7a2a24;background-image:radial-gradient(circle at 50% 0,#0000 0 0),linear-gradient(#fffdf6,#fbf6ea)}
+.kalblatt:after{content:'';position:absolute;left:10px;right:10px;bottom:-1px;height:8px;background:radial-gradient(circle at 6px 8px,var(--paper) 4px,transparent 4.5px) 0 0/14px 8px repeat-x}
+.kal-rings{position:absolute;top:-22px;left:0;right:0;display:flex;justify-content:space-evenly;pointer-events:none}
+.kal-rings:before,.kal-rings:after{content:'';width:10px;height:20px;border:3px solid #6d6a62;border-bottom:0;border-radius:6px 6px 0 0;background:transparent}
+.kal-num{font:700 clamp(4.6rem,24vw,6.4rem)/.82 var(--serif);color:#7a2a24;letter-spacing:-.06em;min-width:1.2em;text-align:center}
+.kal-side{display:flex;flex-direction:column;gap:3px;min-width:0}
+.kal-wd{font:800 clamp(1.15rem,5vw,1.45rem)/1.1 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}
+.kal-month{font:500 1.08rem var(--serif);color:var(--muted)}
+.kal-brand{margin-top:6px;font:700 .68rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#9a7a55}
+.band{display:flex;align-items:center;gap:12px;margin:30px 0 4px;font:800 .78rem var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.band:before,.band:after{content:'';flex:1;height:1px;background:currentColor;opacity:.35}
+.band-read{color:#5c6b2f}.band-play{color:#9a6a12}.band-region{color:#7a2a24}
+.glance{margin:4px 0 16px}
+.glance-head{margin:0 0 8px;font:800 .78rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.glance-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.glance-tile{display:flex;flex-direction:column;gap:2px;padding:12px 14px;background:var(--card);border:1px solid #e3ddcf;border-radius:16px}
+.glance-ico{font-size:1.4rem;line-height:1;margin-bottom:4px}
+.glance-k{font:700 .7rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.glance-v{font:700 1.08rem/1.25 var(--serif);color:var(--ink)}
+.glance-s{font:.8rem/1.35 var(--sans);color:var(--muted)}
+.skynote{margin:0 0 14px;padding:16px 18px;border-radius:20px;background:linear-gradient(150deg,#14203f,#2c3f6e);color:#eef2fb;border:2px solid #d8b45a;box-shadow:0 6px 18px #0000001a}
+.skynote h2{color:#f3dc97;margin:0 0 6px}.skynote .ico{background:#ffffff1c}
+.skynote p{margin:.3em 0;font:1.05rem/1.5 var(--serif)}
+.skynote .hist-source,.skynote .hist-source a{color:#b9c4dd;font:.78rem var(--sans)}
+.bgcard{margin:14px 0;padding:18px;border-radius:24px;background:#fbf4e4;border:1px solid #e6d6b2;box-shadow:0 1px 2px #0000000d,0 6px 18px #00000010}
+.bg-title{font:700 1.45rem/1.2 var(--serif);margin:.2em 0 .3em}
+.bg-intro{font:1.1rem/1.55 var(--serif);margin:.3em 0}
+.bg-more summary,.bgcard details summary{cursor:pointer;color:#7a4b16;font:700 .92rem var(--sans);padding:8px 0}
+.bg-more h4{font:700 1rem var(--sans);margin:1em 0 .2em;color:#5c3d12}
+.bg-more p,.bgcard details p{font:1.02rem/1.55 var(--serif);margin:.3em 0}
+.bg-myth,.bg-read{margin-top:14px;padding:12px 14px;background:#fffdf6;border-radius:14px;border-left:4px solid #c89a3c}
+.bg-myth-k{margin:0 0 4px;font:800 .7rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#9a6a12}
+.bg-myth-q{margin:0;font:700 1.05rem/1.35 var(--serif)}
+.bg-myth-a{margin:.35em 0 0;font:1rem/1.5 var(--serif)}
+.bg-read-t{display:block;font:700 1.05rem/1.3 var(--serif)}
+.bg-read-src{display:block;color:var(--muted);margin-top:2px}
+.memorial-more summary{cursor:pointer;color:#cfc8bb;font:600 .9rem var(--sans);padding:6px 0}
+.dayend{text-align:center;margin:34px 0 18px;padding:22px 10px;border-top:1px dashed #b8ad97;border-bottom:1px dashed #b8ad97}
+.dayend-orn{display:block;font-size:1.6rem;color:#7a2a24}
+.dayend-title{margin:.3em 0 .2em;font:700 1.3rem var(--serif)}
+.dayend-text{margin:0;font:1rem/1.5 var(--sans);color:var(--muted)}
+.bgcard h2,.skynote h2{display:flex;align-items:center;gap:12px;margin:0 0 10px;font:800 .82rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.bgcard h2{color:#7a4b16}.bgcard .ico{background:#ead7ae}
+.skynote h2{color:#f3dc97}
