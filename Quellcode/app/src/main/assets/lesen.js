@@ -471,7 +471,7 @@ function weatherCard(day) {
 const inApp = location.hostname === 'lesebuch.invalid';
 const fullDate = new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 let namedays;
-function greeting(){const h=new Date().getHours();return h<11?'Guten Morgen!':h<18?'Guten Tag!':'Guten Abend!'}
+function greeting(){const h=new Date().getHours();return (h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend')+', Ludger!'}
 function cardHead(icon,label,id){
   const h=node('h2');if(id)h.id=id;
   const i=node('span',icon,'ico');i.setAttribute('aria-hidden','true');
