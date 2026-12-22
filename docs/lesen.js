@@ -651,7 +651,7 @@ function sportCard(day){
   for(const g of l){const r=node('div','','sport-row'+(g.frei?' sport-free':''));
     const i=node('span',g.i,'sport-ico');i.setAttribute('aria-hidden','true');
     const t=node('div');t.append(node('strong',g.t,'sport-t'),node('span',g.tv,'sport-tv'));
-    r.append(i,t,node('span',g.z+' Uhr','sport-z'));box.append(r)}
+    r.append(i,t,node('span',g.z?g.z+' Uhr':'','sport-z'));box.append(r)}
   return box;
 }
 // ---- Am Himmel ----
